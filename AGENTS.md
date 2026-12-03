@@ -22,7 +22,7 @@ sitzungsroutine:
   standard: bmarnau-standards/ai-development-governance, SITZUNGSROUTINE.md
   repos:
     - bmarnau/thuerne
-  arbeitsklon: C:\dev\sonstiges\thuerne   # CLAUDE.md nennt noch C:\dev\thuerne (offen)
+  arbeitsklon: C:\dev\thuerne
   aufgaben: offen      # keine Aufgabenquelle im Repository; GitHub-Issues bisher leer
   plan: offen          # kein Arbeitsplan; Änderungsstand in CHANGELOG.md, Abschnitt [Unreleased]
   wiederanlauf:
