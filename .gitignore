@@ -43,3 +43,6 @@ npm-debug.log*
 
 # Vorschau-Ordner (wird mit scripts/vorschau-ordner.mjs erzeugt)
 /vorschau-build/
+
+# Zurückgestellte Fotos für spätere Verwendung (nicht veröffentlichen, nicht im öffentlichen Repository)
+/fotos-zurueckgestellt/

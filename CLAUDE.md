@@ -52,6 +52,14 @@ Pflege (Termine, Rückblicke, Galerie, Bild/Film des Monats).
   veröffentlichen). Ein Hook (`scripts/vorschau-hinweis.mjs`) erinnert nach jedem Commit daran.
 - Die Vorschau ersetzt weder `npm test` noch den Upload auf den Webserver.
 
+## Zurückgestellte Fotos
+
+- `fotos-zurueckgestellt/` (lokal, von Git ignoriert) enthält Fotos für spätere Verwendung
+  (Stand 3. Dezember 2026: vier Signal-Bilder vom 2.8., ein Signal-Bild vom 5.10. und das
+  Eichhörnchen-Foto vom Oktober). Nicht committen, nicht veröffentlichen. Vor einer Verwendung
+  EXIF-/GPS-Daten entfernen, Einwilligung klären und die Gallery-Regeln beachten.
+- Nächste Version der Seite: Januar 2027 (neue Termine, Link zur Terminübersicht 2026 entfernen).
+
 ## Wichtige Anleitungen im Repo
 
 - `README.md` – Startfenster (`js/start-hinweis.js`) pflegen, Veranstaltungen eintragen
