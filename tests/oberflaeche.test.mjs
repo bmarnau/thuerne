@@ -51,6 +51,16 @@ test("Service-Padlets lassen sich öffnen und schließen", async () => {
   const dom = await seiteLaden("docs/service.html", ["js/service.js"]);
   const { document } = dom.window;
 
+  // Ohne veröffentlichte Backtermine zeigt der Schalter, dass es keinen neuen Termin gibt.
+  assert.match(document.querySelector(".termine-hinweis").textContent, /Im Januar/);
+  assert.equal(
+    document.getElementById("padlet-toggle").textContent.trim(),
+    "Brotbacken – derzeit kein neuer Backtermin"
+  );
+  const kuenftigerTesttermin = document.createElement("li");
+  kuenftigerTesttermin.dataset.backtermin = "2026-10-17";
+  document.querySelector(".termine-liste").appendChild(kuenftigerTesttermin);
+
   dom.window.ServicePadlets.backterminAktualisieren(new Date(2026, 8, 12));
   assert.equal(
     document.getElementById("padlet-toggle").textContent,
@@ -68,7 +78,7 @@ test("Service-Padlets lassen sich öffnen und schließen", async () => {
 
   const vergangenerTesttermin = document.createElement("li");
   vergangenerTesttermin.dataset.backtermin = "2026-09-12";
-  document.querySelector(".news-list").appendChild(vergangenerTesttermin);
+  document.querySelector(".termine-liste").appendChild(vergangenerTesttermin);
 
   dom.window.ServicePadlets.backterminAktualisieren(new Date(2026, 8, 13));
   assert.equal(
@@ -125,19 +135,22 @@ test("Herbstwanderung ist auf Start- und Serviceseite als Rückblick mit Fotos v
   serviceseite.window.close();
 });
 
-test("Adventsmarkt 2026 wird auf Start- und Serviceseite mit Flyer beworben", async () => {
+test("Adventsmarkt 2026 ist auf Start- und Serviceseite als Rückblick mit Fotos verlinkt", async () => {
   const startseite = new JSDOM(await dateiLesen("index.html"));
   const serviceseite = new JSDOM(await dateiLesen("docs/service.html"));
-  // Seit dem Rückblick steht eine weitere hervorgehobene Karte davor; die Einladung bleibt erhalten.
-  const hervorgehoben = [...startseite.window.document.querySelectorAll(".aktuelles-karte.aktuell-wichtig")]
-    .find((karte) => karte.querySelector('a[href="docs/service.html#adventsmarkt"]'));
+  const rueckblick = startseite.window.document.querySelector(
+    'a[href="docs/galerie.html#galerie-adventsmarkt-2026"]'
+  )?.closest(".aktuelles-karte");
   const service = serviceseite.window.document;
 
-  assert.ok(hervorgehoben);
-  assert.match(hervorgehoben.textContent, /4\. Thürne-Adventsmarkt/);
-  assert.ok(hervorgehoben.querySelector('a[href="docs/service.html#adventsmarkt"]'));
+  assert.ok(rueckblick);
+  assert.match(rueckblick.textContent, /4\. Thürne-Adventsmarkt: ein voller Erfolg/);
+  // Die abgelaufene Einladung steht nicht mehr unter "Aktuelles".
+  assert.equal(startseite.window.document.querySelector('a[href="docs/service.html#adventsmarkt"]'), null);
   assert.ok(service.getElementById("adventsmarkt"));
-  assert.ok(service.querySelector('a[href="./adventsmarkt2026.pdf"] img[src="../bilder/adventsmarkt-2026-flyer.jpg"]'));
+  assert.ok(service.querySelector('a[href="galerie.html#galerie-adventsmarkt-2026"] img[src="../bilder/e6bild04.jpg"]'));
+  assert.match(service.getElementById("backtermine").textContent, /Im Januar veröffentlichen wir hier die neuen Termine/);
+  assert.equal(service.querySelector('a[href="./termine2026.pdf"]'), null);
 
   startseite.window.close();
   serviceseite.window.close();

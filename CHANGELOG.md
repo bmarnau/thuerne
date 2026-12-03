@@ -7,6 +7,13 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 
 ## [Unreleased]
 
+- Serviceseite: Backes-Termine und Terminübersicht 2026 durch den Hinweis „Im Januar
+  veröffentlichen wir die neuen Termine“ ersetzt; der Adventsmarkt-Flyer ist durch den
+  Rückblick mit Krippenbild ersetzt (Sprungmarke `#adventsmarkt` bleibt). Die abgelaufene
+  Einladungskarte zum Adventsmarkt entfällt auf der Startseite.
+- Vorschau (Claude-Artifact): `scripts/vorschau-ordner.mjs`, Befehl `/vorschau` und ein Hook
+  (`scripts/vorschau-hinweis.mjs`), der nach jedem Commit an die Aktualisierung erinnert.
+
 - Jahresausklang 2026: Startfenster zeigt nach dem Adventsmarkt bis 24.12. das Bild
   „Weihnachtsbaum mit Krippe“ (`e6bild04`), danach „Frohe Weihnachten“ (bis 30.12.),
   „Silvester“ und „Neujahr 2027“ (bis 6.1.2027) mit dekorativem Canvas-Feuerwerk

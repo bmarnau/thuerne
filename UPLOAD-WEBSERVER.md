@@ -36,6 +36,10 @@ medien/eis-am-bach-2026-12.mp4
 medien/huhn.jpg
 ```
 
+Serviceseite (`docs/service.html`) und Startseite (`index.html`) enthalten zusätzlich die Änderungen
+vom 3. Dezember (Terminhinweis, Adventsmarkt-Rückblick). `docs/termine2026.pdf` wird nicht mehr
+verlinkt und kann auf dem Server bleiben.
+
 Auf dem Server kann `bilder/huhn.jpg` gelöscht werden (Bild wurde nach `medien/` verschoben).
 
 ## Frühere Änderung (November 2026, bereits hochgeladen)
