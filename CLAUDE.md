@@ -46,6 +46,10 @@ Pflege (Termine, Rückblicke, Galerie, Bild/Film des Monats).
 - Grenzen der Vorschau: Die Galerie holt ihre Reihenfolge live vom Server; Standortdaten,
   Cloudflare-Worker und Redaktionsfunktionen laufen dort nicht. Für das Feuerwerk oder
   zeitabhängige Startfenster-Einträge die Systemzeit des Rechners umstellen.
+- **Bei jeder neuen Version** (Commit mit Änderung an Seite, Medien, CSS oder JavaScript) die
+  Vorschau aktualisieren, ohne dass der Nutzer daran erinnern muss: `/vorschau` ausführen
+  (`node scripts/vorschau-ordner.mjs` bereitet `vorschau-build/` vor, danach Artifact
+  veröffentlichen). Ein Hook (`scripts/vorschau-hinweis.mjs`) erinnert nach jedem Commit daran.
 - Die Vorschau ersetzt weder `npm test` noch den Upload auf den Webserver.
 
 ## Wichtige Anleitungen im Repo

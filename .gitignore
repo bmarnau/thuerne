@@ -40,3 +40,6 @@ npm-debug.log*
 
 # Weitere Umgebungsdateien
 .env.*
+
+# Vorschau-Ordner (wird mit scripts/vorschau-ordner.mjs erzeugt)
+/vorschau-build/

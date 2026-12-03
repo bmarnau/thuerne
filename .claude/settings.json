@@ -41,5 +41,18 @@
       "Read(./cloudflare/.dev.vars)",
       "Read(./.dev.vars)"
     ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/vorschau-hinweis.mjs"
+          }
+        ]
+      }
+    ]
   }
 }
