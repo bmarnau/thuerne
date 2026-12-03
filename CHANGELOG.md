@@ -7,6 +7,9 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 
 ## [Unreleased]
 
+- Kalender: Ohne zukünftige Termine nennt die Seite zusätzlich „Im Januar veröffentlichen wir die
+  neuen Termine.“ Die vergangenen Termine 2026 werden vom Skript ohnehin ausgeblendet.
+
 - Serviceseite: Padlet „Pflanzenbörse im Mai“ heißt jetzt „Pflanzenbörse 2027“ (gleiches Padlet,
   Inhalt wird 2027 angepasst); `js/service.js` geändert, Cache-Kennung auf `20261203-3` erhöht.
 
