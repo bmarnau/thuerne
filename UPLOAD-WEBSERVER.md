@@ -10,8 +10,8 @@ Ordnerstruktur hochladen; bereits vorhandene Dateien werden überschrieben.
 Neu: Startfenster-Kette Adventszeit (bis 24.12.), Weihnachten (25.–30.12.),
 Silvester mit Feuerwerk (31.12.), Neujahr mit Feuerwerk (1.–6.1.2027), danach wieder
 Galeriebilder. Rückblick „4. Thürne-Adventsmarkt“ unter „Aktuelles“, acht neue
-Galeriebilder (`e6bild02` bis `e6bild09`), Film `eis-am-bach-2026-12.mp4`
-(noch nicht eingebunden) und neue Cache-Kennung (`?v=20261203`) auf allen Seiten.
+Galeriebilder (`e6bild02` bis `e6bild09`), Film und Bild des Monats Dezember
+(`medien/eis-am-bach-2026-12.mp4`, `medien/huhn.jpg`) und neue Cache-Kennung (`?v=20261203`) auf allen Seiten.
 
 ```text
 index.html
@@ -32,10 +32,11 @@ bilder/e6bild06.jpg
 bilder/e6bild07.jpg
 bilder/e6bild08.jpg
 bilder/e6bild09.jpg
+medien/eis-am-bach-2026-12.mp4
+medien/huhn.jpg
 ```
 
-Der Film `medien/eis-am-bach-2026-12.mp4` wird erst hochgeladen, wenn er als
-Film des Monats eingebunden ist.
+Auf dem Server kann `bilder/huhn.jpg` gelöscht werden (Bild wurde nach `medien/` verschoben).
 
 ## Frühere Änderung (November 2026, bereits hochgeladen)
 

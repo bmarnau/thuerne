@@ -15,8 +15,9 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 - Startseite: Rückblick „4. Thürne-Adventsmarkt: ein voller Erfolg“ unter „Aktuelles“.
 - Galerie: acht Fotos vom Adventsmarkt (`e6bild02` bis `e6bild09`, ohne Metadaten,
   1600 px) auch im Startbild-Pool (jetzt 54 Bilder).
-- `medien/eis-am-bach-2026-12.mp4` (Film von Bernd, SDR-H.264, ohne Standortdaten)
-  vorbereitet, noch nicht als Film des Monats eingebunden.
+- Film des Monats Dezember 2026: „Eis am Bach“ (Film: Bernd, `medien/eis-am-bach-2026-12.mp4`,
+  SDR-H.264, ohne Standortdaten). Bild des Monats Dezember 2026: „Henne mit Küken“
+  (Foto: Rainer, `medien/huhn.jpg`, verschoben aus `bilder/`).
 - Cache-Kennung auf `20261203` erhöht (geändertes `js/start-hinweis.js` und `css/style.css`).
 
 - Sitzungsroutine: Abschnitt „Tagesstart und Tagesabschluss“ mit Projektprofil in

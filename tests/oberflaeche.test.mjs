@@ -19,7 +19,7 @@ test("Navigation, Cookie-Hinweis und Nach-oben-Schaltfläche funktionieren", asy
   assert.ok(document.getElementById("cookie-banner").classList.contains("hidden"));
 
   const filmDesMonats = document.querySelector("video.monatsmedium");
-  assert.equal(filmDesMonats.querySelector("source").getAttribute("src"), "medien/Blinder Passagier.mp4");
+  assert.equal(filmDesMonats.querySelector("source").getAttribute("src"), "medien/eis-am-bach-2026-12.mp4");
   assert.equal(filmDesMonats.querySelector("source").getAttribute("type"), "video/mp4");
   assert.equal(document.querySelector(".monatsfilm-platzhalter"), null);
 
