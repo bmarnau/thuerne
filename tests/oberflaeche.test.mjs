@@ -150,7 +150,8 @@ test("Adventsmarkt 2026 ist auf Start- und Serviceseite als Rückblick mit Fotos
   assert.ok(service.getElementById("adventsmarkt"));
   assert.ok(service.querySelector('a[href="galerie.html#galerie-adventsmarkt-2026"] img[src="../bilder/e6bild04.jpg"]'));
   assert.match(service.getElementById("backtermine").textContent, /Im Januar veröffentlichen wir hier die neuen Termine/);
-  assert.equal(service.querySelector('a[href="./termine2026.pdf"]'), null);
+  // Die Terminübersicht 2026 bleibt bis zum Jahresende verlinkt (im Januar entfernen).
+  assert.ok(service.querySelector('a[href="./termine2026.pdf"]'));
 
   startseite.window.close();
   serviceseite.window.close();

@@ -37,8 +37,8 @@ medien/huhn.jpg
 ```
 
 Serviceseite (`docs/service.html`) und Startseite (`index.html`) enthalten zusätzlich die Änderungen
-vom 3. Dezember (Terminhinweis, Adventsmarkt-Rückblick). `docs/termine2026.pdf` wird nicht mehr
-verlinkt und kann auf dem Server bleiben.
+vom 3. Dezember (Terminhinweis, Adventsmarkt-Rückblick). `docs/termine2026.pdf` bleibt bis zum
+Jahresende verlinkt.
 
 Auf dem Server kann `bilder/huhn.jpg` gelöscht werden (Bild wurde nach `medien/` verschoben).
 
