@@ -117,7 +117,7 @@ if (!toggleButton2 || !padletContainer2) return;
 
       padletContainer2.classList.remove("hidden");
 
-      toggleButton2.textContent = "Pflanzenbörse im Mai - Padlet ausblenden";
+      toggleButton2.textContent = "Pflanzenbörse 2027 - Padlet ausblenden";
       padletLoaded2 = true;
 
     } else {
@@ -125,7 +125,7 @@ if (!toggleButton2 || !padletContainer2) return;
       padletContainer2.innerHTML = "";
       padletContainer2.classList.add("hidden");
 
-      toggleButton2.textContent = "Pflanzenbörse im Mai - Padlet laden";
+      toggleButton2.textContent = "Pflanzenbörse 2027 - Padlet laden";
       padletLoaded2 = false;
 
     }

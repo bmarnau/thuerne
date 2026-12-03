@@ -35,6 +35,31 @@ Pflege (Termine, Rückblicke, Galerie, Bild/Film des Monats).
 - Das Repository ist öffentlich: weder Zugangsdaten noch Redaktions-PIN in `CLAUDE.md`,
   `AGENTS.md`, Skripten oder Dokumentation.
 
+## Vorschau (Claude-Artifact)
+
+- Es gibt eine private Vorschau der ganzen Seite als Claude-Artifact:
+  https://claude.ai/artifact/RT7Rxii4DzKFVu89kHiv7e (nur für den Eigentümer sichtbar).
+- Nach größeren Änderungen die Vorschau aktualisieren: Seite ohne `cloudflare/`, `tests/`,
+  `scripts/`, `licenses/` und Markdown-Dateien in einen Ordner kopieren und mit dem
+  Artifact-Werkzeug unter derselben URL erneut veröffentlichen (wegen der Größe von rund
+  70 MB in zwei Teilen: zuerst alles außer `bilder/`, dann `bilder/`).
+- Grenzen der Vorschau: Die Galerie holt ihre Reihenfolge live vom Server; Standortdaten,
+  Cloudflare-Worker und Redaktionsfunktionen laufen dort nicht. Für das Feuerwerk oder
+  zeitabhängige Startfenster-Einträge die Systemzeit des Rechners umstellen.
+- **Bei jeder neuen Version** (Commit mit Änderung an Seite, Medien, CSS oder JavaScript) die
+  Vorschau aktualisieren, ohne dass der Nutzer daran erinnern muss: `/vorschau` ausführen
+  (`node scripts/vorschau-ordner.mjs` bereitet `vorschau-build/` vor, danach Artifact
+  veröffentlichen). Ein Hook (`scripts/vorschau-hinweis.mjs`) erinnert nach jedem Commit daran.
+- Die Vorschau ersetzt weder `npm test` noch den Upload auf den Webserver.
+
+## Zurückgestellte Fotos
+
+- `fotos-zurueckgestellt/` (lokal, von Git ignoriert) enthält Fotos für spätere Verwendung
+  (Stand 3. Dezember 2026: vier Signal-Bilder vom 2.8., ein Signal-Bild vom 5.10. und das
+  Eichhörnchen-Foto vom Oktober). Nicht committen, nicht veröffentlichen. Vor einer Verwendung
+  EXIF-/GPS-Daten entfernen, Einwilligung klären und die Gallery-Regeln beachten.
+- Nächste Version der Seite: Januar 2027 (neue Termine, Link zur Terminübersicht 2026 entfernen).
+
 ## Wichtige Anleitungen im Repo
 
 - `README.md` – Startfenster (`js/start-hinweis.js`) pflegen, Veranstaltungen eintragen

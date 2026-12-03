@@ -1725,3 +1725,10 @@ nav ul li a[aria-current="page"] {
   opacity: 0.55;
   cursor: wait;
 }
+
+/* Dekoratives Feuerwerk zu Silvester und Neujahr (js/start-hinweis.js). */
+.start-hinweis-feuerwerk {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}

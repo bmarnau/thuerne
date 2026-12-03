@@ -39,6 +39,50 @@ const START_VERANSTALTUNGEN = [
     text: "Am Samstag, 28. November, ab 14 Uhr laden wir herzlich zum Adventsmarkt ein.",
     link: "docs/service.html#adventsmarkt",
     linkText: "Programm und Flyer ansehen"
+  },
+  {
+    /*
+      Jahresausklang: Jeder Eintrag gilt bis zu seinem "beginn" und wird
+      danach vom nächsten abgelöst. Reihenfolge: Adventszeit, Weihnachten,
+      Silvester mit Feuerwerk, Neujahr mit Feuerwerk, danach wieder die
+      Galeriebilder. Es muss nichts von Hand umgestellt werden.
+    */
+    kategorie: "Frohe Adventszeit",
+    titel: "Danke für einen gelungenen Adventsmarkt",
+    beginn: "2026-12-25T00:00:00+01:00",
+    bild: "bilder/e6bild04.jpg",
+    bildAlt: "Weihnachtsbaum mit Krippe auf dem Thürne-Adventsmarkt in Houverath",
+    text: "Der 4. Thürne-Adventsmarkt war ein voller Erfolg. Herzlichen Dank an alle für die Bilder und Beiträge! Wir wünschen eine besinnliche Adventszeit.",
+    link: "docs/galerie.html#galerie-adventsmarkt-2026",
+    linkText: "Fotos vom Adventsmarkt ansehen"
+  },
+  {
+    kategorie: "Frohe Weihnachten",
+    titel: "Frohe Weihnachten am Thürne",
+    beginn: "2026-12-31T00:00:00+01:00",
+    bild: "bilder/e6bild04.jpg",
+    bildAlt: "Weihnachtsbaum mit Krippe auf dem Thürne-Adventsmarkt in Houverath",
+    text: "Wir wünschen allen ein gesegnetes Weihnachtsfest und erholsame Tage. Danke an alle für Bilder und Beiträge in diesem Jahr!",
+    link: "docs/galerie.html#galerie-adventsmarkt-2026",
+    linkText: "Fotos vom Adventsmarkt ansehen"
+  },
+  {
+    kategorie: "Silvester",
+    titel: "Guten Rutsch ins neue Jahr!",
+    beginn: "2027-01-01T00:00:00+01:00",
+    bild: "bilder/e6bild03.jpg",
+    bildAlt: "Feuerkörbe und Lichter am Abend auf dem Thürne-Adventsmarkt",
+    text: "Wir wünschen einen guten Rutsch und ein glückliches neues Jahr!",
+    feuerwerk: true
+  },
+  {
+    kategorie: "Neujahr",
+    titel: "Frohes neues Jahr 2027!",
+    beginn: "2027-01-07T00:00:00+01:00",
+    bild: "bilder/e6bild03.jpg",
+    bildAlt: "Feuerkörbe und Lichter am Abend auf dem Thürne-Adventsmarkt",
+    text: "Danke für ein starkes Jahr 2026. 2027 melden wir uns wieder!",
+    feuerwerk: true
   }
 ];
 
@@ -154,7 +198,15 @@ const START_GALERIEGRUPPEN = [
   {
     bildAlt: "Galeriebild vom Adventsmarkt",
     dateien: [
-      "e6bild01.jpeg"
+      "e6bild01.jpeg",
+      "e6bild02.jpg",
+      "e6bild03.jpg",
+      "e6bild04.jpg",
+      "e6bild05.jpg",
+      "e6bild06.jpg",
+      "e6bild07.jpg",
+      "e6bild08.jpg",
+      "e6bild09.jpg"
     ]
   },
   {
@@ -192,6 +244,108 @@ const START_GALERIEGRUPPEN = [
         !Number.isNaN(beginnAlsDatum.getTime()) && beginnAlsDatum > zeitpunkt
       ))
       .sort((a, b) => a.beginnAlsDatum - b.beginnAlsDatum)[0] || null;
+  }
+
+  /*
+    Feuerwerk für Silvester und Neujahr: reine Canvas-Animation ohne
+    Fremdbibliothek. Sie läuft nur, wenn der Eintrag "feuerwerk: true" trägt,
+    und entfällt bei der Systemeinstellung "Bewegung reduzieren".
+    Das Canvas ist rein dekorativ (aria-hidden) und nicht anklickbar.
+  */
+  function feuerwerkStarten(dialog) {
+    const inhalt = dialog.querySelector(".start-hinweis-inhalt");
+    const bewegungReduziert = typeof window.matchMedia === "function"
+      && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!inhalt || bewegungReduziert || typeof window.requestAnimationFrame !== "function") {
+      return null;
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "start-hinweis-feuerwerk";
+    canvas.setAttribute("aria-hidden", "true");
+
+    let zeichnung = null;
+    try {
+      zeichnung = canvas.getContext("2d");
+    } catch {
+      zeichnung = null;
+    }
+    if (!zeichnung) return null;
+
+    inhalt.append(canvas);
+
+    const FARBEN = [45, 12, 190, 130, 320, 28];
+    let funken = [];
+    let naechsterStart = 0;
+    let bildNummer = 0;
+    let letzteZeit = 0;
+
+    function groesseAnpassen() {
+      const faktor = Math.min(window.devicePixelRatio || 1, 2);
+      // Das Feuerwerk liegt nur über dem Bild, nicht über dem Text.
+      const bildBox = document.getElementById("start-hinweis-bild");
+      canvas.style.top = `${bildBox ? bildBox.offsetTop : 0}px`;
+      canvas.style.left = `${bildBox ? bildBox.offsetLeft : 0}px`;
+      canvas.style.width = `${bildBox ? bildBox.offsetWidth : inhalt.clientWidth}px`;
+      canvas.style.height = `${bildBox ? bildBox.offsetHeight : inhalt.clientHeight}px`;
+      const breite = Math.max((bildBox || inhalt).clientWidth, 1);
+      const hoehe = Math.max((bildBox || inhalt).clientHeight, 1);
+      if (canvas.width !== Math.round(breite * faktor) || canvas.height !== Math.round(hoehe * faktor)) {
+        canvas.width = Math.round(breite * faktor);
+        canvas.height = Math.round(hoehe * faktor);
+      }
+      return { breite: canvas.width, hoehe: canvas.height, faktor };
+    }
+
+    function zuenden(breite, hoehe, faktor) {
+      const x = breite * (0.15 + Math.random() * 0.7);
+      const y = hoehe * (0.12 + Math.random() * 0.45);
+      const farbe = FARBEN[Math.floor(Math.random() * FARBEN.length)];
+      for (let i = 0; i < 70; i += 1) {
+        const winkel = (Math.PI * 2 * i) / 70;
+        const tempo = (2 + Math.random() * 3.5) * faktor;
+        funken.push({
+          x, y, vx: Math.cos(winkel) * tempo, vy: Math.sin(winkel) * tempo,
+          leben: 1, farbton: farbe + Math.random() * 25
+        });
+      }
+    }
+
+    function bild(zeit) {
+      bildNummer = window.requestAnimationFrame(bild);
+      const { breite, hoehe, faktor } = groesseAnpassen();
+      const dauer = Math.min((zeit - letzteZeit) / 16.7 || 1, 3);
+      letzteZeit = zeit;
+
+      if (zeit >= naechsterStart) {
+        zuenden(breite, hoehe, faktor);
+        naechsterStart = zeit + 350 + Math.random() * 650;
+      }
+
+      zeichnung.clearRect(0, 0, breite, hoehe);
+      zeichnung.globalCompositeOperation = "source-over";
+      funken = funken.filter((funke) => funke.leben > 0);
+      funken.forEach((funke) => {
+        zeichnung.strokeStyle = `hsla(${funke.farbton}, 100%, 55%, ${funke.leben})`;
+        zeichnung.lineWidth = 2.5 * faktor;
+        zeichnung.beginPath();
+        zeichnung.moveTo(funke.x, funke.y);
+        funke.x += funke.vx * dauer;
+        funke.y += funke.vy * dauer;
+        funke.vy += 0.035 * faktor * dauer;
+        funke.vx *= 0.992;
+        funke.leben -= 0.009 * dauer;
+        zeichnung.lineTo(funke.x, funke.y);
+        zeichnung.stroke();
+      });
+    }
+
+    bildNummer = window.requestAnimationFrame(bild);
+    dialog.addEventListener("close", () => {
+      window.cancelAnimationFrame?.(bildNummer);
+      canvas.remove();
+    }, { once: true });
+    return canvas;
   }
 
   function galeriebilderMischen(zufall = Math.random) {
@@ -284,9 +438,10 @@ const START_GALERIEGRUPPEN = [
     if (veranstaltung) {
       inhaltEintragen(elemente, {
         ...veranstaltung,
-        kategorie: "Nächste Veranstaltung"
+        kategorie: veranstaltung.kategorie || "Nächste Veranstaltung"
       });
       bildMitReserveLaden(elemente, [veranstaltung], false);
+      if (veranstaltung.feuerwerk) feuerwerkStarten(dialog);
     } else {
       inhaltEintragen(elemente, {
         kategorie: "Ein Blick rund um den Thürne",
@@ -323,13 +478,49 @@ const START_GALERIEGRUPPEN = [
     return { typ: veranstaltung ? "veranstaltung" : "galerie", dialog };
   }
 
+  /*
+    Das Startfenster erscheint einmal pro Browser-Sitzung. Beim Wechsel zwischen
+    den Seiten (zum Beispiel über "Start" im Menü) bleibt es geschlossen.
+    Ist sessionStorage nicht verfügbar, erscheint es wie bisher bei jedem Aufruf.
+  */
+  const SITZUNG_SCHLUESSEL = "startHinweisInDieserSitzungGezeigt";
+
+  function beiSeitenstart(optionen) {
+    const dialog = document.getElementById("start-hinweis");
+    if (!dialog) return null;
+
+    let bereitsGezeigt = false;
+    try {
+      bereitsGezeigt = sessionStorage.getItem(SITZUNG_SCHLUESSEL) === "1";
+    } catch {
+      bereitsGezeigt = false;
+    }
+
+    if (STARTBILD_AKTIV && bereitsGezeigt) {
+      dialog.removeAttribute("open");
+      dialog.dataset.initialisiert = "sitzung";
+      return { typ: "bereits-gezeigt", dialog };
+    }
+
+    const ergebnis = initialisieren(optionen);
+    if (ergebnis && ergebnis.typ !== "deaktiviert") {
+      try {
+        sessionStorage.setItem(SITZUNG_SCHLUESSEL, "1");
+      } catch {
+        // Ohne Sitzungsspeicher bleibt es beim Verhalten "bei jedem Aufruf".
+      }
+    }
+    return ergebnis;
+  }
+
   // Die öffentliche Test-Schnittstelle hält Datum und Zufall reproduzierbar.
   window.StartHinweis = {
     initialisieren,
+    beiSeitenstart,
     naechsteVeranstaltung,
     // Diese Angaben werden vom automatischen Bestandsabgleich verwendet.
     startbildAktiv: STARTBILD_AKTIV,
     galeriebilder: START_GALERIEBILDER.map(({ bild }) => bild)
   };
-  document.addEventListener("DOMContentLoaded", () => initialisieren());
+  document.addEventListener("DOMContentLoaded", () => beiSeitenstart());
 })();

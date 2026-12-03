@@ -7,6 +7,35 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 
 ## [Unreleased]
 
+- Kalender: Ohne zukünftige Termine nennt die Seite zusätzlich „Im Januar veröffentlichen wir die
+  neuen Termine.“ Die vergangenen Termine 2026 werden vom Skript ohnehin ausgeblendet.
+
+- Serviceseite: Padlet „Pflanzenbörse im Mai“ heißt jetzt „Pflanzenbörse 2027“ (gleiches Padlet,
+  Inhalt wird 2027 angepasst); `js/service.js` geändert, Cache-Kennung auf `20261203-3` erhöht.
+
+- Startfenster erscheint nur noch einmal pro Browser-Sitzung (`sessionStorage`), nicht mehr bei
+  jedem Wechsel zurück auf die Startseite. Cache-Kennung auf `20261203-2` erhöht.
+
+- Serviceseite: Backes-Termine durch den Hinweis „Im Januar veröffentlichen wir die neuen
+  Termine“ ersetzt (Terminübersicht 2026 bleibt bis Jahresende verlinkt, im Januar entfernen); der Adventsmarkt-Flyer ist durch den
+  Rückblick mit Krippenbild ersetzt (Sprungmarke `#adventsmarkt` bleibt). Die abgelaufene
+  Einladungskarte zum Adventsmarkt entfällt auf der Startseite.
+- Vorschau (Claude-Artifact): `scripts/vorschau-ordner.mjs`, Befehl `/vorschau` und ein Hook
+  (`scripts/vorschau-hinweis.mjs`), der nach jedem Commit an die Aktualisierung erinnert.
+
+- Jahresausklang 2026: Startfenster zeigt nach dem Adventsmarkt bis 24.12. das Bild
+  „Weihnachtsbaum mit Krippe“ (`e6bild04`), danach „Frohe Weihnachten“ (bis 30.12.),
+  „Silvester“ und „Neujahr 2027“ (bis 6.1.2027) mit dekorativem Canvas-Feuerwerk
+  (entfällt bei „Bewegung reduzieren“); anschließend wieder Galeriebilder.
+  Einträge können eine eigene `kategorie` und `feuerwerk: true` tragen.
+- Startseite: Rückblick „4. Thürne-Adventsmarkt: ein voller Erfolg“ unter „Aktuelles“.
+- Galerie: acht Fotos vom Adventsmarkt (`e6bild02` bis `e6bild09`, ohne Metadaten,
+  1600 px) auch im Startbild-Pool (jetzt 54 Bilder).
+- Film des Monats Dezember 2026: „Eis am Bach“ (Film: Bernd, `medien/eis-am-bach-2026-12.mp4`,
+  SDR-H.264, ohne Standortdaten). Bild des Monats Dezember 2026: „Henne mit Küken“
+  (Foto: Rainer, `medien/huhn.jpg`, verschoben aus `bilder/`).
+- Cache-Kennung auf `20261203` erhöht (geändertes `js/start-hinweis.js` und `css/style.css`).
+
 - Sitzungsroutine: Abschnitt „Tagesstart und Tagesabschluss“ mit Projektprofil in
   `AGENTS.md` (werkzeugneutral, nach ADG `SITZUNGSROUTINE.md`), Ordner
   `docs/protokolle/` für Tagesprotokolle; der Ordner ist in `_config.yml` von
