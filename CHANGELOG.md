@@ -7,6 +7,9 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 
 ## [Unreleased]
 
+- Projektpflege: Arbeitsordner einheitlich `C:\dev\thuerne` (AGENTS.md); veralteter Hinweis auf den
+  Branch `galerie-oberflaeche-wiederherstellen` in CLAUDE.md durch „Feature-Branch von `main`“ ersetzt.
+
 - Kalender: Ohne zukünftige Termine nennt die Seite zusätzlich „Im Januar veröffentlichen wir die
   neuen Termine.“ Die vergangenen Termine 2026 werden vom Skript ohnehin ausgeblendet.
 
