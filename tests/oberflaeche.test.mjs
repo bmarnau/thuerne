@@ -128,9 +128,12 @@ test("Herbstwanderung ist auf Start- und Serviceseite als Rückblick mit Fotos v
 test("Adventsmarkt 2026 wird auf Start- und Serviceseite mit Flyer beworben", async () => {
   const startseite = new JSDOM(await dateiLesen("index.html"));
   const serviceseite = new JSDOM(await dateiLesen("docs/service.html"));
-  const hervorgehoben = startseite.window.document.querySelector(".aktuelles-karte.aktuell-wichtig");
+  // Seit dem Rückblick steht eine weitere hervorgehobene Karte davor; die Einladung bleibt erhalten.
+  const hervorgehoben = [...startseite.window.document.querySelectorAll(".aktuelles-karte.aktuell-wichtig")]
+    .find((karte) => karte.querySelector('a[href="docs/service.html#adventsmarkt"]'));
   const service = serviceseite.window.document;
 
+  assert.ok(hervorgehoben);
   assert.match(hervorgehoben.textContent, /4\. Thürne-Adventsmarkt/);
   assert.ok(hervorgehoben.querySelector('a[href="docs/service.html#adventsmarkt"]'));
   assert.ok(service.getElementById("adventsmarkt"));

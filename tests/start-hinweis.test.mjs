@@ -60,7 +60,7 @@ test("Startbild-Pool enthält den vollständigen nummerierten Galeriebestand", a
   // Der exakte Mengenvergleich erkennt neue, fehlende und doppelte Einträge.
   assert.deepEqual(startbildPool, vorhandeneGaleriebilder);
   assert.equal(new Set(startbildPool).size, startbildPool.length);
-  assert.equal(startbildPool.length, 46);
+  assert.equal(startbildPool.length, 54);
   dom.window.close();
 });
 
@@ -82,10 +82,67 @@ test("vor Veranstaltungsbeginn erscheint die zeitlich nächste Einladung", async
   dom.window.close();
 });
 
+test("nach dem Adventsmarkt erscheint bis Heiligabend das Krippenbild der Adventszeit", async () => {
+  const dom = await startseiteVorbereiten();
+  const ergebnis = dom.window.StartHinweis.initialisieren({
+    jetzt: new Date("2026-12-03T09:00:00+01:00")
+  });
+  const { document } = dom.window;
+
+  assert.equal(ergebnis.typ, "veranstaltung");
+  assert.equal(document.getElementById("start-hinweis-kategorie").textContent, "Frohe Adventszeit");
+  assert.equal(document.getElementById("start-hinweis-bild").getAttribute("src"), "bilder/e6bild04.jpg");
+  assert.match(document.getElementById("start-hinweis-link").href, /galerie\.html#galerie-adventsmarkt-2026$/);
+
+  // Letzter Moment am 24. Dezember: Das Krippenbild bleibt noch sichtbar.
+  const heiligabend = dom.window.StartHinweis.naechsteVeranstaltung(new Date("2026-12-24T23:59:59+01:00"));
+  assert.equal(heiligabend.bild, "bilder/e6bild04.jpg");
+  dom.window.close();
+});
+
+test("Silvester zeigt Feuerwerk, bei reduzierter Bewegung nur das Bild", async () => {
+  const dom = await startseiteVorbereiten();
+  const { window } = dom;
+  const zeichnung = new Proxy({}, { get: () => () => {}, set: () => true });
+  window.HTMLCanvasElement.prototype.getContext = () => zeichnung;
+  window.requestAnimationFrame = () => 1;
+  window.cancelAnimationFrame = () => {};
+
+  const ergebnis = window.StartHinweis.initialisieren({
+    jetzt: new Date("2026-12-31T20:00:00+01:00")
+  });
+  const { document } = window;
+  assert.equal(ergebnis.typ, "veranstaltung");
+  assert.equal(document.getElementById("start-hinweis-kategorie").textContent, "Silvester");
+  const canvas = document.querySelector(".start-hinweis-feuerwerk");
+  assert.ok(canvas);
+  assert.equal(canvas.getAttribute("aria-hidden"), "true");
+  window.close();
+
+  const ruhig = await startseiteVorbereiten();
+  ruhig.window.matchMedia = () => ({ matches: true });
+  ruhig.window.requestAnimationFrame = () => 1;
+  ruhig.window.StartHinweis.initialisieren({ jetzt: new Date("2026-12-31T20:00:00+01:00") });
+  assert.equal(ruhig.window.document.querySelector(".start-hinweis-feuerwerk"), null);
+  ruhig.window.close();
+});
+
+test("Kette der Jahresausklang-Einträge schaltet zeitlich ohne Lücke um", async () => {
+  const dom = await startseiteVorbereiten();
+  const titel = (zeit) => dom.window.StartHinweis.naechsteVeranstaltung(new Date(zeit))?.kategorie;
+  assert.equal(titel("2026-12-24T23:59:59+01:00"), "Frohe Adventszeit");
+  assert.equal(titel("2026-12-25T00:00:00+01:00"), "Frohe Weihnachten");
+  assert.equal(titel("2026-12-30T23:59:59+01:00"), "Frohe Weihnachten");
+  assert.equal(titel("2026-12-31T00:00:00+01:00"), "Silvester");
+  assert.equal(titel("2027-01-01T00:00:00+01:00"), "Neujahr");
+  assert.equal(titel("2027-01-07T00:00:00+01:00"), undefined);
+  dom.window.close();
+});
+
 test("ab Veranstaltungsbeginn erscheint ein Galeriebild statt der Einladung", async () => {
   const dom = await startseiteVorbereiten();
   const ergebnis = dom.window.StartHinweis.initialisieren({
-    jetzt: new Date("2026-11-28T14:00:00+01:00"),
+    jetzt: new Date("2027-01-08T00:00:00+01:00"),
     zufall: () => 0
   });
   const { document } = dom.window;
@@ -104,7 +161,7 @@ test("zwei aufeinanderfolgende Starts wählen unterschiedliche Galeriebilder", a
   const dom = await startseiteVorbereiten();
   const { document } = dom.window;
   const optionen = {
-    jetzt: new Date("2026-11-29T12:00:00+01:00"),
+    jetzt: new Date("2027-01-08T12:00:00+01:00"),
     zufall: () => 0
   };
 
@@ -124,7 +181,7 @@ test("Bildfehler führen zu Reservebildern und nie zu einem leeren Fenster", asy
   const dom = await startseiteVorbereiten();
   const { document, Event } = dom.window;
   dom.window.StartHinweis.initialisieren({
-    jetzt: new Date("2026-11-29T12:00:00+01:00"),
+    jetzt: new Date("2027-01-08T12:00:00+01:00"),
     zufall: () => 0
   });
 
