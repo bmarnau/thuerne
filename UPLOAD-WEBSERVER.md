@@ -11,7 +11,7 @@ Neu: Startfenster-Kette Adventszeit (bis 24.12.), Weihnachten (25.–30.12.),
 Silvester mit Feuerwerk (31.12.), Neujahr mit Feuerwerk (1.–6.1.2027), danach wieder
 Galeriebilder. Rückblick „4. Thürne-Adventsmarkt“ unter „Aktuelles“, acht neue
 Galeriebilder (`e6bild02` bis `e6bild09`), Film und Bild des Monats Dezember
-(`medien/eis-am-bach-2026-12.mp4`, `medien/huhn.jpg`) und neue Cache-Kennung (`?v=20261203-2`) auf allen Seiten.
+(`medien/eis-am-bach-2026-12.mp4`, `medien/huhn.jpg`) und neue Cache-Kennung (`?v=20261203-3`) auf allen Seiten.
 
 ```text
 index.html

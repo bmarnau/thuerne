@@ -7,6 +7,9 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 
 ## [Unreleased]
 
+- Serviceseite: Padlet „Pflanzenbörse im Mai“ heißt jetzt „Pflanzenbörse 2027“ (gleiches Padlet,
+  Inhalt wird 2027 angepasst); `js/service.js` geändert, Cache-Kennung auf `20261203-3` erhöht.
+
 - Startfenster erscheint nur noch einmal pro Browser-Sitzung (`sessionStorage`), nicht mehr bei
   jedem Wechsel zurück auf die Startseite. Cache-Kennung auf `20261203-2` erhöht.
 
