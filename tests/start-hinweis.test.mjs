@@ -157,6 +157,31 @@ test("ab Veranstaltungsbeginn erscheint ein Galeriebild statt der Einladung", as
   dom.window.close();
 });
 
+test("das Startfenster erscheint nur einmal pro Browser-Sitzung", async () => {
+  const dom = await startseiteVorbereiten();
+  const { document, sessionStorage } = dom.window;
+  const optionen = { jetzt: new Date("2026-12-03T09:00:00+01:00") };
+
+  const erster = dom.window.StartHinweis.beiSeitenstart(optionen);
+  assert.equal(erster.typ, "veranstaltung");
+  assert.equal(document.getElementById("start-hinweis").open, true);
+  assert.equal(sessionStorage.getItem("startHinweisInDieserSitzungGezeigt"), "1");
+
+  // Neuer Seitenaufruf in derselben Sitzung (Wechsel über das Menü).
+  const dialog = document.getElementById("start-hinweis");
+  dialog.open = false;
+  dialog.dataset.initialisiert = "false";
+  const zweiter = dom.window.StartHinweis.beiSeitenstart(optionen);
+  assert.equal(zweiter.typ, "bereits-gezeigt");
+  assert.equal(dialog.open, false);
+
+  // Neue Sitzung: Der Speicher ist leer, das Fenster erscheint wieder.
+  sessionStorage.clear();
+  dialog.dataset.initialisiert = "false";
+  assert.equal(dom.window.StartHinweis.beiSeitenstart(optionen).typ, "veranstaltung");
+  dom.window.close();
+});
+
 test("zwei aufeinanderfolgende Starts wählen unterschiedliche Galeriebilder", async () => {
   const dom = await startseiteVorbereiten();
   const { document } = dom.window;

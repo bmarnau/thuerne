@@ -478,13 +478,49 @@ const START_GALERIEGRUPPEN = [
     return { typ: veranstaltung ? "veranstaltung" : "galerie", dialog };
   }
 
+  /*
+    Das Startfenster erscheint einmal pro Browser-Sitzung. Beim Wechsel zwischen
+    den Seiten (zum Beispiel über "Start" im Menü) bleibt es geschlossen.
+    Ist sessionStorage nicht verfügbar, erscheint es wie bisher bei jedem Aufruf.
+  */
+  const SITZUNG_SCHLUESSEL = "startHinweisInDieserSitzungGezeigt";
+
+  function beiSeitenstart(optionen) {
+    const dialog = document.getElementById("start-hinweis");
+    if (!dialog) return null;
+
+    let bereitsGezeigt = false;
+    try {
+      bereitsGezeigt = sessionStorage.getItem(SITZUNG_SCHLUESSEL) === "1";
+    } catch {
+      bereitsGezeigt = false;
+    }
+
+    if (STARTBILD_AKTIV && bereitsGezeigt) {
+      dialog.removeAttribute("open");
+      dialog.dataset.initialisiert = "sitzung";
+      return { typ: "bereits-gezeigt", dialog };
+    }
+
+    const ergebnis = initialisieren(optionen);
+    if (ergebnis && ergebnis.typ !== "deaktiviert") {
+      try {
+        sessionStorage.setItem(SITZUNG_SCHLUESSEL, "1");
+      } catch {
+        // Ohne Sitzungsspeicher bleibt es beim Verhalten "bei jedem Aufruf".
+      }
+    }
+    return ergebnis;
+  }
+
   // Die öffentliche Test-Schnittstelle hält Datum und Zufall reproduzierbar.
   window.StartHinweis = {
     initialisieren,
+    beiSeitenstart,
     naechsteVeranstaltung,
     // Diese Angaben werden vom automatischen Bestandsabgleich verwendet.
     startbildAktiv: STARTBILD_AKTIV,
     galeriebilder: START_GALERIEBILDER.map(({ bild }) => bild)
   };
-  document.addEventListener("DOMContentLoaded", () => initialisieren());
+  document.addEventListener("DOMContentLoaded", () => beiSeitenstart());
 })();

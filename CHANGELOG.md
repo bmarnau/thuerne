@@ -7,6 +7,9 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 
 ## [Unreleased]
 
+- Startfenster erscheint nur noch einmal pro Browser-Sitzung (`sessionStorage`), nicht mehr bei
+  jedem Wechsel zurück auf die Startseite. Cache-Kennung auf `20261203-2` erhöht.
+
 - Serviceseite: Backes-Termine und Terminübersicht 2026 durch den Hinweis „Im Januar
   veröffentlichen wir die neuen Termine“ ersetzt; der Adventsmarkt-Flyer ist durch den
   Rückblick mit Krippenbild ersetzt (Sprungmarke `#adventsmarkt` bleibt). Die abgelaufene
