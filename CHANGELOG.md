@@ -7,6 +7,18 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 
 ## [Unreleased]
 
+- Jahresausklang 2026: Startfenster zeigt nach dem Adventsmarkt bis 24.12. das Bild
+  „Weihnachtsbaum mit Krippe“ (`e6bild04`), danach „Frohe Weihnachten“ (bis 30.12.),
+  „Silvester“ und „Neujahr 2027“ (bis 6.1.2027) mit dekorativem Canvas-Feuerwerk
+  (entfällt bei „Bewegung reduzieren“); anschließend wieder Galeriebilder.
+  Einträge können eine eigene `kategorie` und `feuerwerk: true` tragen.
+- Startseite: Rückblick „4. Thürne-Adventsmarkt: ein voller Erfolg“ unter „Aktuelles“.
+- Galerie: acht Fotos vom Adventsmarkt (`e6bild02` bis `e6bild09`, ohne Metadaten,
+  1600 px) auch im Startbild-Pool (jetzt 54 Bilder).
+- `medien/eis-am-bach-2026-12.mp4` (Film von Bernd, SDR-H.264, ohne Standortdaten)
+  vorbereitet, noch nicht als Film des Monats eingebunden.
+- Cache-Kennung auf `20261203` erhöht (geändertes `js/start-hinweis.js` und `css/style.css`).
+
 - Sitzungsroutine: Abschnitt „Tagesstart und Tagesabschluss“ mit Projektprofil in
   `AGENTS.md` (werkzeugneutral, nach ADG `SITZUNGSROUTINE.md`), Ordner
   `docs/protokolle/` für Tagesprotokolle; der Ordner ist in `_config.yml` von

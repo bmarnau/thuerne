@@ -1,11 +1,43 @@
 # Dateien für den Webserver
 
-Stand: 5. November 2026 (Commit `3c129af`, Branch `feature/adventsmarkt-2026`)
+Stand: 3. Dezember 2026 (Branch `feature/jahresausklang-2026`)
 
 Der Webserver (Variomedia) wird von Hand bespielt. Dateien immer mit gleicher
 Ordnerstruktur hochladen; bereits vorhandene Dateien werden überschrieben.
 
-## Aktuelle Änderung hochladen (November 2026)
+## Aktuelle Änderung hochladen (Dezember 2026: Jahresausklang)
+
+Neu: Startfenster-Kette Adventszeit (bis 24.12.), Weihnachten (25.–30.12.),
+Silvester mit Feuerwerk (31.12.), Neujahr mit Feuerwerk (1.–6.1.2027), danach wieder
+Galeriebilder. Rückblick „4. Thürne-Adventsmarkt“ unter „Aktuelles“, acht neue
+Galeriebilder (`e6bild02` bis `e6bild09`), Film `eis-am-bach-2026-12.mp4`
+(noch nicht eingebunden) und neue Cache-Kennung (`?v=20261203`) auf allen Seiten.
+
+```text
+index.html
+css/style.css
+js/start-hinweis.js
+docs/datenschutz.html
+docs/galerie.html
+docs/gesundheit.html
+docs/impressum.html
+docs/kalender.html
+docs/kontakt.html
+docs/service.html
+bilder/e6bild02.jpg
+bilder/e6bild03.jpg
+bilder/e6bild04.jpg
+bilder/e6bild05.jpg
+bilder/e6bild06.jpg
+bilder/e6bild07.jpg
+bilder/e6bild08.jpg
+bilder/e6bild09.jpg
+```
+
+Der Film `medien/eis-am-bach-2026-12.mp4` wird erst hochgeladen, wenn er als
+Film des Monats eingebunden ist.
+
+## Frühere Änderung (November 2026, bereits hochgeladen)
 
 Geändert seit dem letzten Stand (`f7f930c`): Bild des Monats November,
 Herbstwanderung als Rückblick mit Galerieabschnitt, neuer Galerieabschnitt
