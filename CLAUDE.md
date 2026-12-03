@@ -35,6 +35,19 @@ Pflege (Termine, Rückblicke, Galerie, Bild/Film des Monats).
 - Das Repository ist öffentlich: weder Zugangsdaten noch Redaktions-PIN in `CLAUDE.md`,
   `AGENTS.md`, Skripten oder Dokumentation.
 
+## Vorschau (Claude-Artifact)
+
+- Es gibt eine private Vorschau der ganzen Seite als Claude-Artifact:
+  https://claude.ai/artifact/RT7Rxii4DzKFVu89kHiv7e (nur für den Eigentümer sichtbar).
+- Nach größeren Änderungen die Vorschau aktualisieren: Seite ohne `cloudflare/`, `tests/`,
+  `scripts/`, `licenses/` und Markdown-Dateien in einen Ordner kopieren und mit dem
+  Artifact-Werkzeug unter derselben URL erneut veröffentlichen (wegen der Größe von rund
+  70 MB in zwei Teilen: zuerst alles außer `bilder/`, dann `bilder/`).
+- Grenzen der Vorschau: Die Galerie holt ihre Reihenfolge live vom Server; Standortdaten,
+  Cloudflare-Worker und Redaktionsfunktionen laufen dort nicht. Für das Feuerwerk oder
+  zeitabhängige Startfenster-Einträge die Systemzeit des Rechners umstellen.
+- Die Vorschau ersetzt weder `npm test` noch den Upload auf den Webserver.
+
 ## Wichtige Anleitungen im Repo
 
 - `README.md` – Startfenster (`js/start-hinweis.js`) pflegen, Veranstaltungen eintragen
