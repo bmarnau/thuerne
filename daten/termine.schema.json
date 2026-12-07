@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.thuerne.de/daten/termine.schema.json",
+  "title": "Termine der Dörfergemeinschaft am Thürne (termine/v1)",
+  "type": "object",
+  "required": ["schema", "jahr", "stand", "termine"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "termine/v1" },
+    "jahr": { "type": "integer", "minimum": 2026, "maximum": 2100 },
+    "stand": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "hinweis": { "type": "string" },
+    "termine": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "titel", "kategorie", "beginn"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-[a-z0-9-]+$",
+            "description": "Eindeutig, beginnt mit JJJJ-MM, nie wiederverwenden (dient als UID der .ics-Datei)"
+          },
+          "titel": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "kategorie": { "enum": ["backes", "veranstaltung", "verein"] },
+          "beginn": {
+            "type": "string",
+            "description": "JJJJ-MM-TT für ganztägig, sonst JJJJ-MM-TTThh:mm (Ortszeit Europe/Berlin)",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2})?$"
+          },
+          "ende": {
+            "type": "string",
+            "description": "Wie beginn; bei Uhrzeit am selben Tag oder später",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2})?$"
+          },
+          "ort": { "type": "string", "maxLength": 120 },
+          "beschreibung": { "type": "string", "maxLength": 500 },
+          "link": { "type": "string", "description": "Relativer Pfad ab Webseiten-Wurzel oder https-URL" }
+        }
+      }
+    }
+  }
+}

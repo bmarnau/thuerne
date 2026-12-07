@@ -1,0 +1,7 @@
+{
+  "schema": "termine/v1",
+  "jahr": 2027,
+  "stand": "2026-12-07",
+  "hinweis": "Einzige Quelle der Termine 2027. Nach jeder Änderung: node scripts/ics-erzeugen.mjs",
+  "termine": []
+}
