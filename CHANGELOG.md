@@ -24,6 +24,9 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
     (wenn kein eigener Startfenster-Eintrag gilt) kommen aus der Termindatei.
   - Google-Kalender auf der Kalender-Seite und Link auf `termine2026.pdf` entfernt (TE-05);
     `.htaccess` setzt die Dateitypen für `.ics` und `.webmanifest`.
+  - Startfenster 1.–6.1.2027: Neujahrsgruß `bilder/neujahr-2027.jpg` (Gesundheit und Zuversicht,
+    Hinweis auf die App, Link auf „Thürne als App“); Flyer `e3bild01` und `e4bild08` nicht mehr als
+    Startbild (Ausnahmeliste `START_NICHT_ALS_STARTBILD`).
   - Offline-Anzeige (`sw.js`, `offline.html`): Kalender-Seite und Termindatei kommen immer zuerst
     vom Server, ohne Netz wird der zuletzt geladene Stand gezeigt (mit Hinweis „Stand vom …“);
     andere Seiten zeigen offline einen Hinweis mit Link zu den Terminen. Vorab gespeichert werden

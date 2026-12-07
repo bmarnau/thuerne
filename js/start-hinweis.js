@@ -76,12 +76,15 @@ const START_VERANSTALTUNGEN = [
     feuerwerk: true
   },
   {
+    // Neujahrsgruß mit Hinweis auf die neue App, gilt bis einschließlich Dreikönig (6.1.).
     kategorie: "Neujahr",
-    titel: "Frohes neues Jahr 2027!",
+    titel: "Gesundheit und Zuversicht für 2027",
     beginn: "2027-01-07T00:00:00+01:00",
-    bild: "bilder/e6bild03.jpg",
-    bildAlt: "Feuerkörbe und Lichter am Abend auf dem Thürne-Adventsmarkt",
-    text: "Danke für ein starkes Jahr 2026. 2027 melden wir uns wieder!",
+    bild: "bilder/neujahr-2027.jpg",
+    bildAlt: "Neujahrsgruß 2027: Wiese im Morgennebel am Thürne, darunter gute Wünsche und der Hinweis auf die neue Thürne-App",
+    text: "Allen Leserinnen und Lesern, ihren Familien und allen Menschen am Thürne wünschen wir ein gesundes, friedliches neues Jahr. Neu: Mit der Thürne-App hast du alle Termine immer dabei.",
+    link: "docs/kalender.html#app-installieren",
+    linkText: "Thürne als App installieren",
     feuerwerk: true
   }
 ];

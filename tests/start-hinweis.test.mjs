@@ -140,6 +140,13 @@ test("Kette der Jahresausklang-Einträge schaltet zeitlich ohne Lücke um", asyn
   assert.equal(titel("2026-12-31T00:00:00+01:00"), "Silvester");
   assert.equal(titel("2027-01-01T00:00:00+01:00"), "Neujahr");
   assert.equal(titel("2027-01-07T00:00:00+01:00"), undefined);
+
+  // Neujahrsgruß bis Dreikönig mit eigenem Bild und Link auf das App-Angebot.
+  const neujahr = dom.window.StartHinweis.naechsteVeranstaltung(new Date("2027-01-06T20:00:00+01:00"));
+  assert.equal(neujahr.bild, "bilder/neujahr-2027.jpg");
+  assert.equal(neujahr.link, "docs/kalender.html#app-installieren");
+  await dateiLesen("bilder/neujahr-2027.jpg", "latin1");
+  assert.match(await dateiLesen("docs/kalender.html"), /id="app-installieren"/);
   dom.window.close();
 });
 

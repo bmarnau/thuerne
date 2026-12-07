@@ -33,6 +33,7 @@ docs/service.html
 daten/termine-2027.json
 termine/          (alle .ics-Dateien; vorher node scripts/ics-erzeugen.mjs)
 .htaccess         (siehe Hinweis unten)
+bilder/neujahr-2027.jpg
 icons/app-192.png
 icons/app-512.png
 icons/app-maskable-512.png
