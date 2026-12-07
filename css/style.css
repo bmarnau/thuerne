@@ -993,6 +993,51 @@ footer {
   text-transform: uppercase;
 }
 
+.termin-beschreibung {
+  margin-top: 0.35rem;
+  color: #3d4a41;
+}
+
+.termin-ics {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.6rem;
+  padding: 0 1rem;
+  color: #205f3a;
+  border: 1px solid #2c7a4b;
+  border-radius: 22px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.termin-ics:hover,
+.termin-ics:focus-visible {
+  color: #fff;
+  background-color: #2c7a4b;
+}
+
+.termine-abo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  margin-block: 1rem 0;
+  padding: 0.85rem 1rem;
+  background-color: #fff8e1;
+  border: 1px solid #f9c74f;
+  border-radius: 9px;
+}
+
+.termine-abo[hidden] {
+  display: none;
+}
+
+.termine-abo a {
+  color: #205f3a;
+  font-weight: bold;
+}
+
 .keine-monatstermine {
   margin-bottom: 0;
   padding: 1rem;

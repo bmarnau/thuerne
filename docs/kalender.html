@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2c7a4b">
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Thürne">
   <title>Veranstaltungskalender – Dörfergemeinschaft am Thürne e. V.</title>
-  <link rel="stylesheet" href="../css/style.css?v=20261203-3">
-  <link rel="stylesheet" href="../css/cookie.css?v=20261203-3">
-  <script defer src="../js/script.js?v=20261203-3"></script>
-  <script defer src="../js/kalender.js?v=20261203-3"></script>
+  <link rel="stylesheet" href="../css/style.css?v=20261207-1">
+  <link rel="stylesheet" href="../css/cookie.css?v=20261207-1">
+  <script defer src="../js/script.js?v=20261207-1"></script>
+  <script defer src="../js/kalender.js?v=20261207-1"></script>
 </head>
 <body class="kalender-body">
   <header>
@@ -93,6 +98,22 @@
           </article>
         </div>
       </div>
+
+      <!--
+        TERMINE AB 2027: Nicht mehr hier eintragen, sondern in daten/termine-2027.json
+        (danach node scripts/ics-erzeugen.mjs). Das Skript baut daraus die Monatsgruppen.
+      -->
+      <div id="termine-aus-datei" data-quelle="../daten/termine-2027.json" data-ics-ordner="../termine/"></div>
+
+      <p id="termine-abo" class="termine-abo" hidden>
+        <a id="termine-abo-link" href="../termine/thuerne-2027.ics">Alle Termine 2027 abonnieren</a>
+        <span>Neue Termine erscheinen dann von selbst in Ihrem Kalender.</span>
+      </p>
+
+      <p id="termine-fehler" class="keine-monatstermine" role="status" hidden>
+        Die Termine konnten gerade nicht geladen werden. Bitte die Seite später neu laden oder uns über
+        <a href="kontakt.html">Kontakt</a> fragen.
+      </p>
 
       <p id="keine-monatstermine" class="keine-monatstermine" hidden>
         Derzeit sind keine zukünftigen Veranstaltungen eingetragen. Im Januar veröffentlichen wir die neuen Termine.
