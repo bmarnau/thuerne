@@ -26,6 +26,7 @@
     Nach einer Änderung an js/start-hinweis.js den Wert hinter ?v= erhöhen.
     Dadurch laden Browser den neuen Startbild-Pool und Schalter zuverlässig.
   -->
+  <script defer src="js/termine.js?v=20261207-1"></script>
   <script defer src="js/start-hinweis.js?v=20261207-1"></script>
 </head>
 <body>
@@ -372,7 +373,7 @@
     js/start-hinweis.js geändert. Dieses neutrale HTML-Grundgerüst muss beim
     Austausch einer Einladung nicht bearbeitet werden.
   -->
-  <dialog id="start-hinweis" class="start-hinweis" aria-labelledby="start-hinweis-titel">
+  <dialog id="start-hinweis" class="start-hinweis" aria-labelledby="start-hinweis-titel" data-termine-quelle="daten/termine-2027.json">
     <article class="start-hinweis-inhalt">
       <button
         type="button"

@@ -19,7 +19,7 @@ const daten = {
 // Lädt docs/kalender.html mit fester Uhrzeit und einem vorgegebenen fetch-Verhalten.
 async function kalenderLaden({ heute, fetch }) {
   const html = await dateiLesen("docs/kalender.html");
-  const skript = await dateiLesen("js/kalender.js");
+  const skripte = [await dateiLesen("js/termine.js"), await dateiLesen("js/kalender.js")];
   const dom = new JSDOM(html, {
     runScripts: "outside-only",
     url: "https://www.thuerne.de/docs/kalender.html"
@@ -33,7 +33,7 @@ async function kalenderLaden({ heute, fetch }) {
   };
   window.fetch = fetch;
   window.console.warn = () => {};
-  window.eval(skript);
+  skripte.forEach((skript) => window.eval(skript));
   window.document.dispatchEvent(new window.Event("DOMContentLoaded", { bubbles: true }));
   await window.KalenderTermine.geladen;
   return dom;

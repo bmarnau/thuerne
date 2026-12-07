@@ -12,7 +12,9 @@
   <link rel="stylesheet" href="../css/style.css?v=20261207-1">
   <link rel="stylesheet" href="../css/cookie.css?v=20261207-1">
   <script defer src="../js/script.js?v=20261207-1"></script>
+  <script defer src="../js/termine.js?v=20261207-1"></script>
   <script defer src="../js/kalender.js?v=20261207-1"></script>
+  <script defer src="../js/app-installieren.js?v=20261207-1"></script>
 </head>
 <body class="kalender-body">
   <header>
@@ -107,7 +109,7 @@
 
       <p id="termine-abo" class="termine-abo" hidden>
         <a id="termine-abo-link" href="../termine/thuerne-2027.ics">Alle Termine 2027 abonnieren</a>
-        <span>Neue Termine erscheinen dann von selbst in Ihrem Kalender.</span>
+        <span>Neue Termine erscheinen dann von selbst in deinem Kalender.</span>
       </p>
 
       <p id="termine-fehler" class="keine-monatstermine" role="status" hidden>
@@ -120,30 +122,27 @@
       </p>
     </section>
 
-    <section class="vollstaendiger-kalender" aria-labelledby="vollstaendiger-kalender-ueberschrift">
-      <h2 id="vollstaendiger-kalender-ueberschrift">Vollständiger Kalender</h2>
+    <section class="app-installieren" id="app-installieren" aria-labelledby="app-ueberschrift">
+      <p class="seiten-kategorie">Neu ab 2027</p>
+      <h2 id="app-ueberschrift">Thürne als App</h2>
       <p>
-        Der externe Google-Kalender wird erst geladen, wenn du ihn ausdrücklich öffnest.
-        Dabei wird eine Verbindung zu Google hergestellt und deine IP-Adresse kann übertragen werden.
-        Weitere Informationen findest du in unserer
-        <a href="datenschutz.html">Datenschutzerklärung</a>.
+        Leg dir die Thürne-Seite als App auf den Startbildschirm: Ein Tipp, und du siehst die
+        nächsten Termine. Ohne App Store, ohne Anmeldung, immer aktuell.
       </p>
-
-      <button
-        id="kalender-laden"
-        class="kalender-button"
-        type="button"
-        aria-controls="kalender-container"
-        aria-expanded="false"
-        data-kalender-url="https://calendar.google.com/calendar/embed?src=info%40berndmarnau.de&amp;ctz=Europe%2FBerlin">
-        Google-Kalender laden
-      </button>
-
-      <div id="kalender-container" class="kalender-container responsiveCal hidden"></div>
-
-      <noscript>
-        <p>Zum Einblenden des externen Kalenders muss JavaScript aktiviert sein.</p>
-      </noscript>
+      <button id="app-installieren-knopf" class="kalender-button" type="button" hidden>App installieren</button>
+      <div id="app-anleitung-ios" hidden>
+        <p>So geht es auf dem iPhone oder iPad (in Safari):</p>
+        <ol class="app-schritte">
+          <li>Unten auf <strong>Teilen</strong> tippen (Quadrat mit Pfeil nach oben).</li>
+          <li><strong>Zum Home-Bildschirm</strong> wählen.</li>
+          <li>Oben rechts auf <strong>Hinzufügen</strong> tippen.</li>
+        </ol>
+      </div>
+      <p id="app-anleitung-allgemein">
+        So geht es: Im Browser-Menü <strong>App installieren</strong> oder
+        <strong>Zum Startbildschirm hinzufügen</strong> wählen.
+      </p>
+      <p id="app-installiert" hidden>Fertig! Du findest Thürne jetzt auf deinem Startbildschirm.</p>
     </section>
   </main>
 

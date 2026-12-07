@@ -407,6 +407,30 @@ const START_GALERIEGRUPPEN = [
     naechstesBild();
   }
 
+  const TERMIN_VORLAUF_TAGE = 30;
+
+  async function naechstenTerminZeigen(dialog, elemente, jetzt) {
+    const quelle = dialog.dataset.termineQuelle;
+    const T = window.ThuerneTermine;
+    if (!quelle || !T) return null;
+    try {
+      const grenze = new Date(jetzt.getTime() + TERMIN_VORLAUF_TAGE * 24 * 60 * 60 * 1000);
+      const termin = T.kuenftige(await T.laden(quelle, window), jetzt)
+        .find((eintrag) => new Date(`${eintrag.beginn.slice(0, 10)}T00:00:00`) <= grenze);
+      if (!termin) return null;
+      inhaltEintragen(elemente, {
+        kategorie: "Nächster Termin",
+        titel: termin.titel,
+        text: T.langText(termin),
+        link: "docs/kalender.html",
+        linkText: "Alle Termine ansehen"
+      });
+      return termin;
+    } catch {
+      return null;
+    }
+  }
+
   function initialisieren({ jetzt = new Date(), zufall = Math.random } = {}) {
     const dialog = document.getElementById("start-hinweis");
     if (!dialog || dialog.dataset.initialisiert === "true") return null;
@@ -453,6 +477,13 @@ const START_GALERIEGRUPPEN = [
       bildMitReserveLaden(elemente, galeriebilderMischen(zufall), true);
     }
 
+    /*
+      Ohne eigenen Eintrag oben wird der nächste Termin aus der Termindatei
+      (daten/termine-JJJJ.json) nachgeladen und über dem Galeriebild genannt.
+      Schlägt das fehl, bleibt der Galerietext stehen.
+    */
+    const terminGeladen = veranstaltung ? Promise.resolve(null) : naechstenTerminZeigen(dialog, elemente, jetzt);
+
     const schliessen = () => {
       if (typeof dialog.close === "function") {
         dialog.close();
@@ -475,7 +506,7 @@ const START_GALERIEGRUPPEN = [
     }
 
     elemente.schliessen.focus();
-    return { typ: veranstaltung ? "veranstaltung" : "galerie", dialog };
+    return { typ: veranstaltung ? "veranstaltung" : "galerie", dialog, terminGeladen };
   }
 
   /*

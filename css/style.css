@@ -927,14 +927,14 @@ footer {
 }
 
 .monatskalender,
-.vollstaendiger-kalender {
+.app-installieren {
   padding: 2rem;
   background-color: #eef4ef;
   border-radius: 12px;
 }
 
 .monatskalender-kopf h2,
-.vollstaendiger-kalender h2 {
+.app-installieren h2 {
   margin-top: 0;
 }
 
@@ -1029,6 +1029,9 @@ footer {
   border-radius: 9px;
 }
 
+.app-installieren [hidden],
+.app-installieren[hidden],
+.backes-termine[hidden],
 .termine-abo[hidden] {
   display: none;
 }
@@ -1045,7 +1048,7 @@ footer {
   border-radius: 8px;
 }
 
-.vollstaendiger-kalender {
+.app-installieren {
   background-color: #fff;
   border: 1px solid #d8e2da;
 }
@@ -1219,7 +1222,7 @@ footer {
 
 @media (max-width: 650px) {
   .monatskalender,
-  .vollstaendiger-kalender {
+  .app-installieren {
     padding: 1.25rem;
   }
 }
@@ -1776,4 +1779,43 @@ nav ul li a[aria-current="page"] {
   position: absolute;
   z-index: 1;
   pointer-events: none;
+}
+
+/* Thürne als App (Kalender-Seite) und Backes-Termine (Serviceseite) */
+.app-installieren .kalender-button {
+  min-height: 44px;
+}
+
+.app-schritte {
+  margin: 0.5rem 0 0;
+  padding-left: 1.4rem;
+  line-height: 1.6;
+}
+
+.backes-termine {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.backes-termine li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+  background-color: #fff;
+  border: 1px solid #d8e2da;
+  border-radius: 9px;
+}
+
+.backes-termine .termin-ics {
+  margin-top: 0;
+}
+
+.backes-kalender-link {
+  margin-top: 0.75rem;
 }
