@@ -1,6 +1,6 @@
 # Dateien für den Webserver
 
-Stand: 3. Dezember 2026 (Branch `feature/jahresausklang-2026`)
+Stand: 7. Dezember 2026 (Branch `feature/webapp-termine-2027`)
 
 Der Webserver (Variomedia) wird von Hand bespielt. Dateien immer mit gleicher
 Ordnerstruktur hochladen; bereits vorhandene Dateien werden überschrieben.
@@ -35,7 +35,7 @@ icons/favicon-32.png
 Vor dem ersten Upload prüfen, ob Variomedia `.ics` als `text/calendar` und `.webmanifest` als
 `application/manifest+json` ausliefert (sonst per `.htaccess` mit `AddType` nachtragen).
 
-## Aktuelle Änderung hochladen (Dezember 2026: Jahresausklang)
+## Frühere Änderung (Dezember 2026: Jahresausklang, hochgeladen; `bilder/huhn.jpg` auf dem Server gelöscht)
 
 Neu: Startfenster-Kette Adventszeit (bis 24.12.), Weihnachten (25.–30.12.),
 Silvester mit Feuerwerk (31.12.), Neujahr mit Feuerwerk (1.–6.1.2027), danach wieder
@@ -70,7 +70,7 @@ Serviceseite (`docs/service.html`) und Startseite (`index.html`) enthalten zusä
 vom 3. Dezember (Terminhinweis, Adventsmarkt-Rückblick). `docs/termine2026.pdf` bleibt bis zum
 Jahresende verlinkt.
 
-Auf dem Server kann `bilder/huhn.jpg` gelöscht werden (Bild wurde nach `medien/` verschoben).
+`bilder/huhn.jpg` wurde auf dem Server gelöscht (Bild liegt jetzt in `medien/`).
 
 ## Frühere Änderung (November 2026, bereits hochgeladen)
 
