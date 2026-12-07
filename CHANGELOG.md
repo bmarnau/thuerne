@@ -7,6 +7,34 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 
 ## [Unreleased]
 
+- Webapp und Termine 2027 (Entwurf, Upload zum 1. Januar 2027 geplant):
+  - `daten/termine-2027.json` ist die einzige Quelle der Termine ab 2027 (Schema
+    `daten/termine.schema.json`, Prüfung in `scripts/termine-lib.mjs`). Die Kalender-Seite baut
+    daraus die Monatsgruppen; lädt die Datei nicht, erscheint ein Hinweis mit Kontakt-Link.
+  - `scripts/ics-erzeugen.mjs` erzeugt `termine/<id>.ics` je Termin („In meinen Kalender“) und
+    `termine/thuerne-2027.ics` als Jahres-Abo (webcal); `.gitattributes` hält CRLF für `.ics`.
+  - `manifest.webmanifest` (Start auf der Kalender-Seite, Schnellzugriffe Termine, Backes,
+    Startseite), vorläufige App-Symbole und Favicon unter `icons/` (werden durch das Vereinslogo
+    ersetzt); alle Seiten verweisen darauf. Cache-Kennung auf `20261207-1` erhöht.
+  - Neue Tests: `tests/termine.test.mjs`, `tests/kalender-termine.test.mjs`, `tests/webapp.test.mjs`.
+  - Abschnitt „Thürne als App“ auf der Kalender-Seite (`js/app-installieren.js`): Knopf „App
+    installieren“ auf Android, Kurzanleitung auf iPhone/iPad, ausgeblendet in der installierten App.
+  - Gemeinsame Termin-Hilfen in `js/termine.js`; Backes-Termine auf der Serviceseite
+    (`js/service-termine.js`) und der nächste Termin der kommenden 30 Tage im Startfenster
+    (wenn kein eigener Startfenster-Eintrag gilt) kommen aus der Termindatei.
+  - Google-Kalender auf der Kalender-Seite und Link auf `termine2026.pdf` entfernt (TE-05);
+    `.htaccess` setzt die Dateitypen für `.ics` und `.webmanifest`.
+  - Ohne Termine 2027 zeigen Kalender und Serviceseite nur den Hinweis „… veröffentlichen wir in
+    Kürze“, kein Abo und keine leeren Listen; das Startfenster zeigt ab 7.1. dann ein Galeriebild.
+  - Startfenster 1.–6.1.2027: Neujahrsgruß `bilder/neujahr-2027.jpg` (Gesundheit und Zuversicht,
+    Hinweis auf die App, Link auf „Thürne als App“); Flyer `e3bild01` und `e4bild08` nicht mehr als
+    Startbild (Ausnahmeliste `START_NICHT_ALS_STARTBILD`).
+  - Offline-Anzeige (`sw.js`, `offline.html`): Kalender-Seite und Termindatei kommen immer zuerst
+    vom Server, ohne Netz wird der zuletzt geladene Stand gezeigt (mit Hinweis „Stand vom …“);
+    andere Seiten zeigen offline einen Hinweis mit Link zu den Terminen. Vorab gespeichert werden
+    unter 1 MB, keine Bilder oder Filme. Notausschalter `AKTIV` in `sw.js`; `js/script.js` meldet
+    den Service Worker an.
+
 - Projektpflege: Arbeitsordner einheitlich `C:\dev\thuerne` (AGENTS.md); veralteter Hinweis auf den
   Branch `galerie-oberflaeche-wiederherstellen` in CLAUDE.md durch „Feature-Branch von `main`“ ersetzt.
 

@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2c7a4b">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Thürne">
   <title>Startseite – Dörfergemeinschaft am Thürne e. V.</title>
   <!--
     TECHNISCHER HINWEIS:
@@ -10,18 +15,19 @@
     Änderung anpassen. So lädt der Browser die neue Fassung statt einer alten
     Datei aus seinem Zwischenspeicher.
   -->
-  <link rel="stylesheet" href="css/style.css?v=20261203-3">
-  <link rel="stylesheet" href="css/cookie.css?v=20261203-3">
-  <link rel="stylesheet" href="css/wartungsmenue.css?v=20261203-3">
-  <script defer src="js/script.js?v=20261203-3"></script>
-  <script defer src="js/wartungsmenue.js?v=20261203-3"></script>
+  <link rel="stylesheet" href="css/style.css?v=20261207-1">
+  <link rel="stylesheet" href="css/cookie.css?v=20261207-1">
+  <link rel="stylesheet" href="css/wartungsmenue.css?v=20261207-1">
+  <script defer src="js/script.js?v=20261207-1"></script>
+  <script defer src="js/wartungsmenue.js?v=20261207-1"></script>
   <!-- Veranstaltungen und Ersatzbilder werden redaktionell in dieser Datei gepflegt. -->
   <!--
     REDAKTIONSHINWEIS:
     Nach einer Änderung an js/start-hinweis.js den Wert hinter ?v= erhöhen.
     Dadurch laden Browser den neuen Startbild-Pool und Schalter zuverlässig.
   -->
-  <script defer src="js/start-hinweis.js?v=20261203-3"></script>
+  <script defer src="js/termine.js?v=20261207-1"></script>
+  <script defer src="js/start-hinweis.js?v=20261207-1"></script>
 </head>
 <body>
   <header>
@@ -367,7 +373,7 @@
     js/start-hinweis.js geändert. Dieses neutrale HTML-Grundgerüst muss beim
     Austausch einer Einladung nicht bearbeitet werden.
   -->
-  <dialog id="start-hinweis" class="start-hinweis" aria-labelledby="start-hinweis-titel">
+  <dialog id="start-hinweis" class="start-hinweis" aria-labelledby="start-hinweis-titel" data-termine-quelle="daten/termine-2027.json">
     <article class="start-hinweis-inhalt">
       <button
         type="button"

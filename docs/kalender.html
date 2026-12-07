@@ -3,11 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2c7a4b">
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Thürne">
   <title>Veranstaltungskalender – Dörfergemeinschaft am Thürne e. V.</title>
-  <link rel="stylesheet" href="../css/style.css?v=20261203-3">
-  <link rel="stylesheet" href="../css/cookie.css?v=20261203-3">
-  <script defer src="../js/script.js?v=20261203-3"></script>
-  <script defer src="../js/kalender.js?v=20261203-3"></script>
+  <link rel="stylesheet" href="../css/style.css?v=20261207-1">
+  <link rel="stylesheet" href="../css/cookie.css?v=20261207-1">
+  <script defer src="../js/script.js?v=20261207-1"></script>
+  <script defer src="../js/termine.js?v=20261207-1"></script>
+  <script defer src="../js/kalender.js?v=20261207-1"></script>
+  <script defer src="../js/app-installieren.js?v=20261207-1"></script>
 </head>
 <body class="kalender-body">
   <header>
@@ -94,35 +101,50 @@
         </div>
       </div>
 
+      <!--
+        TERMINE AB 2027: Nicht mehr hier eintragen, sondern in daten/termine-2027.json
+        (danach node scripts/ics-erzeugen.mjs). Das Skript baut daraus die Monatsgruppen.
+      -->
+      <div id="termine-aus-datei" data-quelle="../daten/termine-2027.json" data-ics-ordner="../termine/"></div>
+
+      <p id="termine-abo" class="termine-abo" hidden>
+        <a id="termine-abo-link" href="../termine/thuerne-2027.ics">Alle Termine 2027 abonnieren</a>
+        <span>Neue Termine erscheinen dann von selbst in deinem Kalender.</span>
+      </p>
+
+      <p id="termine-offline" class="keine-monatstermine" role="status" hidden></p>
+
+      <p id="termine-fehler" class="keine-monatstermine" role="status" hidden>
+        Die Termine konnten gerade nicht geladen werden. Bitte die Seite später neu laden oder uns über
+        <a href="kontakt.html">Kontakt</a> fragen.
+      </p>
+
       <p id="keine-monatstermine" class="keine-monatstermine" hidden>
-        Derzeit sind keine zukünftigen Veranstaltungen eingetragen. Im Januar veröffentlichen wir die neuen Termine.
+        Die Termine 2027 stellen wir gerade zusammen und veröffentlichen sie in Kürze hier. Mit der Thürne-App siehst du sie dann sofort.
       </p>
     </section>
 
-    <section class="vollstaendiger-kalender" aria-labelledby="vollstaendiger-kalender-ueberschrift">
-      <h2 id="vollstaendiger-kalender-ueberschrift">Vollständiger Kalender</h2>
+    <section class="app-installieren" id="app-installieren" aria-labelledby="app-ueberschrift">
+      <p class="seiten-kategorie">Neu ab 2027</p>
+      <h2 id="app-ueberschrift">Thürne als App</h2>
       <p>
-        Der externe Google-Kalender wird erst geladen, wenn du ihn ausdrücklich öffnest.
-        Dabei wird eine Verbindung zu Google hergestellt und deine IP-Adresse kann übertragen werden.
-        Weitere Informationen findest du in unserer
-        <a href="datenschutz.html">Datenschutzerklärung</a>.
+        Leg dir die Thürne-Seite als App auf den Startbildschirm: Ein Tipp, und du siehst die
+        nächsten Termine. Ohne App Store, ohne Anmeldung, immer aktuell.
       </p>
-
-      <button
-        id="kalender-laden"
-        class="kalender-button"
-        type="button"
-        aria-controls="kalender-container"
-        aria-expanded="false"
-        data-kalender-url="https://calendar.google.com/calendar/embed?src=info%40berndmarnau.de&amp;ctz=Europe%2FBerlin">
-        Google-Kalender laden
-      </button>
-
-      <div id="kalender-container" class="kalender-container responsiveCal hidden"></div>
-
-      <noscript>
-        <p>Zum Einblenden des externen Kalenders muss JavaScript aktiviert sein.</p>
-      </noscript>
+      <button id="app-installieren-knopf" class="kalender-button" type="button" hidden>App installieren</button>
+      <div id="app-anleitung-ios" hidden>
+        <p>So geht es auf dem iPhone oder iPad (in Safari):</p>
+        <ol class="app-schritte">
+          <li>Unten auf <strong>Teilen</strong> tippen (Quadrat mit Pfeil nach oben).</li>
+          <li><strong>Zum Home-Bildschirm</strong> wählen.</li>
+          <li>Oben rechts auf <strong>Hinzufügen</strong> tippen.</li>
+        </ol>
+      </div>
+      <p id="app-anleitung-allgemein">
+        So geht es: Im Browser-Menü <strong>App installieren</strong> oder
+        <strong>Zum Startbildschirm hinzufügen</strong> wählen.
+      </p>
+      <p id="app-installiert" hidden>Fertig! Du findest Thürne jetzt auf deinem Startbildschirm.</p>
     </section>
   </main>
 

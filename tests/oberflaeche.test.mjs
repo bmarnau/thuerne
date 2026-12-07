@@ -29,22 +29,12 @@ test("Navigation, Cookie-Hinweis und Nach-oben-Schaltfläche funktionieren", asy
   dom.window.close();
 });
 
-test("Kalender wird erst nach Zustimmung eingebettet und wieder ausgeblendet", async () => {
-  const dom = await seiteLaden("docs/kalender.html", ["js/kalender.js"]);
-  const { document } = dom.window;
-  const schalter = document.getElementById("kalender-laden");
-  const container = document.getElementById("kalender-container");
-
-  assert.equal(container.querySelector("iframe"), null);
-  schalter.click();
-  assert.ok(container.querySelector("iframe"));
-  assert.equal(schalter.getAttribute("aria-expanded"), "true");
-  assert.ok(!container.classList.contains("hidden"));
-
-  schalter.click();
-  assert.equal(schalter.getAttribute("aria-expanded"), "false");
-  assert.ok(container.classList.contains("hidden"));
-  dom.window.close();
+test("TE-05: Google-Kalender und Terminübersicht 2026 sind zum 1.1.2027 entfernt", async () => {
+  const kalender = await dateiLesen("docs/kalender.html");
+  const service = await dateiLesen("docs/service.html");
+  assert.doesNotMatch(kalender, /calendar\.google\.com|kalender-laden/);
+  assert.doesNotMatch(service, /termine2026\.pdf/);
+  assert.match(service, /href="kalender\.html"/);
 });
 
 test("Service-Padlets lassen sich öffnen und schließen", async () => {
@@ -52,7 +42,7 @@ test("Service-Padlets lassen sich öffnen und schließen", async () => {
   const { document } = dom.window;
 
   // Ohne veröffentlichte Backtermine zeigt der Schalter, dass es keinen neuen Termin gibt.
-  assert.match(document.querySelector(".termine-hinweis").textContent, /Im Januar/);
+  assert.match(document.querySelector(".termine-hinweis").textContent, /Backtage 2027 veröffentlichen wir in Kürze/);
   assert.equal(
     document.getElementById("padlet-toggle").textContent.trim(),
     "Brotbacken – derzeit kein neuer Backtermin"
@@ -149,9 +139,7 @@ test("Adventsmarkt 2026 ist auf Start- und Serviceseite als Rückblick mit Fotos
   assert.equal(startseite.window.document.querySelector('a[href="docs/service.html#adventsmarkt"]'), null);
   assert.ok(service.getElementById("adventsmarkt"));
   assert.ok(service.querySelector('a[href="galerie.html#galerie-adventsmarkt-2026"] img[src="../bilder/e6bild04.jpg"]'));
-  assert.match(service.getElementById("backtermine").textContent, /Im Januar veröffentlichen wir hier die neuen Termine/);
-  // Die Terminübersicht 2026 bleibt bis zum Jahresende verlinkt (im Januar entfernen).
-  assert.ok(service.querySelector('a[href="./termine2026.pdf"]'));
+  assert.match(service.getElementById("backtermine").textContent, /Backtage 2027 veröffentlichen wir in Kürze hier/);
 
   startseite.window.close();
   serviceseite.window.close();

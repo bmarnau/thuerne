@@ -56,11 +56,15 @@ test("Startbild-Pool enthält den vollständigen nummerierten Galeriebestand", a
     .map((datei) => `bilder/${datei}`)
     .sort();
   const startbildPool = [...dom.window.StartHinweis.galeriebilder].sort();
+  const ausgenommen = [...dom.window.StartHinweis.nichtAlsStartbild];
 
-  // Der exakte Mengenvergleich erkennt neue, fehlende und doppelte Einträge.
-  assert.deepEqual(startbildPool, vorhandeneGaleriebilder);
+  // Jedes nummerierte Galeriebild steht genau einmal: im Pool oder in der Ausnahmeliste.
+  assert.deepEqual([...startbildPool, ...ausgenommen].sort(), vorhandeneGaleriebilder);
   assert.equal(new Set(startbildPool).size, startbildPool.length);
-  assert.equal(startbildPool.length, 54);
+  assert.ok(!startbildPool.some((bild) => ausgenommen.includes(bild)));
+  assert.ok(ausgenommen.includes("bilder/e4bild08.jpeg"), "Flyer von 2023 nicht als Startbild");
+  assert.ok(ausgenommen.includes("bilder/e3bild01.jpg"), "Flyer Pflanzenbörse nicht als Startbild");
+  assert.equal(startbildPool.length, 52);
   dom.window.close();
 });
 
@@ -136,6 +140,13 @@ test("Kette der Jahresausklang-Einträge schaltet zeitlich ohne Lücke um", asyn
   assert.equal(titel("2026-12-31T00:00:00+01:00"), "Silvester");
   assert.equal(titel("2027-01-01T00:00:00+01:00"), "Neujahr");
   assert.equal(titel("2027-01-07T00:00:00+01:00"), undefined);
+
+  // Neujahrsgruß bis Dreikönig mit eigenem Bild und Link auf das App-Angebot.
+  const neujahr = dom.window.StartHinweis.naechsteVeranstaltung(new Date("2027-01-06T20:00:00+01:00"));
+  assert.equal(neujahr.bild, "bilder/neujahr-2027.jpg");
+  assert.equal(neujahr.link, "docs/kalender.html#app-installieren");
+  await dateiLesen("bilder/neujahr-2027.jpg", "latin1");
+  assert.match(await dateiLesen("docs/kalender.html"), /id="app-installieren"/);
   dom.window.close();
 });
 

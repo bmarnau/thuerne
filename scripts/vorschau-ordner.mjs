@@ -8,7 +8,8 @@ import { fileURLToPath } from "node:url";
 
 const projekt = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ziel = path.join(projekt, "vorschau-build");
-const NUR_ORDNER = ["assets", "bilder", "css", "docs", "fonts", "images", "js", "medien"];
+const NUR_ORDNER = ["assets", "bilder", "css", "daten", "docs", "fonts", "icons", "images", "js", "medien", "termine"];
+const EINZELDATEIEN = ["manifest.webmanifest", "sw.js", "offline.html"];
 const AUSGESCHLOSSEN = [/\.md$/i, /^docs\/protokolle\//];
 
 function dateien(ordner, relativ = "") {
@@ -21,6 +22,9 @@ function dateien(ordner, relativ = "") {
 rmSync(ziel, { recursive: true, force: true });
 mkdirSync(ziel, { recursive: true });
 cpSync(path.join(projekt, "index.html"), path.join(ziel, "index.html"));
+for (const datei of EINZELDATEIEN) {
+  if (existsSync(path.join(projekt, datei))) cpSync(path.join(projekt, datei), path.join(ziel, datei));
+}
 for (const ordner of NUR_ORDNER) {
   if (existsSync(path.join(projekt, ordner))) {
     cpSync(path.join(projekt, ordner), path.join(ziel, ordner), { recursive: true });

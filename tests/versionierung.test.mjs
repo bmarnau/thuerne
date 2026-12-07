@@ -11,7 +11,8 @@ const htmlDateien = [
   "docs/impressum.html",
   "docs/kalender.html",
   "docs/kontakt.html",
-  "docs/service.html"
+  "docs/service.html",
+  "offline.html"
 ];
 
 function regulaererAusdruckText(text) {

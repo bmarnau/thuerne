@@ -58,7 +58,8 @@ Pflege (Termine, Rückblicke, Galerie, Bild/Film des Monats).
   (Stand 3. Dezember 2026: vier Signal-Bilder vom 2.8., ein Signal-Bild vom 5.10. und das
   Eichhörnchen-Foto vom Oktober). Nicht committen, nicht veröffentlichen. Vor einer Verwendung
   EXIF-/GPS-Daten entfernen, Einwilligung klären und die Gallery-Regeln beachten.
-- Nächste Version der Seite: Januar 2027 (neue Termine, Link zur Terminübersicht 2026 entfernen).
+- Nächste Version der Seite: Upload am 30./31.12.2026 (Webapp, Termine 2027, Neujahrsgruß 1.–6.1.;
+  Link zur Terminübersicht 2026 ist darin schon entfernt). Merge des PR bis 29.12.
 
 ## Wichtige Anleitungen im Repo
 
@@ -71,9 +72,14 @@ Pflege (Termine, Rückblicke, Galerie, Bild/Film des Monats).
 
 ## Regeln, die leicht vergessen werden
 
+- Termine ab 2027 nur in `daten/termine-2027.json` pflegen (nicht in `docs/kalender.html`), danach
+  `node scripts/ics-erzeugen.mjs` ausführen; `tests/termine.test.mjs` prüft Datei und `termine/`.
 - Nach Änderungen an CSS/JS die Cache-Kennung (`?v=...` bzw.
   `siteMetadata.cacheVersion` in `package.json`) erhöhen; `tests/versionierung.test.mjs`
-  prüft die Konsistenz.
+  prüft die Konsistenz. Dieselbe Kennung steht in `sw.js` (`VERSION`, geprüft von
+  `tests/offline.test.mjs`); `sw.js` dann immer mit hochladen.
+- Offline-Anzeige abschalten (Notfall): in `sw.js` `AKTIV = false` setzen und nur `sw.js`
+  hochladen.
 - Neue Galeriebilder zusätzlich in `START_GALERIEGRUPPEN` in `js/start-hinweis.js`
   eintragen; vorhandene Abschnitts-IDs und Nummernkreise nie wiederverwenden.
 - Neue Pflege-/Entwicklungsdateien in `_config.yml` unter `exclude` aufnehmen, damit
