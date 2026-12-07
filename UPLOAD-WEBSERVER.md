@@ -16,6 +16,10 @@ index.html
 manifest.webmanifest
 css/style.css
 js/kalender.js
+js/termine.js
+js/app-installieren.js
+js/service-termine.js
+js/start-hinweis.js
 docs/datenschutz.html
 docs/galerie.html
 docs/gesundheit.html
@@ -138,7 +142,7 @@ hochladen:
 | `index.html` | Startseite |
 | `docs/` | Unterseiten (`*.html`) und PDF-Dokumente |
 | `css/` | `style.css`, `cookie.css`, `wartungsmenue.css` |
-| `js/` | `script.js`, `start-hinweis.js`, `galerie.js`, `kalender.js`, `service.js`, `wartungsmenue.js` |
+| `js/` | `script.js`, `start-hinweis.js`, `galerie.js`, `kalender.js`, `service.js`, `wartungsmenue.js`, `termine.js`, `app-installieren.js`, `service-termine.js` |
 | `bilder/` | Galeriebilder (`a…bild…`, `e…bild…`), Flyer und weitere Bilder |
 | `medien/` | Bild und Film des Monats |
 | `assets/icons/` | Symbole für Facebook und Instagram |

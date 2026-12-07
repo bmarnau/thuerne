@@ -17,6 +17,13 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
     Startseite), vorläufige App-Symbole und Favicon unter `icons/` (werden durch das Vereinslogo
     ersetzt); alle Seiten verweisen darauf. Cache-Kennung auf `20261207-1` erhöht.
   - Neue Tests: `tests/termine.test.mjs`, `tests/kalender-termine.test.mjs`, `tests/webapp.test.mjs`.
+  - Abschnitt „Thürne als App“ auf der Kalender-Seite (`js/app-installieren.js`): Knopf „App
+    installieren“ auf Android, Kurzanleitung auf iPhone/iPad, ausgeblendet in der installierten App.
+  - Gemeinsame Termin-Hilfen in `js/termine.js`; Backes-Termine auf der Serviceseite
+    (`js/service-termine.js`) und der nächste Termin der kommenden 30 Tage im Startfenster
+    (wenn kein eigener Startfenster-Eintrag gilt) kommen aus der Termindatei.
+  - Google-Kalender auf der Kalender-Seite und Link auf `termine2026.pdf` entfernt (TE-05);
+    `.htaccess` setzt die Dateitypen für `.ics` und `.webmanifest`.
 
 - Projektpflege: Arbeitsordner einheitlich `C:\dev\thuerne` (AGENTS.md); veralteter Hinweis auf den
   Branch `galerie-oberflaeche-wiederherstellen` in CLAUDE.md durch „Feature-Branch von `main`“ ersetzt.
