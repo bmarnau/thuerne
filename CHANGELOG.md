@@ -7,6 +7,17 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 
 ## [Unreleased]
 
+- Webapp und Termine 2027 (Entwurf, Upload zum 1. Januar 2027 geplant):
+  - `daten/termine-2027.json` ist die einzige Quelle der Termine ab 2027 (Schema
+    `daten/termine.schema.json`, Prüfung in `scripts/termine-lib.mjs`). Die Kalender-Seite baut
+    daraus die Monatsgruppen; lädt die Datei nicht, erscheint ein Hinweis mit Kontakt-Link.
+  - `scripts/ics-erzeugen.mjs` erzeugt `termine/<id>.ics` je Termin („In meinen Kalender“) und
+    `termine/thuerne-2027.ics` als Jahres-Abo (webcal); `.gitattributes` hält CRLF für `.ics`.
+  - `manifest.webmanifest` (Start auf der Kalender-Seite, Schnellzugriffe Termine, Backes,
+    Startseite), vorläufige App-Symbole und Favicon unter `icons/` (werden durch das Vereinslogo
+    ersetzt); alle Seiten verweisen darauf. Cache-Kennung auf `20261207-1` erhöht.
+  - Neue Tests: `tests/termine.test.mjs`, `tests/kalender-termine.test.mjs`, `tests/webapp.test.mjs`.
+
 - Projektpflege: Arbeitsordner einheitlich `C:\dev\thuerne` (AGENTS.md); veralteter Hinweis auf den
   Branch `galerie-oberflaeche-wiederherstellen` in CLAUDE.md durch „Feature-Branch von `main`“ ersetzt.
 

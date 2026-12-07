@@ -5,6 +5,36 @@ Stand: 3. Dezember 2026 (Branch `feature/jahresausklang-2026`)
 Der Webserver (Variomedia) wird von Hand bespielt. Dateien immer mit gleicher
 Ordnerstruktur hochladen; bereits vorhandene Dateien werden überschrieben.
 
+## Nächste Änderung (Upload zum 1. Januar 2027: Webapp und Termine 2027, noch in Arbeit)
+
+Noch nicht hochladen, solange der Pull Request nicht gemergt ist. Neu: Termine 2027 aus
+`daten/termine-2027.json`, Kalenderdateien unter `termine/`, Webapp-Manifest mit Symbolen,
+neue Cache-Kennung (`?v=20261207-1`) auf allen Seiten.
+
+```text
+index.html
+manifest.webmanifest
+css/style.css
+js/kalender.js
+docs/datenschutz.html
+docs/galerie.html
+docs/gesundheit.html
+docs/impressum.html
+docs/kalender.html
+docs/kontakt.html
+docs/service.html
+daten/termine-2027.json
+termine/          (alle .ics-Dateien; vorher node scripts/ics-erzeugen.mjs)
+icons/app-192.png
+icons/app-512.png
+icons/app-maskable-512.png
+icons/apple-touch-icon.png
+icons/favicon-32.png
+```
+
+Vor dem ersten Upload prüfen, ob Variomedia `.ics` als `text/calendar` und `.webmanifest` als
+`application/manifest+json` ausliefert (sonst per `.htaccess` mit `AddType` nachtragen).
+
 ## Aktuelle Änderung hochladen (Dezember 2026: Jahresausklang)
 
 Neu: Startfenster-Kette Adventszeit (bis 24.12.), Weihnachten (25.–30.12.),
@@ -111,6 +141,10 @@ hochladen:
 | `assets/icons/` | Symbole für Facebook und Instagram |
 | `fonts/` | lokale Schrift `roboto-regular-latin.woff2` |
 | `images/` | weitere Seitenbilder |
+| `icons/` | App-Symbole und Favicon |
+| `daten/` | Termindatei `termine-JJJJ.json` (und Schema) |
+| `termine/` | Kalenderdateien `.ics` |
+| `manifest.webmanifest` | Webapp-Beschreibung |
 
 ## Nicht hochladen
 

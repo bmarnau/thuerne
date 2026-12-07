@@ -71,6 +71,8 @@ Pflege (Termine, Rückblicke, Galerie, Bild/Film des Monats).
 
 ## Regeln, die leicht vergessen werden
 
+- Termine ab 2027 nur in `daten/termine-2027.json` pflegen (nicht in `docs/kalender.html`), danach
+  `node scripts/ics-erzeugen.mjs` ausführen; `tests/termine.test.mjs` prüft Datei und `termine/`.
 - Nach Änderungen an CSS/JS die Cache-Kennung (`?v=...` bzw.
   `siteMetadata.cacheVersion` in `package.json`) erhöhen; `tests/versionierung.test.mjs`
   prüft die Konsistenz.
