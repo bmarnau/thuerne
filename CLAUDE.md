@@ -75,7 +75,10 @@ Pflege (Termine, Rückblicke, Galerie, Bild/Film des Monats).
   `node scripts/ics-erzeugen.mjs` ausführen; `tests/termine.test.mjs` prüft Datei und `termine/`.
 - Nach Änderungen an CSS/JS die Cache-Kennung (`?v=...` bzw.
   `siteMetadata.cacheVersion` in `package.json`) erhöhen; `tests/versionierung.test.mjs`
-  prüft die Konsistenz.
+  prüft die Konsistenz. Dieselbe Kennung steht in `sw.js` (`VERSION`, geprüft von
+  `tests/offline.test.mjs`); `sw.js` dann immer mit hochladen.
+- Offline-Anzeige abschalten (Notfall): in `sw.js` `AKTIV = false` setzen und nur `sw.js`
+  hochladen.
 - Neue Galeriebilder zusätzlich in `START_GALERIEGRUPPEN` in `js/start-hinweis.js`
   eintragen; vorhandene Abschnitts-IDs und Nummernkreise nie wiederverwenden.
 - Neue Pflege-/Entwicklungsdateien in `_config.yml` unter `exclude` aufnehmen, damit

@@ -3,3 +3,10 @@
 # dann nur diese Zeilen ergänzen, nicht die vorhandene Datei überschreiben.
 AddType text/calendar .ics
 AddType application/manifest+json .webmanifest
+
+# Der Service Worker (Offline-Anzeige) muss immer frisch geladen werden.
+<IfModule mod_headers.c>
+  <Files "sw.js">
+    Header set Cache-Control "no-cache"
+  </Files>
+</IfModule>

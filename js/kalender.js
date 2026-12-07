@@ -96,6 +96,17 @@
     }
   }
 
+  // Ohne Netz zeigt die App den zuletzt geladenen Stand (sw.js); das wird hier gesagt.
+  function offlineHinweis(dokument, daten) {
+    const hinweis = dokument.getElementById("termine-offline");
+    if (!hinweis || dokument.defaultView?.navigator?.onLine !== false) return;
+    const [jahr, monat, tag] = String(daten?.stand ?? "").split("-");
+    hinweis.textContent = jahr && monat && tag
+      ? `Du bist offline. Angezeigt werden die Termine mit Stand vom ${Number(tag)}.${Number(monat)}.${jahr}.`
+      : "Du bist offline. Angezeigt werden die zuletzt geladenen Termine.";
+    hinweis.hidden = false;
+  }
+
   async function termineLaden(dokument) {
     const ziel = dokument.getElementById("termine-aus-datei");
     const quelle = ziel?.dataset.quelle;
@@ -106,8 +117,10 @@
     try {
       const T = fenster.ThuerneTermine;
       if (!T) throw new Error("termine.js fehlt");
-      const anzahl = termineEinfuegen(dokument, ziel, await T.laden(quelle, fenster), T);
+      const daten = await T.laden(quelle, fenster);
+      const anzahl = termineEinfuegen(dokument, ziel, daten, T);
       aboAnzeigen(dokument, anzahl);
+      offlineHinweis(dokument, daten);
     } catch (fehlerObjekt) {
       if (fehler) fehler.hidden = false;
       fenster.console?.warn?.("Termine konnten nicht geladen werden:", fehlerObjekt?.message ?? fehlerObjekt);

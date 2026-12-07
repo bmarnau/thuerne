@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const projekt = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ziel = path.join(projekt, "vorschau-build");
 const NUR_ORDNER = ["assets", "bilder", "css", "daten", "docs", "fonts", "icons", "images", "js", "medien", "termine"];
-const EINZELDATEIEN = ["manifest.webmanifest"];
+const EINZELDATEIEN = ["manifest.webmanifest", "sw.js", "offline.html"];
 const AUSGESCHLOSSEN = [/\.md$/i, /^docs\/protokolle\//];
 
 function dateien(ordner, relativ = "") {

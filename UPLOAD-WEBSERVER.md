@@ -14,7 +14,10 @@ neue Cache-Kennung (`?v=20261207-1`) auf allen Seiten.
 ```text
 index.html
 manifest.webmanifest
+sw.js
+offline.html
 css/style.css
+js/script.js
 js/kalender.js
 js/termine.js
 js/app-installieren.js

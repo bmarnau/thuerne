@@ -24,6 +24,11 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
     (wenn kein eigener Startfenster-Eintrag gilt) kommen aus der Termindatei.
   - Google-Kalender auf der Kalender-Seite und Link auf `termine2026.pdf` entfernt (TE-05);
     `.htaccess` setzt die Dateitypen für `.ics` und `.webmanifest`.
+  - Offline-Anzeige (`sw.js`, `offline.html`): Kalender-Seite und Termindatei kommen immer zuerst
+    vom Server, ohne Netz wird der zuletzt geladene Stand gezeigt (mit Hinweis „Stand vom …“);
+    andere Seiten zeigen offline einen Hinweis mit Link zu den Terminen. Vorab gespeichert werden
+    unter 1 MB, keine Bilder oder Filme. Notausschalter `AKTIV` in `sw.js`; `js/script.js` meldet
+    den Service Worker an.
 
 - Projektpflege: Arbeitsordner einheitlich `C:\dev\thuerne` (AGENTS.md); veralteter Hinweis auf den
   Branch `galerie-oberflaeche-wiederherstellen` in CLAUDE.md durch „Feature-Branch von `main`“ ersetzt.
