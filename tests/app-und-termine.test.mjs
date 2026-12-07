@@ -117,3 +117,27 @@ test("Startfenster nennt ohne eigenen Eintrag den nächsten Termin der nächsten
   assert.equal(window.document.getElementById("start-hinweis-kategorie").textContent, "Ein Blick rund um den Thürne");
   window.close();
 });
+
+test("TE-06: ohne Termine 2027 zeigen Serviceseite und Startfenster nur einen Hinweis", async () => {
+  const leer = { ...daten, termine: [] };
+  const service = await seite("docs/service.html", ["js/service.js", "js/termine.js", "js/service-termine.js"],
+    (w) => { w.fetch = antwort(leer); });
+  const w = service.window;
+  assert.equal(await w.ServiceTermine.backesTermineLaden(w.document, new w.Date(2027, 0, 2)), 0);
+  assert.equal(w.document.getElementById("backes-termine").hidden, true);
+  assert.equal(w.document.querySelector("#backtermine .termine-hinweis").hidden, false);
+  assert.match(w.document.querySelector("#backtermine .termine-hinweis").textContent, /in Kürze/);
+  assert.match(w.document.getElementById("padlet-toggle").textContent, /derzeit kein neuer Backtermin/);
+  w.close();
+
+  const start = await seite("index.html", ["js/termine.js", "js/start-hinweis.js"], (fenster) => {
+    fenster.fetch = antwort(leer);
+    fenster.HTMLDialogElement.prototype.showModal = function () { this.setAttribute("open", ""); };
+  });
+  const dialog = start.window.document.getElementById("start-hinweis");
+  delete dialog.dataset.initialisiert;
+  const ergebnis = start.window.StartHinweis.initialisieren({ jetzt: new start.window.Date("2027-01-10T12:00:00+01:00"), zufall: () => 0 });
+  assert.equal(await ergebnis.terminGeladen, null);
+  assert.equal(start.window.document.getElementById("start-hinweis-kategorie").textContent, "Ein Blick rund um den Thürne");
+  start.window.close();
+});

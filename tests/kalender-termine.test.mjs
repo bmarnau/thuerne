@@ -96,6 +96,7 @@ test("TE-02: ohne Termine 2027 bleibt der Januar-Hinweis sichtbar und kein Abo",
   });
   const { document } = dom.window;
   assert.equal(document.getElementById("keine-monatstermine").hidden, false);
+  assert.match(document.getElementById("keine-monatstermine").textContent, /Termine 2027 .* in Kürze/);
   assert.equal(document.getElementById("termine-abo").hidden, true);
   assert.equal(document.getElementById("termine-fehler").hidden, true);
   dom.window.close();

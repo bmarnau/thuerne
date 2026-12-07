@@ -42,7 +42,7 @@ test("Service-Padlets lassen sich öffnen und schließen", async () => {
   const { document } = dom.window;
 
   // Ohne veröffentlichte Backtermine zeigt der Schalter, dass es keinen neuen Termin gibt.
-  assert.match(document.querySelector(".termine-hinweis").textContent, /Im Januar/);
+  assert.match(document.querySelector(".termine-hinweis").textContent, /Backtage 2027 veröffentlichen wir in Kürze/);
   assert.equal(
     document.getElementById("padlet-toggle").textContent.trim(),
     "Brotbacken – derzeit kein neuer Backtermin"
@@ -139,7 +139,7 @@ test("Adventsmarkt 2026 ist auf Start- und Serviceseite als Rückblick mit Fotos
   assert.equal(startseite.window.document.querySelector('a[href="docs/service.html#adventsmarkt"]'), null);
   assert.ok(service.getElementById("adventsmarkt"));
   assert.ok(service.querySelector('a[href="galerie.html#galerie-adventsmarkt-2026"] img[src="../bilder/e6bild04.jpg"]'));
-  assert.match(service.getElementById("backtermine").textContent, /Im Januar veröffentlichen wir hier die neuen Termine/);
+  assert.match(service.getElementById("backtermine").textContent, /Backtage 2027 veröffentlichen wir in Kürze hier/);
 
   startseite.window.close();
   serviceseite.window.close();

@@ -24,6 +24,8 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
     (wenn kein eigener Startfenster-Eintrag gilt) kommen aus der Termindatei.
   - Google-Kalender auf der Kalender-Seite und Link auf `termine2026.pdf` entfernt (TE-05);
     `.htaccess` setzt die Dateitypen für `.ics` und `.webmanifest`.
+  - Ohne Termine 2027 zeigen Kalender und Serviceseite nur den Hinweis „… veröffentlichen wir in
+    Kürze“, kein Abo und keine leeren Listen; das Startfenster zeigt ab 7.1. dann ein Galeriebild.
   - Startfenster 1.–6.1.2027: Neujahrsgruß `bilder/neujahr-2027.jpg` (Gesundheit und Zuversicht,
     Hinweis auf die App, Link auf „Thürne als App“); Flyer `e3bild01` und `e4bild08` nicht mehr als
     Startbild (Ausnahmeliste `START_NICHT_ALS_STARTBILD`).
