@@ -58,7 +58,8 @@ Pflege (Termine, Rückblicke, Galerie, Bild/Film des Monats).
   (Stand 3. Dezember 2026: vier Signal-Bilder vom 2.8., ein Signal-Bild vom 5.10. und das
   Eichhörnchen-Foto vom Oktober). Nicht committen, nicht veröffentlichen. Vor einer Verwendung
   EXIF-/GPS-Daten entfernen, Einwilligung klären und die Gallery-Regeln beachten.
-- Nächste Version der Seite: Januar 2027 (neue Termine, Link zur Terminübersicht 2026 entfernen).
+- Nächste Version der Seite: Upload am 30./31.12.2026 (Webapp, Termine 2027, Neujahrsgruß 1.–6.1.;
+  Link zur Terminübersicht 2026 ist darin schon entfernt). Merge des PR bis 29.12.
 
 ## Wichtige Anleitungen im Repo
 

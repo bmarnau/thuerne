@@ -5,7 +5,11 @@ Stand: 7. Dezember 2026 (Branch `feature/webapp-termine-2027`)
 Der Webserver (Variomedia) wird von Hand bespielt. Dateien immer mit gleicher
 Ordnerstruktur hochladen; bereits vorhandene Dateien werden überschrieben.
 
-## Nächste Änderung (Upload zum 1. Januar 2027: Webapp und Termine 2027, noch in Arbeit)
+## Nächste Änderung (Upload am 30. oder 31. Dezember 2026: Webapp und Termine 2027, noch in Arbeit)
+
+Wichtig: vor dem 1. Januar 0 Uhr hochladen. Dann schaltet das Startfenster von selbst um
+(bis 31.12. Silvester mit Feuerwerk, 1.–6.1. Neujahrsgruß mit App-Hinweis, ab 7.1. nächster Termin
+oder Galeriebild).
 
 Noch nicht hochladen, solange der Pull Request nicht gemergt ist. Neu: Termine 2027 aus
 `daten/termine-2027.json`, Kalenderdateien unter `termine/`, Webapp-Manifest mit Symbolen,
