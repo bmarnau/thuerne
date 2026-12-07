@@ -25,6 +25,7 @@ docs/kontakt.html
 docs/service.html
 daten/termine-2027.json
 termine/          (alle .ics-Dateien; vorher node scripts/ics-erzeugen.mjs)
+.htaccess         (siehe Hinweis unten)
 icons/app-192.png
 icons/app-512.png
 icons/app-maskable-512.png
@@ -32,8 +33,10 @@ icons/apple-touch-icon.png
 icons/favicon-32.png
 ```
 
-Vor dem ersten Upload prüfen, ob Variomedia `.ics` als `text/calendar` und `.webmanifest` als
-`application/manifest+json` ausliefert (sonst per `.htaccess` mit `AddType` nachtragen).
+`.htaccess` (Wurzelordner) sorgt dafür, dass Variomedia `.ics` als `text/calendar` und
+`.webmanifest` als `application/manifest+json` ausliefert. **Vorher prüfen, ob auf dem Server
+schon eine `.htaccess` liegt** – dann nur die beiden `AddType`-Zeilen dort ergänzen, nicht
+überschreiben. Im FTP-Programm versteckte Dateien (Punkt am Anfang) einblenden.
 
 ## Frühere Änderung (Dezember 2026: Jahresausklang, hochgeladen; `bilder/huhn.jpg` auf dem Server gelöscht)
 

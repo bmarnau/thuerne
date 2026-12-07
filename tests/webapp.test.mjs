@@ -62,3 +62,9 @@ test("WA-01: jede Seite verweist auf Manifest, Farbe und Symbole", async () => {
       "https://www.thuerne.de/icons/favicon-32.png", seite);
   }
 });
+
+test("WA-04: .htaccess setzt die Dateitypen für .ics und .webmanifest", async () => {
+  const htaccess = await dateiLesen(".htaccess");
+  assert.match(htaccess, /^AddType text\/calendar \.ics$/m);
+  assert.match(htaccess, /^AddType application\/manifest\+json \.webmanifest$/m);
+});
