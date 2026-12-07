@@ -108,6 +108,15 @@ const START_VERANSTALTUNGEN = [];
 
   Nicht in diesen Pool gehören Flyer, PDF-Dateien, Logos oder Servicebilder.
 */
+/*
+  Galeriebilder, die NICHT als Startbild erscheinen sollen (zum Beispiel alte
+  Flyer mit Datum). Sie bleiben in der Galerie; der Test verlangt, dass jedes
+  nummerierte Galeriebild entweder unten im Pool oder hier steht.
+*/
+const START_NICHT_ALS_STARTBILD = [
+  "e4bild08.jpeg" // Flyer Adventswanderung 26.11.2023
+];
+
 const START_GALERIEGRUPPEN = [
   {
     bildAlt: "Galeriebild aus dem Bereich Astronomie am Thürne",
@@ -191,8 +200,7 @@ const START_GALERIEGRUPPEN = [
       "e4bild03.jpeg",
       "e4bild04.jpeg",
       "e4bild05.jpeg",
-      "e4bild07.jpeg",
-      "e4bild08.jpeg"
+      "e4bild07.jpeg"
     ]
   },
   {
@@ -551,7 +559,8 @@ const START_GALERIEGRUPPEN = [
     naechsteVeranstaltung,
     // Diese Angaben werden vom automatischen Bestandsabgleich verwendet.
     startbildAktiv: STARTBILD_AKTIV,
-    galeriebilder: START_GALERIEBILDER.map(({ bild }) => bild)
+    galeriebilder: START_GALERIEBILDER.map(({ bild }) => bild),
+    nichtAlsStartbild: START_NICHT_ALS_STARTBILD.map((datei) => `bilder/${datei}`)
   };
   document.addEventListener("DOMContentLoaded", () => beiSeitenstart());
 })();

@@ -56,11 +56,14 @@ test("Startbild-Pool enthält den vollständigen nummerierten Galeriebestand", a
     .map((datei) => `bilder/${datei}`)
     .sort();
   const startbildPool = [...dom.window.StartHinweis.galeriebilder].sort();
+  const ausgenommen = [...dom.window.StartHinweis.nichtAlsStartbild];
 
-  // Der exakte Mengenvergleich erkennt neue, fehlende und doppelte Einträge.
-  assert.deepEqual(startbildPool, vorhandeneGaleriebilder);
+  // Jedes nummerierte Galeriebild steht genau einmal: im Pool oder in der Ausnahmeliste.
+  assert.deepEqual([...startbildPool, ...ausgenommen].sort(), vorhandeneGaleriebilder);
   assert.equal(new Set(startbildPool).size, startbildPool.length);
-  assert.equal(startbildPool.length, 54);
+  assert.ok(!startbildPool.some((bild) => ausgenommen.includes(bild)));
+  assert.ok(ausgenommen.includes("bilder/e4bild08.jpeg"), "Flyer von 2023 nicht als Startbild");
+  assert.equal(startbildPool.length, 53);
   dom.window.close();
 });
 
