@@ -63,7 +63,8 @@ test("Startbild-Pool enthält den vollständigen nummerierten Galeriebestand", a
   assert.equal(new Set(startbildPool).size, startbildPool.length);
   assert.ok(!startbildPool.some((bild) => ausgenommen.includes(bild)));
   assert.ok(ausgenommen.includes("bilder/e4bild08.jpeg"), "Flyer von 2023 nicht als Startbild");
-  assert.equal(startbildPool.length, 53);
+  assert.ok(ausgenommen.includes("bilder/e3bild01.jpg"), "Flyer Pflanzenbörse nicht als Startbild");
+  assert.equal(startbildPool.length, 52);
   dom.window.close();
 });
 

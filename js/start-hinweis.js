@@ -114,6 +114,7 @@ const START_VERANSTALTUNGEN = [];
   nummerierte Galeriebild entweder unten im Pool oder hier steht.
 */
 const START_NICHT_ALS_STARTBILD = [
+  "e3bild01.jpg", // Flyer 8. Pflanzenbörse und Gartenflohmarkt
   "e4bild08.jpeg" // Flyer Adventswanderung 26.11.2023
 ];
 
@@ -186,7 +187,6 @@ const START_GALERIEGRUPPEN = [
   {
     bildAlt: "Galeriebild von der Pflanzenbörse 2026",
     dateien: [
-      "e3bild01.jpg",
       "e3bild07.jpeg",
       "e3bild08.jpg",
       "e3bild09.jpg"
