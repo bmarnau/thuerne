@@ -132,7 +132,7 @@ const START_VERANSTALTUNGEN = [
     beginn: "2027-05-08T23:59:00+02:00",
     bild: "bilder/e3bild09.jpg",
     bildAlt: "Tomaten in Rot, Orange und Grün von der Pflanzenbörse 2026",
-    text: "Am Samstag, 8. Mai, findet die Pflanzenbörse in Houverath statt. Details folgen.",
+    text: "Am Samstag, 8. Mai, laden wir herzlich zur Pflanzenbörse in Houverath ein. Details folgen.",
     link: "docs/service.html#padlet",
     linkText: "Zum Padlet Pflanzenbörse"
   },

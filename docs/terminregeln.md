@@ -48,7 +48,7 @@ Es gilt die Ortszeit am Termindatum:
 ## 4. Die 23:59-Regel
 
 - `beginn` ist **immer** `JJJJ-MM-TTT23:59:00+0X:00`. Der Eintrag bleibt so den ganzen
-  Termintag sichtbar und verschwindet um Mitternacht.
+  Termintag sichtbar und verschwindet um 23:59 Uhr.
 - Eine Uhrzeit steht **nie** in `beginn`, sondern nur im `text` („ab 14 Uhr“).
 - Unbekannte Uhrzeiten nicht raten: Text ohne Uhrzeit; bei Sonderterminen „Details folgen.“,
   bei Backtagen Verweis auf Serviceseite und Padlet.
@@ -82,7 +82,7 @@ Es gilt die Ortszeit am Termindatum:
 
 Texte: Backtag „Am Samstag, 13. März, ist Backtag im Backes in Houverath. Uhrzeit und
 Anmeldung findest du auf der Serviceseite im Padlet.“ – Sondertermine „Am Samstag, …, laden wir
-herzlich zum … ein. Details folgen.“
+herzlich zum/zur … ein. Details folgen.“
 
 Kalenderkarte (Muster):
 

@@ -133,6 +133,8 @@ test("Soll-Fahrplan des Startfensters an den Stichtagen", async () => {
     ["2027-02-20T00:00:00+01:00", "Backtag im Backes 2027-03-13"],
     ["2027-03-13T23:58:00+01:00", "Backtag im Backes 2027-03-13"],
     ["2027-03-14T12:00:00+01:00", null],
+    ["2027-03-19T23:59:59+01:00", null],
+    ["2027-03-20T00:00:00+01:00", "Backtag im Backes 2027-04-10"],
     ["2027-03-27T12:00:00+01:00", "Backtag im Backes 2027-04-10"],
     ["2027-03-28T12:00:00+02:00", "Backtag im Backes 2027-04-10"],
     ["2027-04-17T00:00:00+02:00", "Pflanzenbörse 2027 2027-05-08"],
