@@ -1,11 +1,57 @@
 # Dateien für den Webserver
 
-Stand: 3. Dezember 2026 (Branch `feature/jahresausklang-2026`)
+Stand: 17. Dezember 2026 (Branch `feature/termine-2027`, Version 1.2.0)
 
 Der Webserver (Variomedia) wird von Hand bespielt. Dateien immer mit gleicher
 Ordnerstruktur hochladen; bereits vorhandene Dateien werden überschrieben.
 
-## Aktuelle Änderung hochladen (Dezember 2026: Jahresausklang)
+## Aktuelle Änderung hochladen (Upload 26.–29.12.2026: Termine 2027)
+
+Erst nach dem Merge des Pull Requests hochladen. Neu: Termine 2027 im Startfenster (mit
+21 Tagen Vorlauf), im Kalender und auf der Serviceseite, Eintrag „Januar am Thürne“
+(8.–31.1.2027) mit Buntspecht-Foto, Galerieabschnitt „Januar – Film von Yvonne“, Jahrespool
+2026 im Startfenster (Januar/Februar), Cache-Kennung `?v=20261217-1` auf allen Seiten.
+
+Reihenfolge: zuerst Medien, dann Seiten und Skripte, `index.html` als letzte Datei.
+Vorher auf dem Server den Ordner `medien/` prüfen (existiert seit Dezember 2026).
+Übertragungsart für `.mp4` und `.jpg`: binär (in FileZilla reicht „Automatisch“).
+
+```text
+bilder/e7bild01.jpg                    320 KB  neu
+medien/januar-2027-film.mp4          2.639 KB  neu
+medien/januar-2027-film-vorschau.jpg   198 KB  neu
+css/style.css                           29 KB
+js/start-hinweis.js                     24 KB
+docs/datenschutz.html                    9 KB
+docs/galerie.html                       13 KB
+docs/gesundheit.html                     8 KB
+docs/impressum.html                      6 KB
+docs/kalender.html                      10 KB
+docs/kontakt.html                        3 KB
+docs/service.html                        9 KB
+index.html                              29 KB  zuletzt
+```
+
+Nicht hochladen: `docs/terminregeln.md`, Markdown-Dateien, `tests/`, `scripts/`,
+`package*.json`, `.claude/`, `_config.yml`.
+
+Rücksprung: Stand vor dem Merge ist `main` `05b6b25`. Für den Rücksprung dieselben 10
+geänderten Dateien (ohne die drei neuen Medien) aus `05b6b25` erneut hochladen; die drei neuen
+Medien können auf dem Server bleiben oder gelöscht werden.
+
+Prüfliste nach dem Upload:
+
+1. `npm run test:live` (prüft öffentliche Seite und API, nur lesend).
+2. Startseite in einem privaten Fenster öffnen: Startfenster zeigt den Eintrag laut Fahrplan
+   (26.–30.12. „Frohe Weihnachten“, 31.12. „Silvester“).
+3. Galerie: Abschnitt „Januar – Film von Yvonne“ zeigt Vorschaubild, Film spielt
+   (MIME-Typ `video/mp4`), Buntspecht-Foto erscheint.
+4. Kalender und Serviceseite zeigen die Termine 2027; der Padlet-Schalter nennt „Brotbacken am
+   13.03.2027“.
+5. Der Cloudflare-Worker cacht weder Seiten noch Medien (nur `/api/galerie-reihenfolge`,
+   `no-store`); kein Cache leeren nötig. Bei alter Anzeige Browser-Cache leeren.
+
+## Frühere Änderung (Dezember 2026: Jahresausklang)
 
 Neu: Startfenster-Kette Adventszeit (bis 24.12.), Weihnachten (25.–30.12.),
 Silvester mit Feuerwerk (31.12.), Neujahr mit Feuerwerk (1.–6.1.2027), danach wieder
