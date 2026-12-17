@@ -166,3 +166,29 @@ test("Termine ab Januar 2027: beginn um 23:59 Uhr mit Offset nach Ortszeit (E2, 
   }
   dom.window.close();
 });
+
+test("Links der Startfenster-Einträge treffen vorhandene Seiten und Anker", async () => {
+  const quelltext = await dateiLesen("js/start-hinweis.js");
+  const links = [...new Set([...quelltext.matchAll(/link: "([^"]+)"/g)].map(([, link]) => link))];
+  assert.ok(links.length >= 5);
+  for (const link of links) {
+    const [pfad, anker] = link.split("#");
+    const html = await dateiLesen(pfad);
+    if (anker) assert.match(html, new RegExp(`id="${anker}"`), link);
+  }
+});
+
+test("Galerie-Film hat Vorschaubild, Quellenangaben und lädt erst auf Klick", async () => {
+  const dom = new JSDOM(await dateiLesen("docs/galerie.html"));
+  const abschnitt = dom.window.document.getElementById("galerie-januar-2027");
+  assert.ok(abschnitt);
+  const video = abschnitt.querySelector("video");
+  assert.equal(video.getAttribute("preload"), "none");
+  assert.ok(video.hasAttribute("controls"));
+  const poster = video.getAttribute("poster");
+  await dateiLesen(new URL(poster, "https://x/docs/").pathname.slice(1));
+  assert.equal(abschnitt.querySelector("source").getAttribute("type"), "video/mp4");
+  assert.match(abschnitt.textContent, /Film: Yvonne/);
+  assert.match(abschnitt.textContent, /Foto: Bernd/);
+  dom.window.close();
+});

@@ -715,6 +715,27 @@ footer {
   max-width: 100%;
 }
 
+/* Film in der Galerie (Hochformat): ganz sichtbar, nie höher als der Bildschirm. */
+.galerie-film {
+  margin: 0 0 1rem;
+}
+
+.galerie-film video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 80vh;
+  border-radius: 8px;
+  background: #000;
+}
+
+.galerie-film figcaption,
+.galerie-quelle {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
 .galerie-grid figcaption {
   padding-top: 0.5rem;
   color: #444;
