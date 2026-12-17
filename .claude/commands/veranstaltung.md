@@ -6,6 +6,9 @@ argument-hint: "[Titel, Datum/Uhrzeit, Bilddatei, Link]"
 Trage eine neue Veranstaltung in das Startfenster der Thürne-Website ein.
 Angaben des Nutzers: $ARGUMENTS
 
+Verbindlich sind die Regeln in `docs/terminregeln.md` (23:59-Regel, Offset, Vorlauf,
+`anzeigeAb`, Muster je Terminart, Kalender und Serviceseite).
+
 Vorgehen:
 
 1. Fehlende Angaben erfragen: Titel, Beginn (Datum und Uhrzeit), Einladungsbild
@@ -14,8 +17,8 @@ Vorgehen:
 2. Prüfen, dass das Bild in `bilder/` liegt. Fehlt es, nachfragen.
 3. In `js/start-hinweis.js` in `START_VERANSTALTUNGEN` einen neuen Block nach dem
    Muster der vorhandenen Einträge anlegen:
-   - `beginn` immer mit Uhrzeit und Zeitzone: `+02:00` in der Sommerzeit,
-     `+01:00` in der Winterzeit.
+   - `beginn` immer Termindatum + `T23:59:00` + Zeitzone (`+02:00` Sommerzeit,
+     `+01:00` Winterzeit); eine Uhrzeit nur im `text`.
    - `bildAlt` beschreibt das Bild sinnvoll (Barrierefreiheit).
    - Abgelaufene Einträge nicht löschen, außer der Nutzer wünscht es.
 4. Fragen, ob die Veranstaltung zusätzlich unter „Aktuelles“ in `index.html`

@@ -58,7 +58,8 @@ Pflege (Termine, Rückblicke, Galerie, Bild/Film des Monats).
   (Stand 3. Dezember 2026: vier Signal-Bilder vom 2.8., ein Signal-Bild vom 5.10. und das
   Eichhörnchen-Foto vom Oktober). Nicht committen, nicht veröffentlichen. Vor einer Verwendung
   EXIF-/GPS-Daten entfernen, Einwilligung klären und die Gallery-Regeln beachten.
-- Nächste Version der Seite: Januar 2027 (neue Termine, Link zur Terminübersicht 2026 entfernen).
+- Nächste Version der Seite: 1.2.0 mit Terminen 2027, Upload 26.–29.12.2026 (PR `feature/termine-2027`).
+  Offen: Link zur Terminübersicht 2026 (`docs/service.html`) im Januar entfernen.
 
 ## Wichtige Anleitungen im Repo
 
@@ -71,6 +72,8 @@ Pflege (Termine, Rückblicke, Galerie, Bild/Film des Monats).
 
 ## Regeln, die leicht vergessen werden
 
+- Termine nach `docs/terminregeln.md` bilden (beginn = Datum + `T23:59:00` + Offset, Uhrzeit
+  nur im Text, Vorlauf 21 Tage, `anzeigeAb`, Startfenster + Kalender + Serviceseite).
 - Nach Änderungen an CSS/JS die Cache-Kennung (`?v=...` bzw.
   `siteMetadata.cacheVersion` in `package.json`) erhöhen; `tests/versionierung.test.mjs`
   prüft die Konsistenz.
