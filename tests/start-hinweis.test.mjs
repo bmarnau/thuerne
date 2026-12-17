@@ -60,7 +60,7 @@ test("Startbild-Pool enthält den vollständigen nummerierten Galeriebestand", a
   // Der exakte Mengenvergleich erkennt neue, fehlende und doppelte Einträge.
   assert.deepEqual(startbildPool, vorhandeneGaleriebilder);
   assert.equal(new Set(startbildPool).size, startbildPool.length);
-  assert.equal(startbildPool.length, 54);
+  assert.equal(startbildPool.length, 55);
   dom.window.close();
 });
 
@@ -136,13 +136,14 @@ test("Kette der Jahresausklang-Einträge schaltet zeitlich ohne Lücke um", asyn
   assert.equal(titel("2026-12-31T00:00:00+01:00"), "Silvester");
   assert.equal(titel("2027-01-01T00:00:00+01:00"), "Neujahr");
   assert.equal(titel("2027-01-07T00:00:00+01:00"), undefined);
+  assert.equal(titel("2027-01-08T00:00:00+01:00"), "Ein Blick rund um den Thürne");
   dom.window.close();
 });
 
 test("ab Veranstaltungsbeginn erscheint ein Galeriebild statt der Einladung", async () => {
   const dom = await startseiteVorbereiten();
   const ergebnis = dom.window.StartHinweis.initialisieren({
-    jetzt: new Date("2027-01-08T00:00:00+01:00"),
+    jetzt: new Date("2027-02-10T00:00:00+01:00"),
     zufall: () => 0
   });
   const { document } = dom.window;
@@ -186,7 +187,7 @@ test("zwei aufeinanderfolgende Starts wählen unterschiedliche Galeriebilder", a
   const dom = await startseiteVorbereiten();
   const { document } = dom.window;
   const optionen = {
-    jetzt: new Date("2027-01-08T12:00:00+01:00"),
+    jetzt: new Date("2027-02-10T12:00:00+01:00"),
     zufall: () => 0
   };
 
@@ -206,7 +207,7 @@ test("Bildfehler führen zu Reservebildern und nie zu einem leeren Fenster", asy
   const dom = await startseiteVorbereiten();
   const { document, Event } = dom.window;
   dom.window.StartHinweis.initialisieren({
-    jetzt: new Date("2027-01-08T12:00:00+01:00"),
+    jetzt: new Date("2027-02-10T12:00:00+01:00"),
     zufall: () => 0
   });
 

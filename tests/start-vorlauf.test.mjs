@@ -1,3 +1,6 @@
+// Die Website rechnet in der Ortszeit der Besucher (Europe/Berlin), CI läuft in UTC.
+process.env.TZ = "Europe/Berlin";
+
 import assert from "node:assert/strict";
 import test from "node:test";
 import { JSDOM } from "jsdom";
@@ -35,11 +38,11 @@ test("Vorlauf beträgt 21 Tage", async () => {
   dom.window.close();
 });
 
-test("ohne anzeigeAb erscheint ein Eintrag erst 21 Tage vor beginn", async () => {
+test("ohne anzeigeAb erscheint ein Eintrag ab Tagesbeginn 21 Tage vor dem Termin", async () => {
   const dom = await startfensterMit(TESTEINTRAEGE);
   const titel = (zeit) => dom.window.StartHinweis.naechsteVeranstaltung(new Date(zeit))?.titel;
   assert.equal(titel("2027-02-19T23:59:59+01:00"), undefined);
-  assert.equal(titel("2027-02-20T23:59:00+01:00"), "Ohne anzeigeAb");
+  assert.equal(titel("2027-02-20T00:00:00+01:00"), "Ohne anzeigeAb");
   assert.equal(titel("2027-03-13T23:58:59+01:00"), "Ohne anzeigeAb");
   assert.equal(titel("2027-03-13T23:59:00+01:00"), undefined);
   dom.window.close();
@@ -103,5 +106,63 @@ test("Galerie-Startfenster im Februar nimmt ein Bild aus dem Vorjahrespool", asy
   assert.equal(ergebnis.typ, "galerie");
   const bild = document.getElementById("start-hinweis-bild").getAttribute("src");
   assert.ok(StartHinweis.galeriepool(new Date("2027-02-15T12:00:00+01:00")).includes(bild));
+  dom.window.close();
+});
+
+/*
+  Abnahme Soll-Fahrplan 2027 mit den echten Einträgen aus js/start-hinweis.js.
+  null = Galeriebilder.
+*/
+test("Soll-Fahrplan des Startfensters an den Stichtagen", async () => {
+  const dom = await startfensterMit();
+  const anzeige = (zeit) => {
+    const eintrag = dom.window.StartHinweis.naechsteVeranstaltung(new Date(zeit));
+    return eintrag ? `${eintrag.titel} ${eintrag.beginn.slice(0, 10)}` : null;
+  };
+  const SOLL = [
+    ["2026-12-20T12:00:00+01:00", "Danke für einen gelungenen Adventsmarkt 2026-12-25"],
+    ["2026-12-27T12:00:00+01:00", "Frohe Weihnachten am Thürne 2026-12-31"],
+    ["2026-12-31T12:00:00+01:00", "Guten Rutsch ins neue Jahr! 2027-01-01"],
+    ["2027-01-03T12:00:00+01:00", "Frohes neues Jahr 2027! 2027-01-07"],
+    ["2027-01-07T12:00:00+01:00", null],
+    ["2027-01-08T00:00:00+01:00", "Januar am Thürne 2027-01-31"],
+    ["2027-01-31T23:58:00+01:00", "Januar am Thürne 2027-01-31"],
+    ["2027-02-01T00:00:00+01:00", null],
+    ["2027-02-15T12:00:00+01:00", null],
+    ["2027-02-19T23:59:59+01:00", null],
+    ["2027-02-20T00:00:00+01:00", "Backtag im Backes 2027-03-13"],
+    ["2027-03-13T23:58:00+01:00", "Backtag im Backes 2027-03-13"],
+    ["2027-03-14T12:00:00+01:00", null],
+    ["2027-03-27T12:00:00+01:00", "Backtag im Backes 2027-04-10"],
+    ["2027-03-28T12:00:00+02:00", "Backtag im Backes 2027-04-10"],
+    ["2027-04-17T00:00:00+02:00", "Pflanzenbörse 2027 2027-05-08"],
+    ["2027-07-17T12:00:00+02:00", "Italienischer Abend 2027 2027-08-07"],
+    ["2027-10-31T12:00:00+01:00", null],
+    ["2027-11-06T00:00:00+01:00", "Thürne-Adventsmarkt 2027 2027-11-27"],
+    ["2027-11-27T23:58:00+01:00", "Thürne-Adventsmarkt 2027 2027-11-27"],
+    ["2027-11-28T12:00:00+01:00", null],
+    ["2027-12-31T12:00:00+01:00", null]
+  ];
+  for (const [zeit, erwartet] of SOLL) {
+    assert.equal(anzeige(zeit), erwartet, zeit);
+  }
+  dom.window.close();
+});
+
+test("Termine ab Januar 2027: beginn um 23:59 Uhr mit Offset nach Ortszeit (E2, E6)", async () => {
+  const dom = await startfensterMit();
+  const quelltext = await dateiLesen("js/start-hinweis.js");
+  const werte = [...quelltext.matchAll(/beginn: "(\d{4}-\d{2}-\d{2})T([\d:]+)([+-]\d{2}:\d{2})"/g)]
+    .filter(([, datum]) => datum >= "2027-01-08");
+  assert.equal(werte.length, 10);
+  for (const [, datum, uhrzeit, offset] of werte) {
+    assert.equal(uhrzeit, "23:59:00", datum);
+    // Mittag des Termintags in Europe/Berlin liefert den gültigen Offset (MEZ/MESZ).
+    const mittag = new Date(`${datum}T12:00:00`);
+    const stunden = -mittag.getTimezoneOffset() / 60;
+    assert.equal(offset, `+0${stunden}:00`, datum);
+    // Alle Termine E1 sind Samstage; der Januar-Eintrag (31.01.) ist kein Termin.
+    if (datum !== "2027-01-31") assert.equal(mittag.getDay(), 6, `${datum} ist kein Samstag`);
+  }
   dom.window.close();
 });

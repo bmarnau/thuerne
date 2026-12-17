@@ -92,6 +92,103 @@ const START_VERANSTALTUNGEN = [
     bildAlt: "Feuerkörbe und Lichter am Abend auf dem Thürne-Adventsmarkt",
     text: "Danke für ein starkes Jahr 2026. 2027 melden wir uns wieder!",
     feuerwerk: true
+  },
+  /*
+    Termine 2027 (Stufe 1 "angekündigt", Regeln: docs/terminregeln.md):
+    beginn = Termindatum 23:59 Uhr, sichtbar ab 21 Tage vorher.
+    Uhrzeiten stehen erst mit dem Flyer im Text, nie in beginn.
+  */
+  {
+    kategorie: "Ein Blick rund um den Thürne",
+    titel: "Januar am Thürne",
+    anzeigeAb: "2027-01-08T00:00:00+01:00",
+    beginn: "2027-01-31T23:59:00+01:00",
+    bild: "bilder/e7bild01.jpg",
+    bildAlt: "Buntspecht am Futterspender mit Meisenknödeln",
+    text: "Ein Buntspecht zu Gast am Futterhaus (Foto: Bernd). In der Galerie zeigt ein kurzer Film von Yvonne Vögel im Beerenstrauch.",
+    link: "docs/galerie.html#galerie-januar-2027",
+    linkText: "Film von Yvonne ansehen"
+  },
+  {
+    titel: "Backtag im Backes",
+    beginn: "2027-03-13T23:59:00+01:00",
+    bild: "bilder/e2bild04.jpeg",
+    bildAlt: "Backes-Ofen mit glühender Holzkohle in Houverath",
+    text: "Am Samstag, 13. März, ist Backtag im Backes in Houverath. Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+    link: "docs/service.html#backtermine",
+    linkText: "Backtermine und Padlet"
+  },
+  {
+    titel: "Backtag im Backes",
+    beginn: "2027-04-10T23:59:00+02:00",
+    bild: "bilder/e2bild04.jpeg",
+    bildAlt: "Backes-Ofen mit glühender Holzkohle in Houverath",
+    text: "Am Samstag, 10. April, ist Backtag im Backes in Houverath. Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+    link: "docs/service.html#backtermine",
+    linkText: "Backtermine und Padlet"
+  },
+  {
+    titel: "Pflanzenbörse 2027",
+    beginn: "2027-05-08T23:59:00+02:00",
+    bild: "bilder/e3bild09.jpg",
+    bildAlt: "Tomaten in Rot, Orange und Grün von der Pflanzenbörse 2026",
+    text: "Am Samstag, 8. Mai, findet die Pflanzenbörse in Houverath statt. Details folgen.",
+    link: "docs/service.html#padlet",
+    linkText: "Zum Padlet Pflanzenbörse"
+  },
+  {
+    titel: "Backtag im Backes",
+    beginn: "2027-06-12T23:59:00+02:00",
+    bild: "bilder/e2bild04.jpeg",
+    bildAlt: "Backes-Ofen mit glühender Holzkohle in Houverath",
+    text: "Am Samstag, 12. Juni, ist Backtag im Backes in Houverath. Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+    link: "docs/service.html#backtermine",
+    linkText: "Backtermine und Padlet"
+  },
+  {
+    titel: "Backtag im Backes",
+    beginn: "2027-07-10T23:59:00+02:00",
+    bild: "bilder/e2bild04.jpeg",
+    bildAlt: "Backes-Ofen mit glühender Holzkohle in Houverath",
+    text: "Am Samstag, 10. Juli, ist Backtag im Backes in Houverath. Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+    link: "docs/service.html#backtermine",
+    linkText: "Backtermine und Padlet"
+  },
+  {
+    titel: "Italienischer Abend 2027",
+    beginn: "2027-08-07T23:59:00+02:00",
+    bild: "bilder/e2bild03.jpeg",
+    bildAlt: "Frisch belegte Pizzen im Backes in Houverath",
+    text: "Am Samstag, 7. August, laden wir herzlich zum Italienischen Abend am Thürne ein. Details folgen.",
+    link: "docs/service.html#italienischer-abend",
+    linkText: "Zur Serviceseite"
+  },
+  {
+    titel: "Backtag im Backes",
+    beginn: "2027-09-11T23:59:00+02:00",
+    bild: "bilder/e2bild04.jpeg",
+    bildAlt: "Backes-Ofen mit glühender Holzkohle in Houverath",
+    text: "Am Samstag, 11. September, ist Backtag im Backes in Houverath. Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+    link: "docs/service.html#backtermine",
+    linkText: "Backtermine und Padlet"
+  },
+  {
+    titel: "Backtag im Backes",
+    beginn: "2027-10-09T23:59:00+02:00",
+    bild: "bilder/e2bild04.jpeg",
+    bildAlt: "Backes-Ofen mit glühender Holzkohle in Houverath",
+    text: "Am Samstag, 9. Oktober, ist Backtag im Backes in Houverath. Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+    link: "docs/service.html#backtermine",
+    linkText: "Backtermine und Padlet"
+  },
+  {
+    titel: "Thürne-Adventsmarkt 2027",
+    beginn: "2027-11-27T23:59:00+01:00",
+    bild: "bilder/e6bild04.jpg",
+    bildAlt: "Weihnachtsbaum mit Krippe auf dem Thürne-Adventsmarkt in Houverath",
+    text: "Am Samstag, 27. November, laden wir herzlich zum Adventsmarkt ein. Details folgen.",
+    link: "docs/service.html#adventsmarkt",
+    linkText: "Zur Serviceseite"
   }
 ];
 
@@ -240,6 +337,13 @@ const START_GALERIEGRUPPEN = [
       "e5bild03.jpg",
       "e5bild04.jpg"
     ]
+  },
+  {
+    bildAlt: "Buntspecht am Futterspender im Januar 2027",
+    jahr: 2027,
+    dateien: [
+      "e7bild01.jpg"
+    ]
   }
 ];
 
@@ -257,15 +361,19 @@ const START_GALERIEGRUPPEN = [
       jahr
     }))
   );
-  const TAG_IN_MS = 24 * 60 * 60 * 1000;
 
   /*
     Ein Eintrag ist sichtbar ab anzeigeAb (falls angegeben), sonst ab
-    beginn minus START_VORLAUF_TAGE, und bis vor beginn.
+    Tagesbeginn (00:00 Uhr Ortszeit) START_VORLAUF_TAGE Kalendertage vor
+    dem Termindatum, und bis vor beginn. Kalendertage statt Stunden, damit
+    die Zeitumstellung den Starttag nicht verschiebt.
   */
   function sichtbarAb(veranstaltung, beginnAlsDatum) {
     if (veranstaltung.anzeigeAb) return new Date(veranstaltung.anzeigeAb);
-    return new Date(beginnAlsDatum.getTime() - START_VORLAUF_TAGE * TAG_IN_MS);
+    const ab = new Date(beginnAlsDatum.getTime());
+    ab.setDate(ab.getDate() - START_VORLAUF_TAGE);
+    ab.setHours(0, 0, 0, 0);
+    return ab;
   }
 
   /*
