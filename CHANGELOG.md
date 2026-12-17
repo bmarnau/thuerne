@@ -7,6 +7,24 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-17
+
+Upload-Paket 2027 (manueller FTP-Upload 26.–29.12.2026).
+
+- Termine 2027 (Stufe „angekündigt“, ohne Uhrzeit): sechs Backtage, Pflanzenbörse (8.5.),
+  Italienischer Abend (7.8.) und Adventsmarkt (27.11.) im Startfenster, im Kalender und auf der
+  Serviceseite. `beginn` ist immer das Termindatum um 23:59 Uhr mit Offset nach Ortszeit.
+- Startfenster: Vorlauf `START_VORLAUF_TAGE = 21` (ab 00:00 Uhr, 21 Kalendertage vor dem Termin),
+  optionales Feld `anzeigeAb`; im Januar/Februar ohne Eintrag nur Galeriebilder aus dem Vorjahr
+  (Feld `jahr` je Galeriegruppe, Jahrespool 2026 mit 18 Bildern).
+- Januar 2027: Eintrag „Januar am Thürne“ (8.–31.1.) mit Buntspecht-Foto (Foto: Bernd, `e7bild01`,
+  ohne EXIF/GPS) und Verweis auf den neuen Galerieabschnitt „Januar – Film von Yvonne“
+  (`medien/januar-2027-film.mp4`, 2,6 MB, mit Vorschaubild, ohne Metadaten).
+- Serviceseite: Terminliste 2027 statt Januar-Hinweis, Anker `#italienischer-abend`.
+- Regeln zur Terminbildung: `docs/terminregeln.md` (Verweis im README).
+- Tests: Soll-Fahrplan an Stichtagen, Offsets nach E2, Anker der Startfenster-Links, Galerie-Film.
+- Cache-Kennung `20261217-1`, Projektversion 1.2.0.
+
 - Projektpflege: Arbeitsordner einheitlich `C:\dev\thuerne` (AGENTS.md); veralteter Hinweis auf den
   Branch `galerie-oberflaeche-wiederherstellen` in CLAUDE.md durch „Feature-Branch von `main`“ ersetzt.
 

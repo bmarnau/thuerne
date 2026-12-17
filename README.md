@@ -4,7 +4,7 @@
 
 Eine professionelle HTML-Website erstellt mit Dreamweaver.
 
-**Aktuelle Version:** 1.1.0
+**Aktuelle Version:** 1.2.0
 
 **Aktueller Arbeitsstand:** Unreleased · Dokumentationsstand 06.10.2026
 
