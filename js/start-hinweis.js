@@ -23,12 +23,19 @@ const STARTBILD_AKTIV = true;
      JJJJ-MM-TTTHH:MM:SS+02:00 (Sommerzeit) oder +01:00 (Winterzeit).
   5. Ab dem eingetragenen Beginn wird die Einladung automatisch nicht mehr
      angezeigt. Bei mehreren Einträgen erscheint die zeitlich nächste.
+  6. Vorlauf: Ein Eintrag erscheint frühestens START_VORLAUF_TAGE Tage vor
+     seinem Beginn. Davor zeigt das Startfenster Galeriebilder.
+     Das optionale Feld anzeigeAb (gleiches Datumsformat) legt den ersten
+     sichtbaren Zeitpunkt eines Eintrags selbst fest und ersetzt den Vorlauf.
+     Regeln zur Terminbildung: docs/terminregeln.md
 
   WICHTIG:
   - Texte in Anführungszeichen setzen.
   - Zwischen zwei Veranstaltungsblöcken steht ein Komma.
   - Keine abgelaufene Veranstaltung muss von Hand gelöscht werden.
 */
+
+const START_VORLAUF_TAGE = 21;
 
 const START_VERANSTALTUNGEN = [
   {
@@ -49,6 +56,8 @@ const START_VERANSTALTUNGEN = [
     */
     kategorie: "Frohe Adventszeit",
     titel: "Danke für einen gelungenen Adventsmarkt",
+    // anzeigeAb: direkt nach dem Adventsmarkt, länger als der Vorlauf von 21 Tagen.
+    anzeigeAb: "2026-11-28T14:00:00+01:00",
     beginn: "2026-12-25T00:00:00+01:00",
     bild: "bilder/e6bild04.jpg",
     bildAlt: "Weihnachtsbaum mit Krippe auf dem Thürne-Adventsmarkt in Houverath",
@@ -107,6 +116,10 @@ const START_VERANSTALTUNGEN = [];
   3. Mit npm test prüfen. Der Test meldet fehlende oder überzählige Einträge.
 
   Nicht in diesen Pool gehören Flyer, PDF-Dateien, Logos oder Servicebilder.
+
+  Feld jahr (optional): Aufnahmejahr der Gruppe. Im Januar und Februar zeigt
+  das Startfenster ohne sichtbaren Eintrag nur Bilder aus dem Vorjahr
+  (Jahrespause). Gruppen ohne jahr erscheinen in den übrigen Monaten.
 */
 const START_GALERIEGRUPPEN = [
   {
@@ -169,6 +182,7 @@ const START_GALERIEGRUPPEN = [
   },
   {
     bildAlt: "Galeriebild vom Sommerfest 2026",
+    jahr: 2026,
     dateien: [
       "e2bild03.jpeg",
       "e2bild04.jpeg"
@@ -176,6 +190,7 @@ const START_GALERIEGRUPPEN = [
   },
   {
     bildAlt: "Galeriebild von der Pflanzenbörse 2026",
+    jahr: 2026,
     dateien: [
       "e3bild01.jpg",
       "e3bild07.jpeg",
@@ -196,9 +211,16 @@ const START_GALERIEGRUPPEN = [
     ]
   },
   {
+    // e6bild01 ist älter und gehört nicht zum Jahrespool 2026.
     bildAlt: "Galeriebild vom Adventsmarkt",
     dateien: [
-      "e6bild01.jpeg",
+      "e6bild01.jpeg"
+    ]
+  },
+  {
+    bildAlt: "Galeriebild vom Adventsmarkt 2026",
+    jahr: 2026,
+    dateien: [
       "e6bild02.jpg",
       "e6bild03.jpg",
       "e6bild04.jpg",
@@ -211,6 +233,7 @@ const START_GALERIEGRUPPEN = [
   },
   {
     bildAlt: "Galeriebild von der Herbstwanderung 2026",
+    jahr: 2026,
     dateien: [
       "e5bild01.jpg",
       "e5bild02.jpg",
@@ -227,12 +250,35 @@ const START_GALERIEGRUPPEN = [
 */
 (() => {
   const SPEICHER_SCHLUESSEL = "startHinweisLetztesGaleriebild";
-  const START_GALERIEBILDER = START_GALERIEGRUPPEN.flatMap(({ bildAlt, dateien }) =>
+  const START_GALERIEBILDER = START_GALERIEGRUPPEN.flatMap(({ bildAlt, jahr, dateien }) =>
     dateien.map((datei) => ({
       bild: `bilder/${datei}`,
-      bildAlt
+      bildAlt,
+      jahr
     }))
   );
+  const TAG_IN_MS = 24 * 60 * 60 * 1000;
+
+  /*
+    Ein Eintrag ist sichtbar ab anzeigeAb (falls angegeben), sonst ab
+    beginn minus START_VORLAUF_TAGE, und bis vor beginn.
+  */
+  function sichtbarAb(veranstaltung, beginnAlsDatum) {
+    if (veranstaltung.anzeigeAb) return new Date(veranstaltung.anzeigeAb);
+    return new Date(beginnAlsDatum.getTime() - START_VORLAUF_TAGE * TAG_IN_MS);
+  }
+
+  /*
+    Jahrespause: Im Januar und Februar nur Galeriebilder aus dem Vorjahr.
+    Gibt es keine, gilt der vollständige Pool.
+  */
+  function galeriepool(zeitpunkt = new Date()) {
+    const monat = zeitpunkt.getMonth();
+    if (monat > 1) return START_GALERIEBILDER;
+    const vorjahr = zeitpunkt.getFullYear() - 1;
+    const vorjahresBilder = START_GALERIEBILDER.filter(({ jahr }) => jahr === vorjahr);
+    return vorjahresBilder.length ? vorjahresBilder : START_GALERIEBILDER;
+  }
 
   function naechsteVeranstaltung(zeitpunkt) {
     return START_VERANSTALTUNGEN
@@ -240,9 +286,12 @@ const START_GALERIEGRUPPEN = [
         ...veranstaltung,
         beginnAlsDatum: new Date(veranstaltung.beginn)
       }))
-      .filter(({ beginnAlsDatum }) => (
-        !Number.isNaN(beginnAlsDatum.getTime()) && beginnAlsDatum > zeitpunkt
-      ))
+      .filter((veranstaltung) => {
+        const { beginnAlsDatum } = veranstaltung;
+        if (Number.isNaN(beginnAlsDatum.getTime()) || beginnAlsDatum <= zeitpunkt) return false;
+        const ab = sichtbarAb(veranstaltung, beginnAlsDatum);
+        return Number.isNaN(ab.getTime()) || ab <= zeitpunkt;
+      })
       .sort((a, b) => a.beginnAlsDatum - b.beginnAlsDatum)[0] || null;
   }
 
@@ -348,10 +397,11 @@ const START_GALERIEGRUPPEN = [
     return canvas;
   }
 
-  function galeriebilderMischen(zufall = Math.random) {
+  function galeriebilderMischen(zufall = Math.random, zeitpunkt = new Date()) {
+    const pool = galeriepool(zeitpunkt);
     const letztesBild = localStorage.getItem(SPEICHER_SCHLUESSEL);
-    const andereBilder = START_GALERIEBILDER.filter(({ bild }) => bild !== letztesBild);
-    const moeglicheBilder = andereBilder.length ? andereBilder : [...START_GALERIEBILDER];
+    const andereBilder = pool.filter(({ bild }) => bild !== letztesBild);
+    const moeglicheBilder = andereBilder.length ? andereBilder : [...pool];
 
     /*
       Fisher-Yates-Mischung: Das erste Bild ist die aktuelle Zufallsauswahl.
@@ -450,7 +500,7 @@ const START_GALERIEGRUPPEN = [
         link: "docs/galerie.html",
         linkText: "Zur vollständigen Galerie"
       });
-      bildMitReserveLaden(elemente, galeriebilderMischen(zufall), true);
+      bildMitReserveLaden(elemente, galeriebilderMischen(zufall, jetzt), true);
     }
 
     const schliessen = () => {
@@ -518,6 +568,8 @@ const START_GALERIEGRUPPEN = [
     initialisieren,
     beiSeitenstart,
     naechsteVeranstaltung,
+    galeriepool: (zeitpunkt) => galeriepool(zeitpunkt).map(({ bild }) => bild),
+    vorlaufTage: START_VORLAUF_TAGE,
     // Diese Angaben werden vom automatischen Bestandsabgleich verwendet.
     startbildAktiv: STARTBILD_AKTIV,
     galeriebilder: START_GALERIEBILDER.map(({ bild }) => bild)
