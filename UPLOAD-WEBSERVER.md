@@ -32,6 +32,13 @@ Skript vergleicht deshalb mit der Live-Seite und füllt kleinere Textdateien mit
 Andere kleinere Dateien nennt `LIESMICH.txt`; sie auf dem Server zuerst löschen. Nach jedem
 Upload die Live-Seite Datei für Datei mit dem Paket vergleichen.
 
+## Nächster Upload (Version 1.3.2, noch nicht hochgeladen)
+
+Ordner: `upload\v1.3.2\nur-aenderungen\` mit `docs/datenschutz.html`, `index.html` und den
+Padlet-Hintergründen `bilder/backtag-fruehling.jpg`, `-sommer.jpg`, `-herbst.jpg`, `-winter.jpg`
+(setzt 1.3.1 mit Korrektur auf dem Server voraus). Kein fester Termin. Löschen auf dem Server ist nicht
+nötig. Danach prüfen: Datenschutzseite zeigt „Version: 1.05 vom 28.12.2026“.
+
 ## Letzte Änderung (Version 1.3.1 mit Korrektur, hochgeladen und geprüft am 28.12.2026)
 
 Ordner: `upload\v1.3.1-korrektur\nur-aenderungen\` mit `docs/kalender.html` und
