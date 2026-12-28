@@ -10,6 +10,12 @@ Der Monatscheck kontrolliert in einem Durchlauf:
 - problematische Leerzeichen und einen sauberen Git-Arbeitsstand,
 - auf Wunsch zusätzlich die Prüfungen des aktuellen Pull Requests auf GitHub.
 
+## Monate vorausplanen
+
+`js/monatsmedien.js` enthält Bild und Film kommender Monate mit dem Zeitpunkt `ab`. Die Startseite
+wechselt dann von selbst, der Upload kann vorher erfolgen (erstmals 1. Januar 2027). Beim
+nächsten Upload danach den laufenden Monat auch in `index.html` eintragen.
+
 ## Monatliche Pflege
 
 1. Neues Bild und/oder neuen Film in `medien` ablegen. Film und Bild werden getrennt

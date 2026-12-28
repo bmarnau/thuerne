@@ -44,5 +44,8 @@ npm-debug.log*
 # Vorschau-Ordner (wird mit scripts/vorschau-ordner.mjs erzeugt)
 /vorschau-build/
 
+# Fertige Versionen für den FTP-Upload (werden mit scripts/upload-ordner.mjs erzeugt)
+/upload/
+
 # Zurückgestellte Fotos für spätere Verwendung (nicht veröffentlichen, nicht im öffentlichen Repository)
 /fotos-zurueckgestellt/

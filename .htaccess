@@ -1,0 +1,12 @@
+# Dateitypen für die Thürne-Webapp (Variomedia, Apache).
+# Vor dem Hochladen prüfen, ob auf dem Server bereits eine .htaccess liegt;
+# dann nur diese Zeilen ergänzen, nicht die vorhandene Datei überschreiben.
+AddType text/calendar .ics
+AddType application/manifest+json .webmanifest
+
+# Der Service Worker (Offline-Anzeige) muss immer frisch geladen werden.
+<IfModule mod_headers.c>
+  <Files "sw.js">
+    Header set Cache-Control "no-cache"
+  </Files>
+</IfModule>

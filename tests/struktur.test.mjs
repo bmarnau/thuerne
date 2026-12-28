@@ -66,7 +66,7 @@ test("alle lokalen Links, Bilder, Stylesheets und Skripte verweisen auf vorhande
 // werden über _config.yml ausgeschlossen, die veraltete Vorschau gibt es nicht mehr.
 const nichtVeroeffentlicht = [
   "AGENTS.md", "CHANGELOG.md", "MONATSCHECK.md", "README.md", "TESTBERICHT.md",
-  "UPLOAD-WEBSERVER.md", "codex-vorschrift-neuer-abschnitt.md", "galeriepflege.md",
+  "UPLOAD-WEBSERVER.md", "codex-vorschrift-neuer-abschnitt.md", "galeriepflege.md", "docs/terminregeln.md",
   "docs/protokolle", "cloudflare", "scripts", "tests", "package.json", "package-lock.json"
 ];
 

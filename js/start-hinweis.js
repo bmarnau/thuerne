@@ -23,12 +23,19 @@ const STARTBILD_AKTIV = true;
      JJJJ-MM-TTTHH:MM:SS+02:00 (Sommerzeit) oder +01:00 (Winterzeit).
   5. Ab dem eingetragenen Beginn wird die Einladung automatisch nicht mehr
      angezeigt. Bei mehreren Einträgen erscheint die zeitlich nächste.
+  6. Vorlauf: Ein Eintrag erscheint frühestens START_VORLAUF_TAGE Tage vor
+     seinem Beginn. Davor zeigt das Startfenster Galeriebilder.
+     Das optionale Feld anzeigeAb (gleiches Datumsformat) legt den ersten
+     sichtbaren Zeitpunkt eines Eintrags selbst fest und ersetzt den Vorlauf.
+     Regeln zur Terminbildung: docs/terminregeln.md
 
   WICHTIG:
   - Texte in Anführungszeichen setzen.
   - Zwischen zwei Veranstaltungsblöcken steht ein Komma.
   - Keine abgelaufene Veranstaltung muss von Hand gelöscht werden.
 */
+
+const START_VORLAUF_TAGE = 21;
 
 const START_VERANSTALTUNGEN = [
   {
@@ -49,6 +56,8 @@ const START_VERANSTALTUNGEN = [
     */
     kategorie: "Frohe Adventszeit",
     titel: "Danke für einen gelungenen Adventsmarkt",
+    // anzeigeAb: direkt nach dem Adventsmarkt, länger als der Vorlauf von 21 Tagen.
+    anzeigeAb: "2026-11-28T14:00:00+01:00",
     beginn: "2026-12-25T00:00:00+01:00",
     bild: "bilder/e6bild04.jpg",
     bildAlt: "Weihnachtsbaum mit Krippe auf dem Thürne-Adventsmarkt in Houverath",
@@ -76,13 +85,113 @@ const START_VERANSTALTUNGEN = [
     feuerwerk: true
   },
   {
+    // Neujahrsgruß mit Hinweis auf die neue App, gilt bis einschließlich Dreikönig (6.1.).
     kategorie: "Neujahr",
-    titel: "Frohes neues Jahr 2027!",
+    titel: "Gesundheit und Zuversicht für 2027",
     beginn: "2027-01-07T00:00:00+01:00",
-    bild: "bilder/e6bild03.jpg",
-    bildAlt: "Feuerkörbe und Lichter am Abend auf dem Thürne-Adventsmarkt",
-    text: "Danke für ein starkes Jahr 2026. 2027 melden wir uns wieder!",
+    bild: "bilder/neujahr-2027.jpg",
+    bildAlt: "Neujahrsgruß 2027: Wiese im Morgennebel am Thürne, darunter gute Wünsche und der Hinweis auf die neue Thürne-App",
+    text: "Allen Leserinnen und Lesern, ihren Familien und allen Menschen am Thürne wünschen wir ein gesundes, friedliches neues Jahr. Neu: Mit der Thürne-App hast du alle Termine immer dabei.",
+    link: "docs/kalender.html#app-installieren",
+    linkText: "Thürne als App installieren",
     feuerwerk: true
+  },
+  /*
+    Termine 2027 (Stufe 1 "angekündigt", Regeln: docs/terminregeln.md):
+    beginn = Termindatum 23:59 Uhr, sichtbar ab 21 Tage vorher.
+    Uhrzeiten stehen erst mit dem Flyer im Text, nie in beginn.
+  */
+  {
+    kategorie: "Ein Blick rund um den Thürne",
+    titel: "Januar am Thürne",
+    anzeigeAb: "2027-01-08T00:00:00+01:00",
+    beginn: "2027-01-31T23:59:00+01:00",
+    bild: "bilder/e7bild01.jpg",
+    bildAlt: "Buntspecht am Futterspender mit Meisenknödeln",
+    text: "Ein Buntspecht zu Gast am Futterhaus (Foto: Bernd). In der Galerie zeigt ein kurzer Film von Yvonne Vögel im Beerenstrauch.",
+    link: "docs/galerie.html#galerie-januar-2027",
+    linkText: "Film von Yvonne ansehen"
+  },
+  {
+    titel: "Backtag im Backes",
+    beginn: "2027-03-13T23:59:00+01:00",
+    bild: "bilder/e2bild04.jpeg",
+    bildAlt: "Backes-Ofen mit glühender Holzkohle in Houverath",
+    text: "Am Samstag, 13. März, ist Backtag im Backes in Houverath. Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+    link: "docs/service.html#backtermine",
+    linkText: "Backtermine und Padlet"
+  },
+  {
+    titel: "Backtag im Backes",
+    beginn: "2027-04-10T23:59:00+02:00",
+    bild: "bilder/e2bild04.jpeg",
+    bildAlt: "Backes-Ofen mit glühender Holzkohle in Houverath",
+    text: "Am Samstag, 10. April, ist Backtag im Backes in Houverath. Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+    link: "docs/service.html#backtermine",
+    linkText: "Backtermine und Padlet"
+  },
+  {
+    titel: "Pflanzenbörse 2027",
+    beginn: "2027-05-08T23:59:00+02:00",
+    bild: "bilder/e3bild09.jpg",
+    bildAlt: "Tomaten in Rot, Orange und Grün von der Pflanzenbörse 2026",
+    text: "Am Samstag, 8. Mai, laden wir herzlich zur Pflanzenbörse in Houverath ein. Details folgen.",
+    link: "docs/service.html#padlet",
+    linkText: "Zum Padlet Pflanzenbörse"
+  },
+  {
+    titel: "Backtag im Backes",
+    beginn: "2027-06-12T23:59:00+02:00",
+    bild: "bilder/e2bild04.jpeg",
+    bildAlt: "Backes-Ofen mit glühender Holzkohle in Houverath",
+    text: "Am Samstag, 12. Juni, ist Backtag im Backes in Houverath. Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+    link: "docs/service.html#backtermine",
+    linkText: "Backtermine und Padlet"
+  },
+  {
+    titel: "Backtag im Backes",
+    beginn: "2027-07-10T23:59:00+02:00",
+    bild: "bilder/e2bild04.jpeg",
+    bildAlt: "Backes-Ofen mit glühender Holzkohle in Houverath",
+    text: "Am Samstag, 10. Juli, ist Backtag im Backes in Houverath. Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+    link: "docs/service.html#backtermine",
+    linkText: "Backtermine und Padlet"
+  },
+  {
+    titel: "Italienischer Abend 2027",
+    beginn: "2027-08-07T23:59:00+02:00",
+    bild: "bilder/e2bild03.jpeg",
+    bildAlt: "Frisch belegte Pizzen im Backes in Houverath",
+    text: "Am Samstag, 7. August, laden wir herzlich zum Italienischen Abend am Thürne ein. Details folgen.",
+    link: "docs/service.html#italienischer-abend",
+    linkText: "Zur Serviceseite"
+  },
+  {
+    titel: "Backtag im Backes",
+    beginn: "2027-09-11T23:59:00+02:00",
+    bild: "bilder/e2bild04.jpeg",
+    bildAlt: "Backes-Ofen mit glühender Holzkohle in Houverath",
+    text: "Am Samstag, 11. September, ist Backtag im Backes in Houverath. Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+    link: "docs/service.html#backtermine",
+    linkText: "Backtermine und Padlet"
+  },
+  {
+    titel: "Backtag im Backes",
+    beginn: "2027-10-09T23:59:00+02:00",
+    bild: "bilder/e2bild04.jpeg",
+    bildAlt: "Backes-Ofen mit glühender Holzkohle in Houverath",
+    text: "Am Samstag, 9. Oktober, ist Backtag im Backes in Houverath. Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+    link: "docs/service.html#backtermine",
+    linkText: "Backtermine und Padlet"
+  },
+  {
+    titel: "Thürne-Adventsmarkt 2027",
+    beginn: "2027-11-27T23:59:00+01:00",
+    bild: "bilder/e6bild04.jpg",
+    bildAlt: "Weihnachtsbaum mit Krippe auf dem Thürne-Adventsmarkt in Houverath",
+    text: "Am Samstag, 27. November, laden wir herzlich zum Adventsmarkt ein. Details folgen.",
+    link: "docs/service.html#adventsmarkt",
+    linkText: "Zur Serviceseite"
   }
 ];
 
@@ -107,7 +216,21 @@ const START_VERANSTALTUNGEN = [];
   3. Mit npm test prüfen. Der Test meldet fehlende oder überzählige Einträge.
 
   Nicht in diesen Pool gehören Flyer, PDF-Dateien, Logos oder Servicebilder.
+
+  Feld jahr (optional): Aufnahmejahr der Gruppe. Im Januar und Februar zeigt
+  das Startfenster ohne sichtbaren Eintrag nur Bilder aus dem Vorjahr
+  (Jahrespause). Gruppen ohne jahr erscheinen in den übrigen Monaten.
 */
+/*
+  Galeriebilder, die NICHT als Startbild erscheinen sollen (zum Beispiel alte
+  Flyer mit Datum). Sie bleiben in der Galerie; der Test verlangt, dass jedes
+  nummerierte Galeriebild entweder unten im Pool oder hier steht.
+*/
+const START_NICHT_ALS_STARTBILD = [
+  "e3bild01.jpg", // Flyer 8. Pflanzenbörse und Gartenflohmarkt
+  "e4bild08.jpeg" // Flyer Adventswanderung 26.11.2023
+];
+
 const START_GALERIEGRUPPEN = [
   {
     bildAlt: "Galeriebild aus dem Bereich Astronomie am Thürne",
@@ -169,6 +292,7 @@ const START_GALERIEGRUPPEN = [
   },
   {
     bildAlt: "Galeriebild vom Sommerfest 2026",
+    jahr: 2026,
     dateien: [
       "e2bild03.jpeg",
       "e2bild04.jpeg"
@@ -176,8 +300,8 @@ const START_GALERIEGRUPPEN = [
   },
   {
     bildAlt: "Galeriebild von der Pflanzenbörse 2026",
+    jahr: 2026,
     dateien: [
-      "e3bild01.jpg",
       "e3bild07.jpeg",
       "e3bild08.jpg",
       "e3bild09.jpg"
@@ -191,14 +315,20 @@ const START_GALERIEGRUPPEN = [
       "e4bild03.jpeg",
       "e4bild04.jpeg",
       "e4bild05.jpeg",
-      "e4bild07.jpeg",
-      "e4bild08.jpeg"
+      "e4bild07.jpeg"
     ]
   },
   {
+    // e6bild01 ist älter und gehört nicht zum Jahrespool 2026.
     bildAlt: "Galeriebild vom Adventsmarkt",
     dateien: [
-      "e6bild01.jpeg",
+      "e6bild01.jpeg"
+    ]
+  },
+  {
+    bildAlt: "Galeriebild vom Adventsmarkt 2026",
+    jahr: 2026,
+    dateien: [
       "e6bild02.jpg",
       "e6bild03.jpg",
       "e6bild04.jpg",
@@ -211,11 +341,19 @@ const START_GALERIEGRUPPEN = [
   },
   {
     bildAlt: "Galeriebild von der Herbstwanderung 2026",
+    jahr: 2026,
     dateien: [
       "e5bild01.jpg",
       "e5bild02.jpg",
       "e5bild03.jpg",
       "e5bild04.jpg"
+    ]
+  },
+  {
+    bildAlt: "Buntspecht am Futterspender im Januar 2027",
+    jahr: 2027,
+    dateien: [
+      "e7bild01.jpg"
     ]
   }
 ];
@@ -227,12 +365,39 @@ const START_GALERIEGRUPPEN = [
 */
 (() => {
   const SPEICHER_SCHLUESSEL = "startHinweisLetztesGaleriebild";
-  const START_GALERIEBILDER = START_GALERIEGRUPPEN.flatMap(({ bildAlt, dateien }) =>
+  const START_GALERIEBILDER = START_GALERIEGRUPPEN.flatMap(({ bildAlt, jahr, dateien }) =>
     dateien.map((datei) => ({
       bild: `bilder/${datei}`,
-      bildAlt
+      bildAlt,
+      jahr
     }))
   );
+
+  /*
+    Ein Eintrag ist sichtbar ab anzeigeAb (falls angegeben), sonst ab
+    Tagesbeginn (00:00 Uhr Ortszeit) START_VORLAUF_TAGE Kalendertage vor
+    dem Termindatum, und bis vor beginn. Kalendertage statt Stunden, damit
+    die Zeitumstellung den Starttag nicht verschiebt.
+  */
+  function sichtbarAb(veranstaltung, beginnAlsDatum) {
+    if (veranstaltung.anzeigeAb) return new Date(veranstaltung.anzeigeAb);
+    const ab = new Date(beginnAlsDatum.getTime());
+    ab.setDate(ab.getDate() - START_VORLAUF_TAGE);
+    ab.setHours(0, 0, 0, 0);
+    return ab;
+  }
+
+  /*
+    Jahrespause: Im Januar und Februar nur Galeriebilder aus dem Vorjahr.
+    Gibt es keine, gilt der vollständige Pool.
+  */
+  function galeriepool(zeitpunkt = new Date()) {
+    const monat = zeitpunkt.getMonth();
+    if (monat > 1) return START_GALERIEBILDER;
+    const vorjahr = zeitpunkt.getFullYear() - 1;
+    const vorjahresBilder = START_GALERIEBILDER.filter(({ jahr }) => jahr === vorjahr);
+    return vorjahresBilder.length ? vorjahresBilder : START_GALERIEBILDER;
+  }
 
   function naechsteVeranstaltung(zeitpunkt) {
     return START_VERANSTALTUNGEN
@@ -240,9 +405,12 @@ const START_GALERIEGRUPPEN = [
         ...veranstaltung,
         beginnAlsDatum: new Date(veranstaltung.beginn)
       }))
-      .filter(({ beginnAlsDatum }) => (
-        !Number.isNaN(beginnAlsDatum.getTime()) && beginnAlsDatum > zeitpunkt
-      ))
+      .filter((veranstaltung) => {
+        const { beginnAlsDatum } = veranstaltung;
+        if (Number.isNaN(beginnAlsDatum.getTime()) || beginnAlsDatum <= zeitpunkt) return false;
+        const ab = sichtbarAb(veranstaltung, beginnAlsDatum);
+        return Number.isNaN(ab.getTime()) || ab <= zeitpunkt;
+      })
       .sort((a, b) => a.beginnAlsDatum - b.beginnAlsDatum)[0] || null;
   }
 
@@ -348,10 +516,11 @@ const START_GALERIEGRUPPEN = [
     return canvas;
   }
 
-  function galeriebilderMischen(zufall = Math.random) {
+  function galeriebilderMischen(zufall = Math.random, zeitpunkt = new Date()) {
+    const pool = galeriepool(zeitpunkt);
     const letztesBild = localStorage.getItem(SPEICHER_SCHLUESSEL);
-    const andereBilder = START_GALERIEBILDER.filter(({ bild }) => bild !== letztesBild);
-    const moeglicheBilder = andereBilder.length ? andereBilder : [...START_GALERIEBILDER];
+    const andereBilder = pool.filter(({ bild }) => bild !== letztesBild);
+    const moeglicheBilder = andereBilder.length ? andereBilder : [...pool];
 
     /*
       Fisher-Yates-Mischung: Das erste Bild ist die aktuelle Zufallsauswahl.
@@ -407,6 +576,29 @@ const START_GALERIEGRUPPEN = [
     naechstesBild();
   }
 
+  async function naechstenTerminZeigen(dialog, elemente, jetzt) {
+    const quelle = dialog.dataset.termineQuelle;
+    const T = window.ThuerneTermine;
+    if (!quelle || !T) return null;
+    try {
+      const grenze = new Date(jetzt.getTime());
+      grenze.setDate(grenze.getDate() + START_VORLAUF_TAGE);
+      const termin = T.kuenftige(await T.laden(quelle, window), jetzt)
+        .find((eintrag) => new Date(`${eintrag.beginn.slice(0, 10)}T00:00:00`) <= grenze);
+      if (!termin) return null;
+      inhaltEintragen(elemente, {
+        kategorie: "Nächster Termin",
+        titel: termin.titel,
+        text: T.langText(termin),
+        link: "docs/kalender.html",
+        linkText: "Alle Termine ansehen"
+      });
+      return termin;
+    } catch {
+      return null;
+    }
+  }
+
   function initialisieren({ jetzt = new Date(), zufall = Math.random } = {}) {
     const dialog = document.getElementById("start-hinweis");
     if (!dialog || dialog.dataset.initialisiert === "true") return null;
@@ -450,8 +642,15 @@ const START_GALERIEGRUPPEN = [
         link: "docs/galerie.html",
         linkText: "Zur vollständigen Galerie"
       });
-      bildMitReserveLaden(elemente, galeriebilderMischen(zufall), true);
+      bildMitReserveLaden(elemente, galeriebilderMischen(zufall, jetzt), true);
     }
+
+    /*
+      Ohne eigenen Eintrag oben wird der nächste Termin aus der Termindatei
+      (daten/termine-JJJJ.json) nachgeladen und über dem Galeriebild genannt.
+      Schlägt das fehl, bleibt der Galerietext stehen.
+    */
+    const terminGeladen = veranstaltung ? Promise.resolve(null) : naechstenTerminZeigen(dialog, elemente, jetzt);
 
     const schliessen = () => {
       if (typeof dialog.close === "function") {
@@ -475,7 +674,7 @@ const START_GALERIEGRUPPEN = [
     }
 
     elemente.schliessen.focus();
-    return { typ: veranstaltung ? "veranstaltung" : "galerie", dialog };
+    return { typ: veranstaltung ? "veranstaltung" : "galerie", dialog, terminGeladen };
   }
 
   /*
@@ -518,9 +717,12 @@ const START_GALERIEGRUPPEN = [
     initialisieren,
     beiSeitenstart,
     naechsteVeranstaltung,
+    galeriepool: (zeitpunkt) => galeriepool(zeitpunkt).map(({ bild }) => bild),
+    vorlaufTage: START_VORLAUF_TAGE,
     // Diese Angaben werden vom automatischen Bestandsabgleich verwendet.
     startbildAktiv: STARTBILD_AKTIV,
-    galeriebilder: START_GALERIEBILDER.map(({ bild }) => bild)
+    galeriebilder: START_GALERIEBILDER.map(({ bild }) => bild),
+    nichtAlsStartbild: START_NICHT_ALS_STARTBILD.map((datei) => `bilder/${datei}`)
   };
   document.addEventListener("DOMContentLoaded", () => beiSeitenstart());
 })();

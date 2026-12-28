@@ -7,6 +7,69 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 
 ## [Unreleased]
 
+- Projektpflege: `scripts/upload-ordner.mjs` legt fertige Versionen für den FTP-Upload unter
+  `upload/v<Version>/` ab (lokal, nicht in Git), getrennt nach Änderungen und komplettem Stand.
+
+## [1.3.1] - 2026-12-28
+
+- Offline-Anzeige funktioniert auch auf dem Webspace: `sw.js` ignoriert dessen Angabe
+  `Vary: User-Agent`, wegen der Browser den gespeicherten Stand nicht fanden.
+- `scripts/upload-ordner.mjs` nimmt auf Wunsch Dateien erneut auf und nennt kleiner gewordene
+  Dateien, die auf dem Server vor dem Hochladen gelöscht werden müssen.
+
+## [1.3.0] - 2026-12-28
+
+Januar-Paket mit der Thürne-App (baut auf 1.2.0 auf).
+
+- App-Symbole liegen in `app-symbole/` statt `icons/`: Der Webspace belegt `/icons/` selbst, die
+  App wäre dort nicht installierbar gewesen.
+- `daten/termine-2027.json` ist die einzige Quelle der Termine ab 2027 (Schema
+  `daten/termine.schema.json`, Prüfung in `scripts/termine-lib.mjs`). Die Kalender-Seite baut
+  daraus die Monatsgruppen; lädt die Datei nicht, erscheint ein Hinweis mit Kontakt-Link.
+- `scripts/ics-erzeugen.mjs` erzeugt `termine/<id>.ics` je Termin („In meinen Kalender“) und
+  `termine/thuerne-2027.ics` als Jahres-Abo (webcal); `.gitattributes` hält CRLF für `.ics`.
+- `manifest.webmanifest` (Start auf der Kalender-Seite, Schnellzugriffe Termine, Backes,
+  Startseite), vorläufige App-Symbole und Favicon unter `app-symbole/` (werden durch das Vereinslogo
+  ersetzt); alle Seiten verweisen darauf.
+- Neue Tests: `tests/termine.test.mjs`, `tests/kalender-termine.test.mjs`, `tests/webapp.test.mjs`.
+- Abschnitt „Thürne als App“ auf der Kalender-Seite (`js/app-installieren.js`): Knopf „App
+  installieren“ auf Android, Kurzanleitung auf iPhone/iPad, ausgeblendet in der installierten App.
+- Gemeinsame Termin-Hilfen in `js/termine.js`; Terminliste auf der Serviceseite
+  (`js/service-termine.js`) und der nächste Termin der kommenden 21 Tage im Startfenster
+  (wenn kein eigener Startfenster-Eintrag gilt) kommen aus der Termindatei.
+- Google-Kalender auf der Kalender-Seite und Link auf `termine2026.pdf` entfernt (TE-05);
+  `.htaccess` (optional) setzt die Dateitypen für `.ics` und `.webmanifest`.
+- Alle neun Termine 2027 stehen in der Termindatei; ein Test gleicht sie mit dem Startfenster ab.
+- Startfenster 1.–6.1.2027: Neujahrsgruß `bilder/neujahr-2027.jpg` (Gesundheit und Zuversicht,
+  Hinweis auf die App, Link auf „Thürne als App“); Flyer `e3bild01` und `e4bild08` nicht mehr als
+  Startbild (Ausnahmeliste `START_NICHT_ALS_STARTBILD`).
+- Offline-Anzeige (`sw.js`, `offline.html`): Kalender-Seite und Termindatei kommen immer zuerst
+  vom Server, ohne Netz wird der zuletzt geladene Stand gezeigt (mit Hinweis „Stand vom …“);
+  andere Seiten zeigen offline einen Hinweis mit Link zu den Terminen. Vorab gespeichert werden
+  unter 1 MB, keine Bilder oder Filme. Notausschalter `AKTIV` in `sw.js`; `js/script.js` meldet
+  den Service Worker an.
+- Bild und Film des Monats wechseln am 1. Januar 2027 von selbst (`js/monatsmedien.js`): Buntspecht
+  (Foto: Bernd) und Vögel im Beerenstrauch (Film: Yvonne). Kommende Monate lassen sich vorausplanen.
+- Cache-Kennung `20261228-1`, Projektversion 1.3.0.
+
+## [1.2.0] - 2026-12-17
+
+Upload-Paket 2027 (manueller FTP-Upload 26.–29.12.2026).
+
+- Termine 2027 (Stufe „angekündigt“, ohne Uhrzeit): sechs Backtage, Pflanzenbörse (8.5.),
+  Italienischer Abend (7.8.) und Adventsmarkt (27.11.) im Startfenster, im Kalender und auf der
+  Serviceseite. `beginn` ist immer das Termindatum um 23:59 Uhr mit Offset nach Ortszeit.
+- Startfenster: Vorlauf `START_VORLAUF_TAGE = 21` (ab 00:00 Uhr, 21 Kalendertage vor dem Termin),
+  optionales Feld `anzeigeAb`; im Januar/Februar ohne Eintrag nur Galeriebilder aus dem Vorjahr
+  (Feld `jahr` je Galeriegruppe, Jahrespool 2026 mit 18 Bildern).
+- Januar 2027: Eintrag „Januar am Thürne“ (8.–31.1.) mit Buntspecht-Foto (Foto: Bernd, `e7bild01`,
+  ohne EXIF/GPS) und Verweis auf den neuen Galerieabschnitt „Januar – Film von Yvonne“
+  (`medien/januar-2027-film.mp4`, 2,6 MB, mit Vorschaubild, ohne Metadaten).
+- Serviceseite: Terminliste 2027 statt Januar-Hinweis, Anker `#italienischer-abend`.
+- Regeln zur Terminbildung: `docs/terminregeln.md` (Verweis im README).
+- Tests: Soll-Fahrplan an Stichtagen, Offsets nach E2, Anker der Startfenster-Links, Galerie-Film.
+- Cache-Kennung `20261217-1`, Projektversion 1.2.0.
+
 - Projektpflege: Arbeitsordner einheitlich `C:\dev\thuerne` (AGENTS.md); veralteter Hinweis auf den
   Branch `galerie-oberflaeche-wiederherstellen` in CLAUDE.md durch „Feature-Branch von `main`“ ersetzt.
 

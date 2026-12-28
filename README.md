@@ -4,7 +4,7 @@
 
 Eine professionelle HTML-Website erstellt mit Dreamweaver.
 
-**Aktuelle Version:** 1.1.0
+**Aktuelle Version:** 1.3.1
 
 **Aktueller Arbeitsstand:** Unreleased · Dokumentationsstand 06.10.2026
 
@@ -56,23 +56,31 @@ const STARTBILD_AKTIV = true;
 Nur `true` oder `false` ändern. Bei `false` werden weder ein Veranstaltungsbild
 noch ein zufälliges Galeriebild geladen.
 
-### Neue Veranstaltung eintragen
+### Termine bilden
 
-1. Das neue Einladungsbild in `bilder/` ablegen.
-2. In `START_VERANSTALTUNGEN` einen vorhandenen Block von `{` bis `}` kopieren.
-3. `titel`, `beginn`, `bild`, `bildAlt`, `text`, `link` und `linkText` anpassen.
-4. Das Beginndatum vollständig mit Uhrzeit und Zeitzone eintragen, zum Beispiel
-   `2026-12-05T16:00:00+01:00`.
-5. Die Änderung mit `npm test` prüfen.
+Ausführliche Regeln mit Mustern und Beispiel: [`docs/terminregeln.md`](docs/terminregeln.md).
 
-Vor dem Beginn wird automatisch die zeitlich nächste Veranstaltung gezeigt.
-Ab dem eingetragenen Beginn ist die Einladung ungültig und wird automatisch
-durch ein Galeriebild ersetzt.
+1. Ein Termin steht in `js/start-hinweis.js` (`START_VERANSTALTUNGEN`) und in
+   `daten/termine-2027.json`. Kalender und Serviceseite lesen die Termindatei; danach
+   `node scripts/ics-erzeugen.mjs` ausführen.
+2. Felder: `titel`, `beginn`, `bild`, `bildAlt`, `text`, `link`, `linkText`,
+   optional `kategorie` und `anzeigeAb`.
+3. `beginn` ist der **Ausblendzeitpunkt** und immer Termindatum + `T23:59:00` + Offset:
+   `+02:00` in der Sommerzeit (2027: 28.03. bis 30.10.), sonst `+01:00`.
+   Eine Uhrzeit steht nur im `text`, nie in `beginn`.
+4. Vorlauf: Ein Termin erscheint ab 00:00 Uhr 21 Tage vor dem Termindatum
+   (`START_VORLAUF_TAGE`); davor Galeriebilder. `anzeigeAb` übersteuert das, nötig bei
+   Einträgen, die länger oder lückenlos nach einem anderen erscheinen sollen.
+5. Im Januar und Februar zeigt das Startfenster ohne Eintrag nur Galeriebilder aus dem Vorjahr
+   (Feld `jahr` der Galeriegruppen).
+6. Lebenszyklus: Stufe 1 „angekündigt“ (ohne Uhrzeit) → Stufe 2 „Flyer“ (Uhrzeit in den Text,
+   Flyerbild) → Stufe 3 „Nachlese“ (Dank und Galerie-Link).
+7. Danach `?v=` erhöhen, `npm test`, Upload nach `UPLOAD-WEBSERVER.md`.
 
 ### Vollständigen Galeriebild-Pool pflegen
 
 Die Ersatzbilder stehen nach Bereichen geordnet in `START_GALERIEGRUPPEN`.
-Der Pool enthält alle aktuell 46 nummerierten Bilder der Galerie. Wird ein neues
+Der Pool enthält alle aktuell 55 nummerierten Bilder der Galerie. Wird ein neues
 Galeriebild ergänzt, muss sein exakter Dateiname zusätzlich in der passenden
 Gruppe eingetragen werden. `npm test` vergleicht beide Bestände und meldet jede
 Abweichung. Der Browser vermeidet beim nächsten Seitenstart das zuletzt gezeigte
