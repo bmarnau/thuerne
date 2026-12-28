@@ -5,6 +5,25 @@ Stand: 17. Dezember 2026 (Branch `feature/termine-2027`, Version 1.2.0)
 Der Webserver (Variomedia) wird von Hand bespielt. Dateien immer mit gleicher
 Ordnerstruktur hochladen; bereits vorhandene Dateien werden überschrieben.
 
+## Upload-Ordner
+
+Fertige Versionen liegen lokal in `C:\dev\thuerne\upload\`, je Version ein Unterordner
+(`v1.2.0`). `AKTUELLE-VERSION.txt` nennt die neueste, ältere bleiben erhalten. Der Ordner ist
+von Git ausgeschlossen. Hochgeladen wird der Inhalt von:
+
+- `nur-aenderungen\`: wenn der vorherige Stand vollständig auf dem Server liegt
+- `komplett\`: gesamte Website, wenn unklar ist, was auf dem Server liegt
+
+Jede fertige Version dort ablegen, sobald sie eingecheckt und getestet ist:
+
+```powershell
+node scripts/upload-ordner.mjs <letzter-hochgeladener-commit>
+```
+
+Das Skript kopiert nur eingecheckte Webdateien und überschreibt keine vorhandene Version. Für
+einen neuen Stand zuerst die Version in `package.json` erhöhen. `LIESMICH.txt` in der Version
+nennt Commit, Dateiliste und auf dem Server zu löschende Dateien.
+
 ## Aktuelle Änderung hochladen (Upload 26.–29.12.2026: Termine 2027)
 
 Erst nach dem Merge des Pull Requests hochladen. Neu: Termine 2027 im Startfenster (mit

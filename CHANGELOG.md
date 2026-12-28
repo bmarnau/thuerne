@@ -7,6 +7,9 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 
 ## [Unreleased]
 
+- Projektpflege: `scripts/upload-ordner.mjs` legt fertige Versionen für den FTP-Upload unter
+  `upload/v<Version>/` ab (lokal, nicht in Git), getrennt nach Änderungen und komplettem Stand.
+
 ## [1.2.0] - 2026-12-17
 
 Upload-Paket 2027 (manueller FTP-Upload 26.–29.12.2026).

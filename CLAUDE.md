@@ -32,6 +32,8 @@ Pflege (Termine, Rückblicke, Galerie, Bild/Film des Monats).
   Entwicklungsdateien aus (siehe Regel oben).
 - Der Webserver (Variomedia) wird manuell bespielt, maßgeblich ist
   `UPLOAD-WEBSERVER.md`. Am Ende jeder Änderung die hochzuladenden Dateien nennen.
+- Jede fertige Version mit `node scripts/upload-ordner.mjs <letzter-hochgeladener-commit>` nach
+  `upload\v<Version>\` legen und dem Nutzer den Pfad nennen (Ablauf in `UPLOAD-WEBSERVER.md`).
 - Das Repository ist öffentlich: weder Zugangsdaten noch Redaktions-PIN in `CLAUDE.md`,
   `AGENTS.md`, Skripten oder Dokumentation.
 
