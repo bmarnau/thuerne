@@ -60,7 +60,7 @@ Pflege (Termine, Rückblicke, Galerie, Bild/Film des Monats).
   (Stand 3. Dezember 2026: vier Signal-Bilder vom 2.8., ein Signal-Bild vom 5.10. und das
   Eichhörnchen-Foto vom Oktober). Nicht committen, nicht veröffentlichen. Vor einer Verwendung
   EXIF-/GPS-Daten entfernen, Einwilligung klären und die Gallery-Regeln beachten.
-- Version 1.2.0 (Termine 2027) ist seit 28.12.2026 online. Nächste Version: 1.3.0 mit der Thürne-App
+- Version 1.2.0 (Termine 2027) ist seit 28.12.2026 online. Danach: 1.3.0/1.3.1 mit der Thürne-App
   und dem Neujahrsgruß (1.–6.1.2027), Upload bis 31.12.2026.
 
 ## Wichtige Anleitungen im Repo

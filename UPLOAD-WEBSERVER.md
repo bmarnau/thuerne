@@ -24,7 +24,18 @@ Das Skript kopiert nur eingecheckte Webdateien und überschreibt keine vorhanden
 einen neuen Stand zuerst die Version in `package.json` erhöhen. `LIESMICH.txt` in der Version
 nennt Commit, Dateiliste und auf dem Server zu löschende Dateien.
 
-## Aktuelle Änderung hochladen (Version 1.3.0: Thürne-App, bis 31.12.2026)
+### Kleiner gewordene Dateien vorher löschen
+
+Beim Upload von 1.3.0 blieb bei zwei kleiner gewordenen Seiten das Ende der alten Fassung
+stehen (doppelter Seiteninhalt unten). `LIESMICH.txt` nennt solche Dateien: auf dem Server erst
+löschen, dann hochladen. Danach die Live-Seite Datei für Datei mit dem Paket vergleichen.
+
+## Aktuelle Änderung hochladen (Version 1.3.1: Korrektur zu 1.3.0)
+
+Ordner: `upload\v1.3.1\nur-aenderungen\`. `docs/kalender.html` und `docs/service.html` auf dem
+Server zuerst löschen, dann alle vier Dateien hochladen.
+
+## Thürne-App (Version 1.3.0, hochgeladen am 28.12.2026)
 
 Ordner: `upload\v1.3.0\nur-aenderungen\` (setzt 1.2.0 auf dem Server voraus). Vor dem 1. Januar
 0 Uhr hochladen, dann erscheinen der Neujahrsgruß mit App-Hinweis (1.–6.1.) sowie Bild und Film

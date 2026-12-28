@@ -68,6 +68,8 @@ function artDerAnfrage(anfrage) {
   return "netz";
 }
 
+// Der Webspace sendet "Vary: User-Agent"; ohne ignoreVary findet der Browser den
+// gespeicherten Stand offline nicht.
 // Erst vom Server (und Speicher auffrischen), ohne Netz aus dem Speicher.
 async function zuerstNetz(anfrage) {
   const speicher = await caches.open(SPEICHER);
@@ -81,10 +83,10 @@ async function zuerstNetz(anfrage) {
     }
     return antwort;
   } catch (fehler) {
-    const gespeichert = await speicher.match(anfrage, { ignoreSearch: anfrage.mode === "navigate" });
+    const gespeichert = await speicher.match(anfrage, { ignoreSearch: anfrage.mode === "navigate", ignoreVary: true });
     if (gespeichert) return gespeichert;
     if (anfrage.mode === "navigate") {
-      const offline = await speicher.match(adresse(OFFLINE_SEITE));
+      const offline = await speicher.match(adresse(OFFLINE_SEITE), { ignoreVary: true });
       if (offline) return offline;
     }
     throw fehler;
@@ -92,7 +94,7 @@ async function zuerstNetz(anfrage) {
 }
 
 async function zuerstSpeicher(anfrage) {
-  const gespeichert = await caches.match(anfrage);
+  const gespeichert = await caches.match(anfrage, { ignoreVary: true });
   return gespeichert || fetch(anfrage);
 }
 

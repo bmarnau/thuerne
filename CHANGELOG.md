@@ -10,6 +10,13 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 - Projektpflege: `scripts/upload-ordner.mjs` legt fertige Versionen für den FTP-Upload unter
   `upload/v<Version>/` ab (lokal, nicht in Git), getrennt nach Änderungen und komplettem Stand.
 
+## [1.3.1] - 2026-12-28
+
+- Offline-Anzeige funktioniert auch auf dem Webspace: `sw.js` ignoriert dessen Angabe
+  `Vary: User-Agent`, wegen der Browser den gespeicherten Stand nicht fanden.
+- `scripts/upload-ordner.mjs` nimmt auf Wunsch Dateien erneut auf und nennt kleiner gewordene
+  Dateien, die auf dem Server vor dem Hochladen gelöscht werden müssen.
+
 ## [1.3.0] - 2026-12-28
 
 Januar-Paket mit der Thürne-App (baut auf 1.2.0 auf).

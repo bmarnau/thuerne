@@ -21,6 +21,8 @@ function umgebung(code, { online = true } = {}) {
       async addAll(urls) { for (const url of urls) eintraege.set(url, { url, quelle: "vorab" }); },
       async put(url, antwort) { eintraege.set(typeof url === "string" ? url : url.url, antwort); },
       async match(anfrage, optionen) {
+        // Wie auf dem Webspace (Vary: User-Agent): ohne ignoreVary kein Treffer.
+        if (!optionen?.ignoreVary) return undefined;
         const gesucht = schluessel(anfrage, optionen);
         for (const [url, wert] of eintraege) {
           if ((optionen?.ignoreSearch ? schluessel(url, optionen) : url) === gesucht) return wert;
@@ -42,9 +44,9 @@ function umgebung(code, { online = true } = {}) {
     open: async (name) => cacheFuer(name),
     keys: async () => [...speicher.keys()],
     delete: async (name) => speicher.delete(name),
-    match: async (anfrage) => {
+    match: async (anfrage, optionen) => {
       for (const name of speicher.keys()) {
-        const treffer = await cacheFuer(name).match(anfrage);
+        const treffer = await cacheFuer(name).match(anfrage, optionen);
         if (treffer) return treffer;
       }
       return undefined;

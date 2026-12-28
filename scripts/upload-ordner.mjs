@@ -1,5 +1,6 @@
 // Legt eine fertige Version für den FTP-Upload im Ordner "upload" ab (nicht in Git).
-// Aufruf: node scripts/upload-ordner.mjs <letzter-hochgeladener-commit>
+// Aufruf: node scripts/upload-ordner.mjs <letzter-hochgeladener-commit> [datei ...]
+// Weitere Dateien werden erneut aufgenommen, z. B. nach einer beschädigten Übertragung.
 //
 // Ergebnis (Beispiel für Version 1.2.0):
 //   C:\dev\thuerne\upload\AKTUELLE-VERSION.txt
@@ -42,6 +43,16 @@ const commit = git("rev-parse", "--short", "HEAD").trim();
 const komplett = liste("ls-files", "-z");
 const aenderungen = liste("diff", "--name-only", "--no-renames", "--diff-filter=d", "-z", basisCommit, "HEAD");
 const geloescht = liste("diff", "--name-only", "--no-renames", "--diff-filter=D", "-z", basisCommit, "HEAD");
+const erneut = process.argv.slice(3);
+for (const datei of erneut) {
+  if (!komplett.includes(datei)) abbruch(`${datei} ist keine eingecheckte Webdatei.`);
+  if (!aenderungen.includes(datei)) aenderungen.push(datei);
+}
+// Manche FTP-Übertragungen kürzen vorhandene Dateien nicht: Kleinere vorher löschen.
+const groesse = (stand, datei) => Number(git("cat-file", "-s", `${stand}:${datei}`));
+const imBasisstand = new Set(liste("ls-tree", "-r", "--name-only", "-z", basisCommit));
+const vorherLoeschen = aenderungen.filter((datei) => erneut.includes(datei)
+  || (imBasisstand.has(datei) && groesse("HEAD", datei) < groesse(basisCommit, datei)));
 // Ordner zuerst, sw.js und index.html zuletzt: Beide setzen die übrigen Dateien voraus.
 const ZULETZT = ["manifest.webmanifest", "offline.html", "sw.js", "index.html"];
 aenderungen.sort((a, b) => ZULETZT.indexOf(a) - ZULETZT.indexOf(b));
@@ -73,7 +84,10 @@ writeFileSync(path.join(bau, "LIESMICH.txt"), text([
   "Dateien in nur-aenderungen:",
   ...aenderungen.map((d) => `  ${d}`),
   "",
-  "Auf dem Server löschen:",
+  "Auf dem Server ZUERST löschen, dann neu hochladen (sonst bleibt altes Dateiende stehen):",
+  ...(vorherLoeschen.length ? vorherLoeschen.map((d) => `  ${d}`) : ["  nichts"]),
+  "",
+  "Auf dem Server endgültig löschen:",
   ...(geloescht.length ? geloescht.map((d) => `  ${d}`) : ["  nichts"]),
 ]));
 renameSync(bau, ziel);
