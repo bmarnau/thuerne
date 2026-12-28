@@ -1,17 +1,16 @@
 # Termine bilden – Regeln für Startfenster, Kalender und Serviceseite
 
-Stand: 17.12.2026 (Version 1.2.0). Gilt für alle Termine ab 2027.
+Stand: 28.12.2026 (Version 1.3.0). Gilt für alle Termine ab 2027.
 Kurzfassung im README, Abschnitt „Termine bilden“.
 
 ## 1. Wo ein Termin eingetragen wird
 
-Ein Termin steht an **drei Stellen**, immer mit demselben Datum:
+Ein Termin steht an **zwei Stellen**, immer mit demselben Datum (ein Test prüft das):
 
 | Stelle | Datei | Inhalt |
 |---|---|---|
 | Startfenster | `js/start-hinweis.js`, Liste `START_VERANSTALTUNGEN` | Einladung mit Bild, Text und Link |
-| Kalender | `docs/kalender.html`, je Monat eine `monatsgruppe` | Karte mit Datum, Typ und Titel |
-| Serviceseite | `docs/service.html`, Abschnitt `#backtermine` | Zeile der Terminliste |
+| Termindatei | `daten/termine-2027.json` | Datum, Titel, Kategorie, Ort; daraus entstehen Kalender, Serviceseite und die Kalenderdateien in `termine/` |
 
 Einträge chronologisch einfügen. Abgelaufene Einträge nicht löschen, sie werden automatisch
 ausgeblendet.
@@ -84,22 +83,26 @@ Texte: Backtag „Am Samstag, 13. März, ist Backtag im Backes in Houverath. Uhr
 Anmeldung findest du auf der Serviceseite im Padlet.“ – Sondertermine „Am Samstag, …, laden wir
 herzlich zum/zur … ein. Details folgen.“
 
-Kalenderkarte (Muster):
+Eintrag in der Termindatei (Muster, Schema: `daten/termine.schema.json`):
 
-```html
-<div class="monatsgruppe" data-monat="2028-03" hidden>
-  <h3>März 2028</h3>
-  <div class="termin-grid">
-    <article class="termin-karte">
-      <time datetime="2028-03-11"><strong>11</strong><span>März</span></time>
-      <div><p class="termin-typ">Backes</p><h4>Backtag</h4><p>Samstag in Houverath</p></div>
-    </article>
-  </div>
-</div>
+```json
+{
+  "id": "2028-03-backtag",
+  "titel": "Backtag",
+  "kategorie": "backes",
+  "beginn": "2028-03-11",
+  "ort": "Houverath",
+  "beschreibung": "Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+  "link": "docs/service.html#backtermine"
+}
 ```
 
-Serviceseite: `<li class="news-item" data-backtermin="2028-03-11">…</li>`. `data-backtermin`
-nur bei Backtagen, es steuert den Padlet-Schalter „Brotbacken am …“.
+- `beginn` ist hier das **echte Datum**, mit Uhrzeit `2028-03-11T10:00`, sobald sie feststeht.
+- `kategorie`: `backes`, `veranstaltung` oder `verein`. `backes` steuert den Padlet-Schalter.
+- `id` nie ändern oder wiederverwenden, sonst erscheint der Termin in abonnierten Kalendern doppelt.
+- Nach jeder Änderung `stand` anpassen und `node scripts/ics-erzeugen.mjs` ausführen.
+- Für ein neues Jahr eine eigene Datei anlegen und `data-quelle` in Kalender, Serviceseite und
+  Startseite sowie `VORAB` in `sw.js` umstellen.
 
 ## 8. Lebenszyklus eines Termins
 
@@ -107,7 +110,7 @@ nur bei Backtagen, es steuert den Padlet-Schalter „Brotbacken am …“.
 2. **Stufe 2 „Flyer“**: Uhrzeit in den `text` („Am Samstag, 27. November, ab 14 Uhr …“),
    `beginn` bleibt 23:59. Flyerbild nach `bilder/` (z. B. `adventsmarkt-2028-flyer.jpg`), als
    `bild` eintragen, `bildAlt` mit Datum und Ort, `linkText` „Programm und Flyer ansehen“.
-   Auf der Serviceseite Flyer und Uhrzeit ergänzen. Vorbild: Adventsmarkt 2026
+   Uhrzeit in der Termindatei und Flyer auf der Serviceseite ergänzen. Vorbild: Adventsmarkt 2026
    (Commit `3c129af`).
 3. **Stufe 3 „Nachlese“**: neuer Eintrag direkt nach dem Termin mit `anzeigeAb` = Ende des
    Termins, Dank im `text` und Link auf den Galerieabschnitt. Vorbild: „Danke für einen
@@ -127,8 +130,8 @@ nur bei Backtagen, es steuert den Padlet-Schalter „Brotbacken am …“.
 
 ## 10. Pflicht vor dem Upload
 
-1. Cache-Kennung erhöhen: `?v=` in allen HTML-Dateien und `siteMetadata.cacheVersion` in
-   `package.json` (gleicher Wert).
+1. Cache-Kennung erhöhen: `?v=` in allen HTML-Dateien, `VERSION` in `sw.js` und
+   `siteMetadata.cacheVersion` in `package.json` (gleicher Wert).
 2. `npm test` muss grün sein (Fahrplan, Offsets, Anker, Bildpfade).
 3. `CHANGELOG.md` fortschreiben.
 4. Upload per FTP nach der Upload-Liste in `UPLOAD-WEBSERVER.md`: erst Medien, dann Seiten,
@@ -152,7 +155,7 @@ nur bei Backtagen, es steuert den Padlet-Schalter „Brotbacken am …“.
    ```
 
    Sichtbar ab 19.02.2028, 00:00 Uhr (21 Tage vorher), bis 11.03.2028, 23:59 Uhr.
-3. Kalenderkarte und Zeile der Serviceseite nach Abschnitt 7.
+3. Eintrag in der Termindatei nach Abschnitt 7, dann `node scripts/ics-erzeugen.mjs`.
 4. Stufe 2: Wenn die Uhrzeit feststeht, nur den `text` ergänzen („… ab 10 Uhr …“),
    `beginn` unverändert lassen.
 5. Abschnitt 10 abarbeiten.

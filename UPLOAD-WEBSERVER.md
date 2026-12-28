@@ -1,6 +1,6 @@
 # Dateien für den Webserver
 
-Stand: 17. Dezember 2026 (Branch `feature/termine-2027`, Version 1.2.0)
+Stand: 28. Dezember 2026 (Branch `feature/app-januar-2027`, Version 1.3.0)
 
 Der Webserver (Variomedia) wird von Hand bespielt. Dateien immer mit gleicher
 Ordnerstruktur hochladen; bereits vorhandene Dateien werden überschrieben.
@@ -24,9 +24,38 @@ Das Skript kopiert nur eingecheckte Webdateien und überschreibt keine vorhanden
 einen neuen Stand zuerst die Version in `package.json` erhöhen. `LIESMICH.txt` in der Version
 nennt Commit, Dateiliste und auf dem Server zu löschende Dateien.
 
-## Aktuelle Änderung hochladen (Upload 26.–29.12.2026: Termine 2027)
+## Aktuelle Änderung hochladen (Version 1.3.0: Thürne-App, bis 31.12.2026)
 
-Erst nach dem Merge des Pull Requests hochladen. Neu: Termine 2027 im Startfenster (mit
+Ordner: `upload\v1.3.0\nur-aenderungen\` (setzt 1.2.0 auf dem Server voraus). Vor dem 1. Januar
+0 Uhr hochladen, dann erscheinen der Neujahrsgruß mit App-Hinweis (1.–6.1.) sowie Bild und Film
+des Monats Januar von selbst. Die App selbst ist sofort nach dem Upload sichtbar.
+
+Neu: Thürne-App (Manifest, Symbole, Offline-Anzeige), Termine aus `daten/termine-2027.json`,
+Kalenderdateien unter `termine/`, Neujahrsgruß, Cache-Kennung `?v=20261228-1` auf allen Seiten.
+
+Reihenfolge: zuerst alle Ordner, dann `manifest.webmanifest` und `offline.html`, zuletzt `sw.js`
+und `index.html`. `sw.js` darf nicht vor `css/` und `js/` auf dem Server liegen, sonst merkt sich
+die App alte Dateien.
+
+`.htaccess` ist nicht im Upload-Ordner. Sie wird nur gebraucht, wenn der Webspace `.ics` oder
+`.webmanifest` mit falschem Dateityp ausliefert (Prüfung unten). Dann eine vorhandene
+`.htaccess` nicht überschreiben, sondern nur die `AddType`-Zeilen ergänzen.
+
+Prüfliste nach dem Upload:
+
+1. `npm run test:live`.
+2. Kalender öffnen: Termine ab März 2027, „In meinen Kalender“ und „Alle Termine 2027 abonnieren“.
+3. Dateitypen: `.ics` als `text/calendar`; `.webmanifest` ist unkritisch.
+4. Android (Chrome): Kalender öffnen, „App installieren“. iPhone (Safari): Teilen, „Zum
+   Home-Bildschirm“.
+5. App öffnen, Flugmodus an, App neu öffnen: Termine erscheinen mit Hinweis „Du bist offline“.
+
+Rücksprung: `upload\v1.2.0\komplett\` hochladen und in `sw.js` `AKTIV = false` setzen (Datei auf dem
+Server lassen, damit sich die Offline-Anzeige bei allen Besuchern abmeldet).
+
+## Frühere Änderung (Version 1.2.0: Termine 2027, hochgeladen am 28.12.2026)
+
+Neu: Termine 2027 im Startfenster (mit
 21 Tagen Vorlauf), im Kalender und auf der Serviceseite, Eintrag „Januar am Thürne“
 (8.–31.1.2027) mit Buntspecht-Foto, Galerieabschnitt „Januar – Film von Yvonne“, Jahrespool
 2026 im Startfenster (Januar/Februar), Cache-Kennung `?v=20261217-1` auf allen Seiten.
@@ -105,7 +134,7 @@ Serviceseite (`docs/service.html`) und Startseite (`index.html`) enthalten zusä
 vom 3. Dezember (Terminhinweis, Adventsmarkt-Rückblick). `docs/termine2026.pdf` bleibt bis zum
 Jahresende verlinkt.
 
-Auf dem Server kann `bilder/huhn.jpg` gelöscht werden (Bild wurde nach `medien/` verschoben).
+`bilder/huhn.jpg` wurde auf dem Server gelöscht (Bild liegt jetzt in `medien/`).
 
 ## Frühere Änderung (November 2026, bereits hochgeladen)
 
@@ -170,12 +199,16 @@ hochladen:
 | `index.html` | Startseite |
 | `docs/` | Unterseiten (`*.html`) und PDF-Dokumente |
 | `css/` | `style.css`, `cookie.css`, `wartungsmenue.css` |
-| `js/` | `script.js`, `start-hinweis.js`, `galerie.js`, `kalender.js`, `service.js`, `wartungsmenue.js` |
+| `js/` | `script.js`, `start-hinweis.js`, `galerie.js`, `kalender.js`, `service.js`, `wartungsmenue.js`, `termine.js`, `app-installieren.js`, `service-termine.js`, `monatsmedien.js` |
 | `bilder/` | Galeriebilder (`a…bild…`, `e…bild…`), Flyer und weitere Bilder |
 | `medien/` | Bild und Film des Monats |
 | `assets/icons/` | Symbole für Facebook und Instagram |
 | `fonts/` | lokale Schrift `roboto-regular-latin.woff2` |
 | `images/` | weitere Seitenbilder |
+| `app-symbole/` | App-Symbole und Favicon (nicht `icons/`, das belegt der Webspace selbst) |
+| `daten/` | Termindatei `termine-JJJJ.json` (und Schema) |
+| `termine/` | Kalenderdateien `.ics` |
+| `manifest.webmanifest`, `sw.js`, `offline.html` | Webapp-Beschreibung und Offline-Anzeige |
 
 ## Nicht hochladen
 

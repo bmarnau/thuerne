@@ -4,11 +4,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#2c7a4b">
+  <link rel="icon" type="image/png" sizes="32x32" href="../app-symbole/favicon-32.png">
+  <link rel="apple-touch-icon" href="../app-symbole/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Thürne">
   <title>Service – Dörfergemeinschaft am Thürne e. V.</title>
-  <link rel="stylesheet" href="../css/style.css?v=20261217-1">
-  <link rel="stylesheet" href="../css/cookie.css?v=20261217-1">
-  <script defer src="../js/script.js?v=20261217-1"></script>
-  <script defer src="../js/service.js?v=20261217-1"></script>
+  <link rel="stylesheet" href="../css/style.css?v=20261228-1">
+  <link rel="stylesheet" href="../css/cookie.css?v=20261228-1">
+  <script defer src="../js/script.js?v=20261228-1"></script>
+  <script defer src="../js/service.js?v=20261228-1"></script>
+  <script defer src="../js/termine.js?v=20261228-1"></script>
+  <script defer src="../js/service-termine.js?v=20261228-1"></script>
 	
 </head>
 <body>
@@ -38,19 +45,10 @@
     <!-- Linke Seite: Termine -->
     <div class="termine-liste">
       <h2 class="section-title">Unsere Termine 2027</h2>
-      <!-- Termine 2027 ohne Uhrzeit; Uhrzeiten folgen mit dem Flyer. data-backtermin steuert den Padlet-Schalter. -->
-      <ul class="news-list">
-        <li class="news-item" data-backtermin="2027-03-13"><strong><time datetime="2027-03-13">13.03.2027, Samstag</time>:</strong> Backtag</li>
-        <li class="news-item" data-backtermin="2027-04-10"><strong><time datetime="2027-04-10">10.04.2027, Samstag</time>:</strong> Backtag</li>
-        <li class="news-item"><strong><time datetime="2027-05-08">08.05.2027, Samstag</time>:</strong> Pflanzenbörse</li>
-        <li class="news-item" data-backtermin="2027-06-12"><strong><time datetime="2027-06-12">12.06.2027, Samstag</time>:</strong> Backtag</li>
-        <li class="news-item" data-backtermin="2027-07-10"><strong><time datetime="2027-07-10">10.07.2027, Samstag</time>:</strong> Backtag</li>
-        <li class="news-item"><strong><time datetime="2027-08-07">07.08.2027, Samstag</time>:</strong> Italienischer Abend</li>
-        <li class="news-item" data-backtermin="2027-09-11"><strong><time datetime="2027-09-11">11.09.2027, Samstag</time>:</strong> Backtag</li>
-        <li class="news-item" data-backtermin="2027-10-09"><strong><time datetime="2027-10-09">09.10.2027, Samstag</time>:</strong> Backtag</li>
-        <li class="news-item"><strong><time datetime="2027-11-27">27.11.2027, Samstag</time>:</strong> Adventsmarkt</li>
-      </ul>
+      <!-- Termine nicht hier eintragen, sondern in daten/termine-2027.json (Regeln: terminregeln.md). -->
+      <ul id="service-termine" class="service-termine" data-quelle="../daten/termine-2027.json" data-ics-ordner="../termine/" hidden></ul>
       <p class="termine-hinweis">Uhrzeiten und Details folgen.</p>
+      <p class="service-kalender-link"><a href="kalender.html">Zum Veranstaltungskalender</a></p>
     </div>
 
     <div class="termine-bild">
@@ -172,12 +170,12 @@
         <article class="service-link-karte">
           <p class="service-link-kategorie">Termine</p>
           <h3>Termine</h3>
-          <p>Im Januar veröffentlichen wir die neuen Termine.</p>
+          <p>Alle Termine 2027, auch zum Übernehmen in deinen eigenen Kalender.</p>
 
           <ul class="service-dokumente">
             <li>
-              <a href="./termine2026.pdf">
-                <span>Terminübersicht 2026</span>
+              <a href="kalender.html">
+                <span>Zum Veranstaltungskalender</span>
                 <span aria-hidden="true">→</span>
               </a>
             </li>

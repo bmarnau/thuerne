@@ -1,0 +1,89 @@
+{
+  "schema": "termine/v1",
+  "jahr": 2027,
+  "stand": "2026-12-28",
+  "hinweis": "Einzige Quelle der Termine 2027. Nach jeder Änderung stand anpassen und node scripts/ics-erzeugen.mjs ausführen.",
+  "termine": [
+    {
+      "id": "2027-03-backtag",
+      "titel": "Backtag",
+      "kategorie": "backes",
+      "beginn": "2027-03-13",
+      "ort": "Houverath",
+      "beschreibung": "Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+      "link": "docs/service.html#backtermine"
+    },
+    {
+      "id": "2027-04-backtag",
+      "titel": "Backtag",
+      "kategorie": "backes",
+      "beginn": "2027-04-10",
+      "ort": "Houverath",
+      "beschreibung": "Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+      "link": "docs/service.html#backtermine"
+    },
+    {
+      "id": "2027-05-pflanzenboerse",
+      "titel": "Pflanzenbörse",
+      "kategorie": "veranstaltung",
+      "beginn": "2027-05-08",
+      "ort": "Houverath",
+      "beschreibung": "Details folgen.",
+      "link": "docs/service.html#padlet"
+    },
+    {
+      "id": "2027-06-backtag",
+      "titel": "Backtag",
+      "kategorie": "backes",
+      "beginn": "2027-06-12",
+      "ort": "Houverath",
+      "beschreibung": "Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+      "link": "docs/service.html#backtermine"
+    },
+    {
+      "id": "2027-07-backtag",
+      "titel": "Backtag",
+      "kategorie": "backes",
+      "beginn": "2027-07-10",
+      "ort": "Houverath",
+      "beschreibung": "Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+      "link": "docs/service.html#backtermine"
+    },
+    {
+      "id": "2027-08-italienischer-abend",
+      "titel": "Italienischer Abend",
+      "kategorie": "veranstaltung",
+      "beginn": "2027-08-07",
+      "ort": "Houverath",
+      "beschreibung": "Details folgen.",
+      "link": "docs/service.html#italienischer-abend"
+    },
+    {
+      "id": "2027-09-backtag",
+      "titel": "Backtag",
+      "kategorie": "backes",
+      "beginn": "2027-09-11",
+      "ort": "Houverath",
+      "beschreibung": "Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+      "link": "docs/service.html#backtermine"
+    },
+    {
+      "id": "2027-10-backtag",
+      "titel": "Backtag",
+      "kategorie": "backes",
+      "beginn": "2027-10-09",
+      "ort": "Houverath",
+      "beschreibung": "Uhrzeit und Anmeldung findest du auf der Serviceseite im Padlet.",
+      "link": "docs/service.html#backtermine"
+    },
+    {
+      "id": "2027-11-adventsmarkt",
+      "titel": "Adventsmarkt",
+      "kategorie": "veranstaltung",
+      "beginn": "2027-11-27",
+      "ort": "Houverath",
+      "beschreibung": "Details folgen.",
+      "link": "docs/service.html#adventsmarkt"
+    }
+  ]
+}

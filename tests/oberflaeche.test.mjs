@@ -29,37 +29,20 @@ test("Navigation, Cookie-Hinweis und Nach-oben-Schaltfläche funktionieren", asy
   dom.window.close();
 });
 
-test("Kalender wird erst nach Zustimmung eingebettet und wieder ausgeblendet", async () => {
-  const dom = await seiteLaden("docs/kalender.html", ["js/kalender.js"]);
-  const { document } = dom.window;
-  const schalter = document.getElementById("kalender-laden");
-  const container = document.getElementById("kalender-container");
-
-  assert.equal(container.querySelector("iframe"), null);
-  schalter.click();
-  assert.ok(container.querySelector("iframe"));
-  assert.equal(schalter.getAttribute("aria-expanded"), "true");
-  assert.ok(!container.classList.contains("hidden"));
-
-  schalter.click();
-  assert.equal(schalter.getAttribute("aria-expanded"), "false");
-  assert.ok(container.classList.contains("hidden"));
-  dom.window.close();
+test("TE-05: Google-Kalender und Terminübersicht 2026 sind zum 1.1.2027 entfernt", async () => {
+  const kalender = await dateiLesen("docs/kalender.html");
+  const service = await dateiLesen("docs/service.html");
+  assert.doesNotMatch(kalender, /calendar\.google\.com|kalender-laden/);
+  assert.doesNotMatch(service, /termine2026\.pdf/);
+  assert.match(service, /href="kalender\.html"/);
 });
 
 test("Service-Padlets lassen sich öffnen und schließen", async () => {
   const dom = await seiteLaden("docs/service.html", ["js/service.js"]);
   const { document } = dom.window;
 
-  // Die Termine 2027 stehen ohne Uhrzeit in der Liste; der Schalter nennt den nächsten Backtag.
+  // Die Termine kommen aus daten/termine-2027.json; ohne sie nennt der Schalter keinen Termin.
   assert.match(document.querySelector(".termine-hinweis").textContent, /Details folgen/);
-  dom.window.ServicePadlets.backterminAktualisieren(new Date(2027, 0, 10));
-  assert.equal(
-    document.getElementById("padlet-toggle").textContent,
-    "Brotbacken am 13.03.2027 – Padlet laden"
-  );
-  // Nach dem letzten Backtag des Jahres gibt es keinen neuen Termin.
-  dom.window.ServicePadlets.backterminAktualisieren(new Date(2027, 10, 1));
   assert.equal(
     document.getElementById("padlet-toggle").textContent.trim(),
     "Brotbacken – derzeit kein neuer Backtermin"
@@ -156,12 +139,11 @@ test("Adventsmarkt 2026 ist auf Start- und Serviceseite als Rückblick mit Fotos
   assert.equal(startseite.window.document.querySelector('a[href="docs/service.html#adventsmarkt"]'), null);
   assert.ok(service.getElementById("adventsmarkt"));
   assert.ok(service.querySelector('a[href="galerie.html#galerie-adventsmarkt-2026"] img[src="../bilder/e6bild04.jpg"]'));
-  // Die Termine 2027 stehen auf der Serviceseite, der Anker für den Italienischen Abend existiert.
-  assert.equal(service.querySelectorAll("#backtermine time[datetime^='2027-']").length, 9);
-  assert.equal(service.querySelectorAll("#backtermine [data-backtermin^='2027-']").length, 6);
+  // Die Termine 2027 kommen aus der Termindatei, der Anker für den Italienischen Abend existiert.
+  assert.equal(service.getElementById("service-termine").dataset.quelle, "../daten/termine-2027.json");
   assert.ok(service.getElementById("italienischer-abend"));
-  // Die Terminübersicht 2026 bleibt bis zum Jahresende verlinkt (im Januar entfernen).
-  assert.ok(service.querySelector('a[href="./termine2026.pdf"]'));
+  // Die Terminübersicht 2026 ist nicht mehr verlinkt.
+  assert.equal(service.querySelector('a[href="./termine2026.pdf"]'), null);
 
   startseite.window.close();
   serviceseite.window.close();

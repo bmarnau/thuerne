@@ -85,12 +85,15 @@ const START_VERANSTALTUNGEN = [
     feuerwerk: true
   },
   {
+    // Neujahrsgruß mit Hinweis auf die neue App, gilt bis einschließlich Dreikönig (6.1.).
     kategorie: "Neujahr",
-    titel: "Frohes neues Jahr 2027!",
+    titel: "Gesundheit und Zuversicht für 2027",
     beginn: "2027-01-07T00:00:00+01:00",
-    bild: "bilder/e6bild03.jpg",
-    bildAlt: "Feuerkörbe und Lichter am Abend auf dem Thürne-Adventsmarkt",
-    text: "Danke für ein starkes Jahr 2026. 2027 melden wir uns wieder!",
+    bild: "bilder/neujahr-2027.jpg",
+    bildAlt: "Neujahrsgruß 2027: Wiese im Morgennebel am Thürne, darunter gute Wünsche und der Hinweis auf die neue Thürne-App",
+    text: "Allen Leserinnen und Lesern, ihren Familien und allen Menschen am Thürne wünschen wir ein gesundes, friedliches neues Jahr. Neu: Mit der Thürne-App hast du alle Termine immer dabei.",
+    link: "docs/kalender.html#app-installieren",
+    linkText: "Thürne als App installieren",
     feuerwerk: true
   },
   /*
@@ -218,6 +221,16 @@ const START_VERANSTALTUNGEN = [];
   das Startfenster ohne sichtbaren Eintrag nur Bilder aus dem Vorjahr
   (Jahrespause). Gruppen ohne jahr erscheinen in den übrigen Monaten.
 */
+/*
+  Galeriebilder, die NICHT als Startbild erscheinen sollen (zum Beispiel alte
+  Flyer mit Datum). Sie bleiben in der Galerie; der Test verlangt, dass jedes
+  nummerierte Galeriebild entweder unten im Pool oder hier steht.
+*/
+const START_NICHT_ALS_STARTBILD = [
+  "e3bild01.jpg", // Flyer 8. Pflanzenbörse und Gartenflohmarkt
+  "e4bild08.jpeg" // Flyer Adventswanderung 26.11.2023
+];
+
 const START_GALERIEGRUPPEN = [
   {
     bildAlt: "Galeriebild aus dem Bereich Astronomie am Thürne",
@@ -289,7 +302,6 @@ const START_GALERIEGRUPPEN = [
     bildAlt: "Galeriebild von der Pflanzenbörse 2026",
     jahr: 2026,
     dateien: [
-      "e3bild01.jpg",
       "e3bild07.jpeg",
       "e3bild08.jpg",
       "e3bild09.jpg"
@@ -303,8 +315,7 @@ const START_GALERIEGRUPPEN = [
       "e4bild03.jpeg",
       "e4bild04.jpeg",
       "e4bild05.jpeg",
-      "e4bild07.jpeg",
-      "e4bild08.jpeg"
+      "e4bild07.jpeg"
     ]
   },
   {
@@ -565,6 +576,29 @@ const START_GALERIEGRUPPEN = [
     naechstesBild();
   }
 
+  async function naechstenTerminZeigen(dialog, elemente, jetzt) {
+    const quelle = dialog.dataset.termineQuelle;
+    const T = window.ThuerneTermine;
+    if (!quelle || !T) return null;
+    try {
+      const grenze = new Date(jetzt.getTime());
+      grenze.setDate(grenze.getDate() + START_VORLAUF_TAGE);
+      const termin = T.kuenftige(await T.laden(quelle, window), jetzt)
+        .find((eintrag) => new Date(`${eintrag.beginn.slice(0, 10)}T00:00:00`) <= grenze);
+      if (!termin) return null;
+      inhaltEintragen(elemente, {
+        kategorie: "Nächster Termin",
+        titel: termin.titel,
+        text: T.langText(termin),
+        link: "docs/kalender.html",
+        linkText: "Alle Termine ansehen"
+      });
+      return termin;
+    } catch {
+      return null;
+    }
+  }
+
   function initialisieren({ jetzt = new Date(), zufall = Math.random } = {}) {
     const dialog = document.getElementById("start-hinweis");
     if (!dialog || dialog.dataset.initialisiert === "true") return null;
@@ -611,6 +645,13 @@ const START_GALERIEGRUPPEN = [
       bildMitReserveLaden(elemente, galeriebilderMischen(zufall, jetzt), true);
     }
 
+    /*
+      Ohne eigenen Eintrag oben wird der nächste Termin aus der Termindatei
+      (daten/termine-JJJJ.json) nachgeladen und über dem Galeriebild genannt.
+      Schlägt das fehl, bleibt der Galerietext stehen.
+    */
+    const terminGeladen = veranstaltung ? Promise.resolve(null) : naechstenTerminZeigen(dialog, elemente, jetzt);
+
     const schliessen = () => {
       if (typeof dialog.close === "function") {
         dialog.close();
@@ -633,7 +674,7 @@ const START_GALERIEGRUPPEN = [
     }
 
     elemente.schliessen.focus();
-    return { typ: veranstaltung ? "veranstaltung" : "galerie", dialog };
+    return { typ: veranstaltung ? "veranstaltung" : "galerie", dialog, terminGeladen };
   }
 
   /*
@@ -680,7 +721,8 @@ const START_GALERIEGRUPPEN = [
     vorlaufTage: START_VORLAUF_TAGE,
     // Diese Angaben werden vom automatischen Bestandsabgleich verwendet.
     startbildAktiv: STARTBILD_AKTIV,
-    galeriebilder: START_GALERIEBILDER.map(({ bild }) => bild)
+    galeriebilder: START_GALERIEBILDER.map(({ bild }) => bild),
+    nichtAlsStartbild: START_NICHT_ALS_STARTBILD.map((datei) => `bilder/${datei}`)
   };
   document.addEventListener("DOMContentLoaded", () => beiSeitenstart());
 })();

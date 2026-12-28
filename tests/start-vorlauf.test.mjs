@@ -123,7 +123,7 @@ test("Soll-Fahrplan des Startfensters an den Stichtagen", async () => {
     ["2026-12-20T12:00:00+01:00", "Danke für einen gelungenen Adventsmarkt 2026-12-25"],
     ["2026-12-27T12:00:00+01:00", "Frohe Weihnachten am Thürne 2026-12-31"],
     ["2026-12-31T12:00:00+01:00", "Guten Rutsch ins neue Jahr! 2027-01-01"],
-    ["2027-01-03T12:00:00+01:00", "Frohes neues Jahr 2027! 2027-01-07"],
+    ["2027-01-03T12:00:00+01:00", "Gesundheit und Zuversicht für 2027 2027-01-07"],
     ["2027-01-07T12:00:00+01:00", null],
     ["2027-01-08T00:00:00+01:00", "Januar am Thürne 2027-01-31"],
     ["2027-01-31T23:58:00+01:00", "Januar am Thürne 2027-01-31"],
@@ -167,6 +167,15 @@ test("Termine ab Januar 2027: beginn um 23:59 Uhr mit Offset nach Ortszeit (E2, 
     if (datum !== "2027-01-31") assert.equal(mittag.getDay(), 6, `${datum} ist kein Samstag`);
   }
   dom.window.close();
+});
+
+test("Startfenster und Termindatei nennen dieselben Termine 2027", async () => {
+  const quelltext = await dateiLesen("js/start-hinweis.js");
+  const startfenster = [...quelltext.matchAll(/beginn: "(2027-\d{2}-\d{2})T23:59:00/g)]
+    .map(([, datum]) => datum)
+    .filter((datum) => datum !== "2027-01-31"); // Januar-Eintrag ist kein Termin
+  const { termine } = JSON.parse(await dateiLesen("daten/termine-2027.json"));
+  assert.deepEqual(termine.map(({ beginn }) => beginn.slice(0, 10)).sort(), startfenster.sort());
 });
 
 test("Links der Startfenster-Einträge treffen vorhandene Seiten und Anker", async () => {

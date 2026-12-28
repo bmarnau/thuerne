@@ -4,7 +4,7 @@
 
 Eine professionelle HTML-Website erstellt mit Dreamweaver.
 
-**Aktuelle Version:** 1.2.0
+**Aktuelle Version:** 1.3.0
 
 **Aktueller Arbeitsstand:** Unreleased · Dokumentationsstand 06.10.2026
 
@@ -60,8 +60,9 @@ noch ein zufälliges Galeriebild geladen.
 
 Ausführliche Regeln mit Mustern und Beispiel: [`docs/terminregeln.md`](docs/terminregeln.md).
 
-1. Ein Termin steht in `js/start-hinweis.js` (`START_VERANSTALTUNGEN`), in
-   `docs/kalender.html` und in der Terminliste von `docs/service.html`.
+1. Ein Termin steht in `js/start-hinweis.js` (`START_VERANSTALTUNGEN`) und in
+   `daten/termine-2027.json`. Kalender und Serviceseite lesen die Termindatei; danach
+   `node scripts/ics-erzeugen.mjs` ausführen.
 2. Felder: `titel`, `beginn`, `bild`, `bildAlt`, `text`, `link`, `linkText`,
    optional `kategorie` und `anzeigeAb`.
 3. `beginn` ist der **Ausblendzeitpunkt** und immer Termindatum + `T23:59:00` + Offset:

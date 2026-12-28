@@ -10,6 +10,41 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 - Projektpflege: `scripts/upload-ordner.mjs` legt fertige Versionen für den FTP-Upload unter
   `upload/v<Version>/` ab (lokal, nicht in Git), getrennt nach Änderungen und komplettem Stand.
 
+## [1.3.0] - 2026-12-28
+
+Januar-Paket mit der Thürne-App (baut auf 1.2.0 auf).
+
+- App-Symbole liegen in `app-symbole/` statt `icons/`: Der Webspace belegt `/icons/` selbst, die
+  App wäre dort nicht installierbar gewesen.
+- `daten/termine-2027.json` ist die einzige Quelle der Termine ab 2027 (Schema
+  `daten/termine.schema.json`, Prüfung in `scripts/termine-lib.mjs`). Die Kalender-Seite baut
+  daraus die Monatsgruppen; lädt die Datei nicht, erscheint ein Hinweis mit Kontakt-Link.
+- `scripts/ics-erzeugen.mjs` erzeugt `termine/<id>.ics` je Termin („In meinen Kalender“) und
+  `termine/thuerne-2027.ics` als Jahres-Abo (webcal); `.gitattributes` hält CRLF für `.ics`.
+- `manifest.webmanifest` (Start auf der Kalender-Seite, Schnellzugriffe Termine, Backes,
+  Startseite), vorläufige App-Symbole und Favicon unter `app-symbole/` (werden durch das Vereinslogo
+  ersetzt); alle Seiten verweisen darauf.
+- Neue Tests: `tests/termine.test.mjs`, `tests/kalender-termine.test.mjs`, `tests/webapp.test.mjs`.
+- Abschnitt „Thürne als App“ auf der Kalender-Seite (`js/app-installieren.js`): Knopf „App
+  installieren“ auf Android, Kurzanleitung auf iPhone/iPad, ausgeblendet in der installierten App.
+- Gemeinsame Termin-Hilfen in `js/termine.js`; Terminliste auf der Serviceseite
+  (`js/service-termine.js`) und der nächste Termin der kommenden 21 Tage im Startfenster
+  (wenn kein eigener Startfenster-Eintrag gilt) kommen aus der Termindatei.
+- Google-Kalender auf der Kalender-Seite und Link auf `termine2026.pdf` entfernt (TE-05);
+  `.htaccess` (optional) setzt die Dateitypen für `.ics` und `.webmanifest`.
+- Alle neun Termine 2027 stehen in der Termindatei; ein Test gleicht sie mit dem Startfenster ab.
+- Startfenster 1.–6.1.2027: Neujahrsgruß `bilder/neujahr-2027.jpg` (Gesundheit und Zuversicht,
+  Hinweis auf die App, Link auf „Thürne als App“); Flyer `e3bild01` und `e4bild08` nicht mehr als
+  Startbild (Ausnahmeliste `START_NICHT_ALS_STARTBILD`).
+- Offline-Anzeige (`sw.js`, `offline.html`): Kalender-Seite und Termindatei kommen immer zuerst
+  vom Server, ohne Netz wird der zuletzt geladene Stand gezeigt (mit Hinweis „Stand vom …“);
+  andere Seiten zeigen offline einen Hinweis mit Link zu den Terminen. Vorab gespeichert werden
+  unter 1 MB, keine Bilder oder Filme. Notausschalter `AKTIV` in `sw.js`; `js/script.js` meldet
+  den Service Worker an.
+- Bild und Film des Monats wechseln am 1. Januar 2027 von selbst (`js/monatsmedien.js`): Buntspecht
+  (Foto: Bernd) und Vögel im Beerenstrauch (Film: Yvonne). Kommende Monate lassen sich vorausplanen.
+- Cache-Kennung `20261228-1`, Projektversion 1.3.0.
+
 ## [1.2.0] - 2026-12-17
 
 Upload-Paket 2027 (manueller FTP-Upload 26.–29.12.2026).

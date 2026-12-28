@@ -59,3 +59,19 @@ document.addEventListener("DOMContentLoaded", () => {
     ausführlich kommentiert in js/start-hinweis.js.
   */
 });
+
+/*
+  Offline-Anzeige der Termine (Thürne-App): meldet sw.js an, das neben
+  manifest.webmanifest im Wurzelordner liegt. Ohne Unterstützung passiert nichts.
+*/
+(() => {
+  const manifest = document.querySelector('link[rel="manifest"]');
+  const sicher = location.protocol === "https:" || location.hostname === "localhost";
+  if (!manifest || !sicher || !("serviceWorker" in navigator)) return;
+  const worker = new URL("sw.js", manifest.href);
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register(worker.href, { scope: new URL("./", worker.href).pathname })
+      .catch(() => {});
+  });
+})();

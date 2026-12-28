@@ -60,8 +60,8 @@ Pflege (Termine, Rückblicke, Galerie, Bild/Film des Monats).
   (Stand 3. Dezember 2026: vier Signal-Bilder vom 2.8., ein Signal-Bild vom 5.10. und das
   Eichhörnchen-Foto vom Oktober). Nicht committen, nicht veröffentlichen. Vor einer Verwendung
   EXIF-/GPS-Daten entfernen, Einwilligung klären und die Gallery-Regeln beachten.
-- Nächste Version der Seite: 1.2.0 mit Terminen 2027, Upload 26.–29.12.2026 (PR `feature/termine-2027`).
-  Offen: Link zur Terminübersicht 2026 (`docs/service.html`) im Januar entfernen.
+- Version 1.2.0 (Termine 2027) ist seit 28.12.2026 online. Nächste Version: 1.3.0 mit der Thürne-App
+  und dem Neujahrsgruß (1.–6.1.2027), Upload bis 31.12.2026.
 
 ## Wichtige Anleitungen im Repo
 
@@ -75,10 +75,16 @@ Pflege (Termine, Rückblicke, Galerie, Bild/Film des Monats).
 ## Regeln, die leicht vergessen werden
 
 - Termine nach `docs/terminregeln.md` bilden (beginn = Datum + `T23:59:00` + Offset, Uhrzeit
-  nur im Text, Vorlauf 21 Tage, `anzeigeAb`, Startfenster + Kalender + Serviceseite).
+  nur im Text, Vorlauf 21 Tage, `anzeigeAb`). Jeder Termin steht an zwei Stellen: Startfenster und
+  `daten/termine-2027.json` (daraus entstehen Kalender, Serviceseite und `termine/`). Danach
+  `node scripts/ics-erzeugen.mjs` ausführen.
+- Keinen Ordner `icons/` im Wurzelverzeichnis anlegen: Der Webspace belegt `/icons/` selbst.
 - Nach Änderungen an CSS/JS die Cache-Kennung (`?v=...` bzw.
   `siteMetadata.cacheVersion` in `package.json`) erhöhen; `tests/versionierung.test.mjs`
-  prüft die Konsistenz.
+  prüft die Konsistenz. Dieselbe Kennung steht in `sw.js` (`VERSION`, geprüft von
+  `tests/offline.test.mjs`); `sw.js` dann immer mit hochladen.
+- Offline-Anzeige abschalten (Notfall): in `sw.js` `AKTIV = false` setzen und nur `sw.js`
+  hochladen.
 - Neue Galeriebilder zusätzlich in `START_GALERIEGRUPPEN` in `js/start-hinweis.js`
   eintragen; vorhandene Abschnitts-IDs und Nummernkreise nie wiederverwenden.
 - Neue Pflege-/Entwicklungsdateien in `_config.yml` unter `exclude` aufnehmen, damit

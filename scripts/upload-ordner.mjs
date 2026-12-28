@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 
 const projekt = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ablage = path.join(projekt, "upload");
-const WEBDATEI = /^(index\.html$|(assets|bilder|css|docs|fonts|images|js|medien)\/)/;
+const WEBDATEI = /^((index|offline)\.html$|manifest\.webmanifest$|sw\.js$|(app-symbole|assets|bilder|css|daten|docs|fonts|images|js|medien|termine)\/)/;
 const AUSGESCHLOSSEN = [/\.md$/i, /^docs\/protokolle\//];
 
 const git = (...args) => execFileSync("git", args, { cwd: projekt, encoding: "utf8" });
@@ -42,8 +42,9 @@ const commit = git("rev-parse", "--short", "HEAD").trim();
 const komplett = liste("ls-files", "-z");
 const aenderungen = liste("diff", "--name-only", "--no-renames", "--diff-filter=d", "-z", basisCommit, "HEAD");
 const geloescht = liste("diff", "--name-only", "--no-renames", "--diff-filter=D", "-z", basisCommit, "HEAD");
-// index.html zuletzt: Sie verweist auf die übrigen Dateien.
-aenderungen.sort((a, b) => (a === "index.html") - (b === "index.html"));
+// Ordner zuerst, sw.js und index.html zuletzt: Beide setzen die übrigen Dateien voraus.
+const ZULETZT = ["manifest.webmanifest", "offline.html", "sw.js", "index.html"];
+aenderungen.sort((a, b) => ZULETZT.indexOf(a) - ZULETZT.indexOf(b));
 
 // Erst vollständig in einem Zwischenordner aufbauen, dann umbenennen.
 const bau = `${ziel}.unfertig`;
@@ -67,7 +68,7 @@ writeFileSync(path.join(bau, "LIESMICH.txt"), text([
   `nur-aenderungen   ${aenderungen.length} Dateien. Reicht, wenn auf dem Server der Stand ${basisCommit} liegt.`,
   `komplett          ${komplett.length} Dateien. Nehmen, wenn unklar ist, was auf dem Server liegt.`,
   "",
-  "index.html immer als letzte Datei hochladen.",
+  "Reihenfolge: zuerst alle Ordner, danach die einzelnen Dateien, sw.js und index.html zuletzt.",
   "",
   "Dateien in nur-aenderungen:",
   ...aenderungen.map((d) => `  ${d}`),
