@@ -32,7 +32,7 @@ Skript vergleicht deshalb mit der Live-Seite und füllt kleinere Textdateien mit
 Andere kleinere Dateien nennt `LIESMICH.txt`; sie auf dem Server zuerst löschen. Nach jedem
 Upload die Live-Seite Datei für Datei mit dem Paket vergleichen.
 
-## Aktuelle Änderung hochladen (Version 1.3.1, Korrektur)
+## Letzte Änderung (Version 1.3.1 mit Korrektur, hochgeladen und geprüft am 28.12.2026)
 
 Ordner: `upload\v1.3.1-korrektur\nur-aenderungen\` mit `docs/kalender.html` und
 `docs/service.html`. Löschen auf dem Server ist nicht nötig.
