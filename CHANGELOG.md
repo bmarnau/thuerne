@@ -13,6 +13,12 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 - Projektpflege: `scripts/upload-ordner.mjs` legt fertige Versionen für den FTP-Upload unter
   `upload/v<Version>/` ab (lokal, nicht in Git), getrennt nach Änderungen und komplettem Stand.
 
+## [1.3.2] - 2026-12-28
+
+- Datenschutzerklärung (Version 1.05): Padlet mit Anbieter, Link zur Datenschutzerklärung und
+  Hinweis auf öffentlich lesbare Einträge; neuer Abschnitt zu Thürne-App, Offline-Speicher,
+  Startfenster und Kalender-Abo.
+
 ## [1.3.1] - 2026-12-28
 
 - Offline-Anzeige funktioniert auch auf dem Webspace: `sw.js` ignoriert dessen Angabe
