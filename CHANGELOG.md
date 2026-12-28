@@ -18,6 +18,8 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 - Datenschutzerklärung (Version 1.05): Padlet mit Anbieter, Link zur Datenschutzerklärung und
   Hinweis auf öffentlich lesbare Einträge; neuer Abschnitt zu Thürne-App, Offline-Speicher,
   Startfenster und Kalender-Abo.
+- Vier Hintergrundbilder für das Backtag-Padlet (`bilder/backtag-*.jpg`), auf den Seiten selbst nicht
+  gezeigt. Das Padlet lädt sie unter dieser Adresse, deshalb nicht umbenennen oder löschen.
 
 ## [1.3.1] - 2026-12-28
 
