@@ -7,6 +7,9 @@ und dieses Projekt folgt der [Semantischen Versionierung](https://semver.org/lan
 
 ## [Unreleased]
 
+- `scripts/upload-ordner.mjs` füllt kleiner gewordene Textdateien auf die Länge der Live-Datei auf,
+  weil die FTP-Übertragung vorhandene Dateien nicht kürzt. `--zusatz=name` für Korrekturpakete.
+
 - Projektpflege: `scripts/upload-ordner.mjs` legt fertige Versionen für den FTP-Upload unter
   `upload/v<Version>/` ab (lokal, nicht in Git), getrennt nach Änderungen und komplettem Stand.
 
